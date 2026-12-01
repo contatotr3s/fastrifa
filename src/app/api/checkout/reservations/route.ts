@@ -1,15 +1,15 @@
 import { resolveOrganizer } from '@/lib/checkout/organizer';
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerFirestore } from '@/lib/firebase/server-firestore';
-import { checkoutEnabled, createGuestToken, guestCookieName, guestSessionLifetime, hashGuestToken, resolveGuestHash, readGuestToken } from '@/lib/checkout/guest-session';
+import { getCheckoutOrigin, checkoutEnabled, createGuestToken, guestCookieName, guestSessionLifetime, hashGuestToken, resolveGuestHash, readGuestToken } from '@/lib/checkout/guest-session';
 import { parseReservation, reserveTickets } from '@/lib/checkout/reservation';
 
 export const runtime = 'nodejs';
 
 export async function POST(request: NextRequest) {
   if (!checkoutEnabled()) return NextResponse.json({ success: false }, { status: 503 });
-  const expectedOrigin = process.env.FASTRIFA_CHECKOUT_ORIGIN;
-  if (!expectedOrigin || request.headers.get('origin') !== expectedOrigin) {
+  const expectedOrigin = getCheckoutOrigin(request);
+  if (!expectedOrigin) {
     return NextResponse.json({ success: false }, { status: 403 });
   }
 

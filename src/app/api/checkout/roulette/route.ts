@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerFirestore } from '@/lib/firebase/server-firestore';
-import { checkoutEnabled, createGuestToken, guestCookieName, guestSessionLifetime, resolveGuestHash, readGuestToken } from '@/lib/checkout/guest-session';
+import { getCheckoutOrigin, checkoutEnabled, createGuestToken, guestCookieName, guestSessionLifetime, resolveGuestHash, readGuestToken } from '@/lib/checkout/guest-session';
 import { resolveOrganizer } from '@/lib/checkout/organizer';
 import { canUsePartnerAccess, partnerAccessRef } from '@/lib/checkout/partner-access';
 import { issueRouletteGrant } from '@/lib/checkout/roulette';
@@ -9,8 +9,8 @@ export const runtime = 'nodejs';
 
 export async function POST(request: NextRequest) {
   if (!checkoutEnabled()) return NextResponse.json({ error: 'Roleta indisponível.' }, { status: 503 });
-  const origin = process.env.FASTRIFA_CHECKOUT_ORIGIN;
-  if (!origin || request.headers.get('origin') !== origin) return NextResponse.json({}, { status: 403 });
+  const origin = getCheckoutOrigin(request);
+  if (!origin) return NextResponse.json({}, { status: 403 });
 
   try {
     const body = await request.json();

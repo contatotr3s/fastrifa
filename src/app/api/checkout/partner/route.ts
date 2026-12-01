@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerFirestore } from '@/lib/firebase/server-firestore';
-import { checkoutEnabled } from '@/lib/checkout/guest-session';
+import { getCheckoutOrigin, checkoutEnabled } from '@/lib/checkout/guest-session';
 import { resolveOrganizer } from '@/lib/checkout/organizer';
 import { canUsePartnerAccess, partnerAccessRef, projectPartner, replacePartnerAccess } from '@/lib/checkout/partner-access';
 
@@ -9,8 +9,8 @@ const headers = { 'Cache-Control': 'private, no-store' };
 
 export async function POST(request: NextRequest) {
   if (!checkoutEnabled()) return NextResponse.json({}, { status: 503, headers });
-  const origin = process.env.FASTRIFA_CHECKOUT_ORIGIN;
-  if (!origin || request.headers.get('origin') !== origin) return NextResponse.json({}, { status: 403, headers });
+  const origin = getCheckoutOrigin(request);
+  if (!origin) return NextResponse.json({}, { status: 403, headers });
 
   try {
     const body = await request.json();

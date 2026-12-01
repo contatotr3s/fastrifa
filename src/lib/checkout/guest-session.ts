@@ -29,3 +29,11 @@ export async function resolveGuestHash(db: Firestore, token: string) {
   return typeof ownerHash === 'string' && /^[a-f0-9]{64}$/.test(ownerHash) &&
     Number(alias.get('expiresAt')) > Date.now() ? ownerHash : hash;
 }
+
+export function getCheckoutOrigin(request: NextRequest): string | null {
+  const origin = request.headers.get('origin');
+  const allowed = process.env.FASTRIFA_CHECKOUT_ORIGIN?.split(',').map((value) => value.trim());
+  if (!origin || !allowed?.includes(origin)) return null;
+  const host = request.headers.get('host') ?? request.nextUrl.host;
+  return new URL(origin).host === host ? origin : null;
+}
