@@ -33,7 +33,16 @@ export async function GET(
     })));
 
     return Response.json({ occupied }, { headers: { 'Cache-Control': 'no-store' } });
-  } catch {
+  } catch (error) {
+    const code = (error as { code?: unknown })?.code;
+    const category = !process.env.FIREBASE_SERVER_PROJECT_ID ? 'project-not-configured'
+      : !process.env.FIREBASE_SERVER_CREDENTIALS ? 'credentials-not-configured'
+      : error instanceof SyntaxError ? 'invalid-credentials-json'
+      : error instanceof Error && error.message === 'Firebase server project mismatch.' ? 'project-mismatch'
+      : typeof code === 'number' ? 'firestore-' + code
+      : typeof code === 'string' && /^[a-z0-9/_-]{1,90}$/i.test(code) ? code
+      : 'unexpected-error';
+    console.error('FastRifa checkout availability:', category);
     return Response.json({ error: 'Não foi possível consultar as cotas.' }, { status: 503 });
   }
 }
