@@ -197,7 +197,7 @@ export default function NewRafflePage() {
         cleanKeyword,
         profile?.brand_name || profile?.full_name || 'FastRifa'
       );
-      await createRaffle({
+      const raffleId = await createRaffle({
         user_id: user.uid,
         title,
         subtitle: subtitle.trim() || null,
@@ -223,7 +223,7 @@ export default function NewRafflePage() {
         draw_date: null,
       });
 
-      router.push(`/admin/rifas/${identity.slug}?created=true`);
+      router.push(`/admin/rifas/${raffleId}?created=true`);
     } catch (err: unknown) {
       const errorObj = err as { message?: string };
       setError(errorObj.message || 'Erro ao criar rifa.');

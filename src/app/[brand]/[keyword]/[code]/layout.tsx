@@ -1,3 +1,5 @@
+import { checkoutEnabled } from '@/lib/checkout/guest-session';
+import { getPublicRaffleByBrandPath } from '@/lib/checkout/public-raffle';
 import type { Metadata } from 'next';
 import { getRaffleByPublicParams } from '@/lib/firebase/raffles';
 import { getRafflePublicPath } from '@/lib/raffle-urls';
@@ -15,7 +17,9 @@ export async function generateMetadata({
     return { title: 'Campanha - FastRifa' };
   }
 
-  const raffle = await getRaffleByPublicParams(brand, keyword, code);
+  const raffle = await (checkoutEnabled()
+    ? getPublicRaffleByBrandPath(brand, keyword, code)
+    : getRaffleByPublicParams(brand, keyword, code)).catch(() => null);
   if (!raffle) {
     return {
       title: 'Campanha Não Encontrada | FastRifa',

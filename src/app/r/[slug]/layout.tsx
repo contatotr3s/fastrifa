@@ -16,7 +16,7 @@ export async function generateMetadata({
     return { title: 'Campanha - FastRifa' };
   }
 
-  const raffle = await (checkoutEnabled() ? getPublicRaffle('slug', slug) : getRaffleBySlug(slug));
+  const raffle = await (checkoutEnabled() ? getPublicRaffle('slug', slug) : getRaffleBySlug(slug)).catch(() => null);
   if (!raffle) {
     return {
       title: 'Campanha Não Encontrada | FastRifa',

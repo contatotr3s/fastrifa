@@ -1,5 +1,6 @@
 import { getServerFirestore } from '@/lib/firebase/server-firestore';
 import { normalizeDiscountConfig } from '@/lib/discounts';
+import { RESERVED_ROOT_SLUGS, sanitizePrizeKeyword } from '@/lib/raffle-urls';
 import type { Raffle } from '@/types/database.types';
 
 export async function getPublicRaffle(field: 'id' | 'slug' | 'short_code', value: string, slug?: string) {
@@ -23,4 +24,13 @@ export async function getPublicRaffle(field: 'id' | 'slug' | 'short_code', value
     };
   }
   return null;
+}
+
+export async function getPublicRaffleByBrandPath(brand: string, keyword: string, code: string) {
+  if (RESERVED_ROOT_SLUGS.has(brand.toLowerCase())) return null;
+  const cleanKeyword = sanitizePrizeKeyword(keyword);
+  const cleanCode = code.toLowerCase().trim();
+  if (!cleanKeyword || !cleanCode) return null;
+  return await getPublicRaffle('slug', cleanKeyword + '-' + cleanCode)
+    ?? getPublicRaffle('short_code', cleanCode, cleanKeyword);
 }

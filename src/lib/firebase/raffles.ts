@@ -339,6 +339,23 @@ async function fetchPublicRaffle(field: 'id' | 'slug' | 'short_code', value: str
   return { user_id: '', pix_key: '', pix_key_type: 'random', ...await response.json() };
 }
 
+export async function getManagedRaffle(idOrSlug: string, canReadAll = false): Promise<Raffle | null> {
+  await auth.authStateReady();
+  const user = auth.currentUser;
+  if (!user || !idOrSlug) return null;
+  const raffles = collection(db, 'raffles');
+  try {
+    const result = await getDoc(doc(raffles, idOrSlug));
+    if (result.exists()) return { id: result.id, ...(result.data() as Omit<Raffle, 'id'>) };
+  } catch (error) {
+    if ((error as { code?: string }).code !== 'permission-denied') throw error;
+  }
+  const scope = canReadAll ? [where('slug', '==', idOrSlug)]
+    : [where('slug', '==', idOrSlug), where('user_id', '==', user.uid)];
+  const result = (await getDocs(query(raffles, ...scope))).docs[0];
+  return result ? { id: result.id, ...(result.data() as Omit<Raffle, 'id'>) } : null;
+}
+
 export async function getRaffleById(raffleIdOrSlug: string): Promise<Raffle | null> {
   if (!raffleIdOrSlug || raffleIdOrSlug === 'demo-raffle-01') return null;
 
@@ -504,6 +521,14 @@ export async function createRaffle(
   data: Omit<Raffle, 'id' | 'created_at' | 'updated_at'>
 ): Promise<string> {
   const now = new Date().toISOString();
+  if (privateCheckoutPreview) {
+    await auth.authStateReady();
+    if (auth.currentUser?.uid !== data.user_id) {
+      throw new Error('Entre novamente para criar a campanha.');
+    }
+    const ref = await addDoc(collection(db, 'raffles'), { ...data, created_at: now, updated_at: now });
+    return ref.id;
+  }
   const newId = 'raf_' + Math.random().toString(36).substring(2, 10);
   const newRaffle: Raffle = {
     ...data,

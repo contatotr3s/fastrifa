@@ -4,7 +4,7 @@ import { use, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth, MASTER_EMAIL } from '@/lib/firebase/auth-context';
-import { getRaffleById, getRaffleOrders } from '@/lib/firebase/raffles';
+import { getManagedRaffle, getRaffleOrders } from '@/lib/firebase/raffles';
 import RaffleManager from './raffle-manager';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import type { Raffle, Order } from '@/types/database.types';
@@ -33,23 +33,31 @@ export default function AdminRaffleDetailsPage({
       return;
     }
 
-    if (user && id) {
-      Promise.all([getRaffleById(id), getRaffleOrders(id)])
-        .then(([raffleData, ordersData]) => {
+    if (!authLoading && user && id) {
+      let active = true;
+      setLoading(true);
+      setError(null);
+      getManagedRaffle(id, isMaster)
+        .then(async (raffleData) => {
+          if (!active) return;
           if (!raffleData) {
             setError('Campanha não encontrada.');
           } else if (raffleData.user_id !== user.uid && !isMaster) {
             setError('Você não tem permissão para gerenciar esta campanha.');
           } else {
+            const ordersData = await getRaffleOrders(raffleData.id);
+            if (!active) return;
             setRaffle(raffleData);
             setOrders(ordersData);
           }
         })
         .catch((err) => {
+          if (!active) return;
           console.error(err);
           setError('Erro ao carregar os dados da campanha.');
         })
-        .finally(() => setLoading(false));
+        .finally(() => { if (active) setLoading(false); });
+      return () => { active = false; };
     }
   }, [user, profile, authLoading, id, router, isMaster]);
 
