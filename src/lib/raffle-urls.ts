@@ -7,6 +7,7 @@ export const RESERVED_ROOT_SLUGS = new Set([
   'cadastro',
   'r',
   'parceiro',
+  'meus-bilhetes',
   'criador',
   'auth',
   'dashboard',

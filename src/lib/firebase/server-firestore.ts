@@ -24,5 +24,5 @@ export function getServerFirestore() {
   } else if (!useEmulator) {
     credential = applicationDefault();
   }
-  return getFirestore(initializeApp({ projectId, credential }, appName));
+  return getFirestore(initializeApp({ projectId, ...(credential && { credential }) }, appName));
 }

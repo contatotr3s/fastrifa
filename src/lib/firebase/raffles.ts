@@ -1,3 +1,4 @@
+import { fetchPublicAvailability, privateCheckoutPreview } from '@/lib/checkout/public-client';
 import { projectOccupiedTickets } from './public-availability';
 import {
   collection,
@@ -438,6 +439,8 @@ export async function getRaffleBySlug(slug: string): Promise<Raffle | null> {
 
   if (!raffleData) return null;
 
+  if (privateCheckoutPreview) return raffleData;
+
   // 3. Sincroniza sempre os dados de marca mais recentes do perfil do criador (cor, logo, nome)
   try {
     const activeDb = await getPublicFirestore();
@@ -570,6 +573,7 @@ export function computeOccupiedTicketsFromOrders(
 export async function getOccupiedTickets(
   raffleId: string
 ): Promise<OccupiedTicket[]> {
+  if (privateCheckoutPreview && typeof window !== 'undefined') return fetchPublicAvailability(raffleId);
   const orders = await getRaffleOrders(raffleId);
   return computeOccupiedTicketsFromOrders(orders);
 }
@@ -577,6 +581,27 @@ export async function getOccupiedTickets(
 export async function createOrder(
   data: Omit<Order, 'id' | 'created_at' | 'paid_at'>
 ): Promise<{ success: boolean; orderId?: string; error?: string; conflictingTicket?: number }> {
+  if (privateCheckoutPreview && (!data.sale_channel || data.sale_channel === 'public')) {
+    try {
+      const response = await fetch('/api/checkout/reservations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const result = await response.json();
+      if (response.ok && typeof result.orderId === 'string') {
+        return { success: true, orderId: result.orderId };
+      }
+      return {
+        success: false,
+        error: result.error || 'Não foi possível confirmar a reserva.',
+        conflictingTicket: result.conflictingTicket,
+      };
+    } catch {
+      return { success: false, error: 'Não foi possível confirmar a reserva. Verifique a disponibilidade antes de tentar novamente.' };
+    }
+  }
+
   const raffle = await getRaffleById(data.raffle_id);
   if (!raffle || raffle.status !== 'active') {
     return {

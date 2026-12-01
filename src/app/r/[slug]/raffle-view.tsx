@@ -1,4 +1,5 @@
 'use client';
+import { privateCheckoutPreview, subscribeToPublicAvailability } from '@/lib/checkout/public-client';
 
 import { useState, useMemo, useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -316,9 +317,7 @@ export default function RafflePublicView({
       }
     });
 
-    const unsubOrders = subscribeToRaffleOrders(raffle.id, (orders) => {
-      setLiveOrders(orders);
-      const liveOccupied = computeOccupiedTicketsFromOrders(orders);
+    const applyAvailability = (liveOccupied: OccupiedTicket[]) => {
       setOccupiedTickets(liveOccupied);
 
       const liveOccupiedSet = new Set(liveOccupied.map((t) => t.ticket_number));
@@ -332,7 +331,13 @@ export default function RafflePublicView({
         }
         return filtered;
       });
-    });
+    };
+    const unsubOrders = privateCheckoutPreview
+      ? subscribeToPublicAvailability(raffle.id, applyAvailability)
+      : subscribeToRaffleOrders(raffle.id, (orders) => {
+          setLiveOrders(orders);
+          applyAvailability(computeOccupiedTicketsFromOrders(orders));
+        });
 
     return () => {
       unsubRaffle();

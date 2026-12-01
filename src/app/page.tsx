@@ -345,6 +345,11 @@ export default function HomePage() {
             <ScrollToTopButton />
           </div>
         </div>
+        {process.env.NEXT_PUBLIC_FASTRIFA_PRIVATE_CHECKOUT === 'true' && (
+          <div className="mx-auto mt-5 flex max-w-[1336px] justify-center">
+            <Link href="/meus-bilhetes" className="ora-btn-secondary px-4 py-2 text-sm">Meus bilhetes</Link>
+          </div>
+        )}
       </footer>
     </div>
   );

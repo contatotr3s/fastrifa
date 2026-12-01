@@ -1,4 +1,5 @@
 'use client';
+import { privateCheckoutPreview, subscribeToPublicAvailability } from '@/lib/checkout/public-client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -247,6 +248,13 @@ export default function PhysicalCartelaPixView({
           }
         });
 
+        if (privateCheckoutPreview && checkoutMode !== 'partner') {
+          unsubOrders = subscribeToPublicAvailability(data.id, (tickets) => {
+            if (active) setOccupiedTickets(tickets);
+          });
+          return;
+        }
+
         unsubOrders = subscribeToRaffleOrders(data.id, (liveOrders) => {
           if (!active) return;
           setOrders(liveOrders);
@@ -270,7 +278,7 @@ export default function PhysicalCartelaPixView({
         document.documentElement.setAttribute('data-theme', globalTheme);
       }
     };
-  }, [raffleId, slug, brand, keyword, code]);
+  }, [raffleId, slug, brand, keyword, code, checkoutMode]);
 
   // Determinação segura do modo efetivo (organizador direto exige autoria ou Master)
   const isMaster = Boolean(
