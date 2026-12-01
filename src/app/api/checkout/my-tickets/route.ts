@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerFirestore } from '@/lib/firebase/server-firestore';
-import { checkoutEnabled, hashGuestToken, readGuestToken } from '@/lib/checkout/guest-session';
+import { checkoutEnabled, resolveGuestHash, readGuestToken } from '@/lib/checkout/guest-session';
 
 export const runtime = 'nodejs';
 
@@ -12,9 +12,10 @@ export async function GET(request: NextRequest) {
   if (!token) return NextResponse.json({ orders: [] }, { headers });
 
   try {
-    const orders = await getServerFirestore().collection('orders')
-      .where('guest_session_hash', '==', hashGuestToken(token))
-      .select('raffle_id', 'ticket_numbers', 'status', 'total_amount', 'created_at', 'guest_session_expires_at')
+    const db = getServerFirestore();
+    const orders = await db.collection('orders')
+      .where('guest_session_hash', '==', await resolveGuestHash(db, token))
+      .select('raffle_id', 'ticket_numbers', 'status', 'total_amount', 'discount_percent', 'created_at', 'guest_session_expires_at')
       .get();
     return NextResponse.json({
       orders: orders.docs
@@ -25,6 +26,7 @@ export async function GET(request: NextRequest) {
           tickets: order.get('ticket_numbers'),
           status: order.get('status'),
           amount: order.get('total_amount'),
+          discount_percent: order.get('discount_percent') ?? 0,
           createdAt: order.get('created_at'),
         }))
         .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))),

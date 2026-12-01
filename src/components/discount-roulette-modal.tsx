@@ -16,6 +16,7 @@ interface DiscountRouletteModalProps {
   alreadyWonPercent?: number | null;
   minExclusivePercent?: number | null;
   spinRound?: number;
+  requestSpin?: () => Promise<{ index: number; percent: number }>;
   onWin: (percent: number) => void;
 }
 
@@ -27,12 +28,14 @@ export default function DiscountRouletteModal({
   alreadyWonPercent,
   minExclusivePercent,
   spinRound = 1,
+  requestSpin,
   onWin,
 }: DiscountRouletteModalProps) {
   const safeOptions = options && options.length >= 2 ? options.slice(0, 6) : [5, 10, 15, 20];
   const isGreen = brandColor === 'green';
 
   const [isSpinning, setIsSpinning] = useState(false);
+  const [spinError, setSpinError] = useState<string | null>(null);
   const [rotation, setRotation] = useState(0);
   const [wonPercent, setWonPercent] = useState<number | null>(alreadyWonPercent || null);
 
@@ -56,16 +59,25 @@ export default function DiscountRouletteModal({
     minExclusivePercent && minExclusivePercent > 0 && distribution.minEligiblePercent
   );
 
-  function handleSpin() {
+  async function handleSpin() {
     if (isSpinning || wonPercent) return;
 
-    const picked = pickWeightedRouletteSlice(safeOptions, minExclusivePercent);
-    if (!picked) return;
-
-    const visualIndex = renderedSlices.findIndex(
-      (entry) => entry.index === picked.index
-    );
-    if (visualIndex < 0) return;
+    setSpinError(null);
+    setIsSpinning(true);
+    let picked;
+    try {
+      picked = requestSpin ? await requestSpin() : pickWeightedRouletteSlice(safeOptions, minExclusivePercent);
+    } catch (error) {
+      setSpinError(error instanceof Error ? error.message : 'Não foi possível girar a roleta.');
+      setIsSpinning(false);
+      return;
+    }
+    const visualIndex = picked ? renderedSlices.findIndex((entry) => entry.index === picked.index) : -1;
+    if (!picked || visualIndex < 0) {
+      setSpinError('Atualize a campanha para consultar os descontos disponíveis.');
+      setIsSpinning(false);
+      return;
+    }
 
     const chosenPercent = picked.percent;
     // Ponteiro está no topo (0 deg). Fatia i ocupa [i*sliceAngle, (i+1)*sliceAngle] a partir do topo em sentido horário.
@@ -76,7 +88,6 @@ export default function DiscountRouletteModal({
     const baseTurns = 360 * 5;
     const finalRotation = rotation - (rotation % 360) + baseTurns + targetMod;
 
-    setIsSpinning(true);
     setRotation(finalRotation);
 
     window.setTimeout(() => {
@@ -112,6 +123,7 @@ export default function DiscountRouletteModal({
   return (
     <div className="fixed inset-0 z-50 bg-[#0D1729]/60 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto animate-in fade-in duration-150">
       <div className="ora-card rounded-[28px] max-w-md w-full p-5 sm:p-7 space-y-5 text-center relative my-auto border border-[#D9E5F7] shadow-2xl">
+        {spinError && <p role="alert" className="text-sm text-red-700">{spinError}</p>}
         <button
           type="button"
           onClick={onClose}

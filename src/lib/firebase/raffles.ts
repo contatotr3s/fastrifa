@@ -579,11 +579,14 @@ export async function getOccupiedTickets(
 }
 
 export async function createOrder(
-  data: Omit<Order, 'id' | 'created_at' | 'paid_at'>
+  data: Omit<Order, 'id' | 'created_at' | 'paid_at'>,
+  options?: { partnerToken?: string; sellerDraft?: string },
 ): Promise<{ success: boolean; orderId?: string; error?: string; conflictingTicket?: number }> {
   if (privateCheckoutPreview) {
     try {
       const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      if (options?.sellerDraft) headers['X-Seller-Draft'] = options.sellerDraft;
+      if (options?.partnerToken) headers['X-Partner-Access'] = options.partnerToken;
       if (data.sale_channel === 'organizer_direct') {
         const token = await auth.currentUser?.getIdToken();
         if (!token) return { success: false, error: 'Entre no painel para reservar.' };

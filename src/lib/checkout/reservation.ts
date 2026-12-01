@@ -1,3 +1,5 @@
+import { canUsePartnerAccess, partnerAccessRef } from './partner-access';
+import { loadRouletteHistory, rouletteGrantRef, type RouletteGrant } from './roulette';
 import type { Firestore } from 'firebase-admin/firestore';
 import { calculateDiscountedPricing, normalizeDiscountConfig, roundCurrency } from '@/lib/discounts';
 import { formatBrazilMobile, isValidBrazilMobile } from '@/lib/validators';
@@ -47,6 +49,9 @@ export async function reserveTickets(
   sessionHash: string | null,
   sessionExpiresAt: number,
   organizer?: { uid: string; isMaster: boolean },
+  partnerToken?: string | null,
+  sellerDraft?: string | null,
+  guestAliasHash?: string | null,
 ) {
   const raffleRef = db.collection('raffles').doc(input.raffleId);
   const lockRef = db.collection('reservation_locks').doc(input.raffleId);
@@ -55,7 +60,7 @@ export async function reserveTickets(
     .where('raffle_id', '==', input.raffleId)
     .select('ticket_numbers', 'status');
 
-  return db.runTransaction(async (tx) => {
+  const transact = () => db.runTransaction(async (tx) => {
     // A mesma trava serializa as novas reservas, inclusive numa campanha sem pedidos.
     const [raffleSnapshot] = await Promise.all([tx.get(raffleRef), tx.get(lockRef)]);
     const raffle = raffleSnapshot.data() as Raffle | undefined;
@@ -70,9 +75,11 @@ export async function reserveTickets(
     let partner: RafflePartner | null = null;
     if (input.channel === 'partner') {
       const partnerRef = db.collection('raffle_partners').doc(input.partnerId!);
-      const snapshot = await tx.get(partnerRef);
+      const accessRef = partnerToken ? partnerAccessRef(db, partnerToken) : null;
+      if (!accessRef) return { kind: 'forbidden', error: 'Use o novo link de vendas do parceiro.' } as const;
+      const [snapshot, access] = await Promise.all([tx.get(partnerRef), tx.get(accessRef)]);
       const record = snapshot.data() as RafflePartner | undefined;
-      if (!record || record.status !== 'active' || record.raffle_id !== input.raffleId ||
+      if (!record || !canUsePartnerAccess(snapshot, access, input.partnerId!) || record.status !== 'active' || record.raffle_id !== input.raffleId ||
           record.organizer_id !== raffle.user_id) {
         return { kind: 'forbidden', error: 'Vínculo de parceiro indisponível.' } as const;
       }
@@ -83,15 +90,27 @@ export async function reserveTickets(
       return { kind: 'error', error: 'Há cotas fora da faixa desta campanha.' } as const;
     }
     const config = normalizeDiscountConfig(raffle.discount_config);
-    if (config.mode === 'roulette') {
-      return { kind: 'error', error: 'Reserva privada indisponível para esta promoção no ambiente de teste.' } as const;
-    }
-
-    const price = calculateDiscountedPricing({
+    const rouletteIdentity = sessionHash ?? (sellerDraft && /^[a-f0-9-]{36}$/.test(sellerDraft)
+      ? (partner ? 'partner:' + input.partnerId : 'organizer:' + organizer?.uid) + ':' + sellerDraft
+      : null);
+    const grantRef = config.mode === 'roulette' && rouletteIdentity
+      ? rouletteGrantRef(db, input.raffleId, rouletteIdentity) : null;
+    const grant = grantRef ? (await tx.get(grantRef)).data() as RouletteGrant | undefined : undefined;
+    const history = await loadRouletteHistory(tx, db, grant);
+    const wonPercent = grant && !grant.orderId && grant.expiresAt > Date.now() &&
+      config.roulette_options?.includes(grant.percent) ? grant.percent : history.paidPercent;
+    let price = calculateDiscountedPricing({
       ticketCount: input.ticketNumbers.length,
       unitPrice: raffle.ticket_price,
       config,
+      rouletteWonPercent: wonPercent,
     });
+    if (input.expectedAmount === price.originalAmount && input.expectedAmount !== price.finalAmount) {
+      price = calculateDiscountedPricing({
+        ticketCount: input.ticketNumbers.length, unitPrice: raffle.ticket_price,
+        config: normalizeDiscountConfig(null),
+      });
+    }
     if (price.finalAmount <= 0 || price.finalAmount !== input.expectedAmount) {
       return { kind: 'error', error: 'O valor mudou. Atualize a campanha antes de reservar.' } as const;
     }
@@ -135,7 +154,22 @@ export async function reserveTickets(
       paid_at: null,
       ...(sessionHash && { guest_session_hash: sessionHash, guest_session_expires_at: sessionExpiresAt }),
     });
+    if (grantRef && grant && !grant.orderId && price.discountPercent === grant.percent) {
+      tx.update(grantRef, { orderId: orderRef.id });
+    }
+    if (guestAliasHash && sessionHash && guestAliasHash !== sessionHash) {
+      tx.update(db.collection('checkout_guest_aliases').doc(guestAliasHash), { expiresAt: sessionExpiresAt });
+    }
     tx.set(lockRef, { last_reservation: orderRef.id });
     return { kind: 'success', orderId: orderRef.id } as const;
   });
+
+  try {
+    return await transact();
+  } catch (error) {
+    // Firestore may close a contended transaction before a subsequent read.
+    const failure = error as { code?: number; details?: string };
+    if (failure.code !== 10 && !(failure.code === 3 && failure.details === 'Transaction is invalid or closed.')) throw error;
+    return transact();
+  }
 }

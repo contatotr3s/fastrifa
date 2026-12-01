@@ -16,6 +16,7 @@ import {
   subscribeToRaffleOrders,
 } from '@/lib/firebase/raffles';
 import { getPartnerPayoutsByIds } from '@/lib/firebase/partners';
+import { auth } from '@/lib/firebase/config';
 import { MASTER_EMAIL, useAuth } from '@/lib/firebase/auth-context';
 import {
   getPartnerCheckoutPath,
@@ -105,6 +106,8 @@ export interface PhysicalCartelaPixViewProps {
   checkoutMode?: 'public_pix' | 'organizer_direct' | 'partner';
   requestedOrganizerMode?: boolean;
   partner?: RafflePartner | null;
+  partnerAccessToken?: string;
+  privatePartnerOrders?: Order[];
   onPartnerRefresh?: () => Promise<void> | void;
 }
 
@@ -117,6 +120,8 @@ export default function PhysicalCartelaPixView({
   checkoutMode,
   requestedOrganizerMode = false,
   partner = null,
+  partnerAccessToken,
+  privatePartnerOrders,
   onPartnerRefresh,
 }: PhysicalCartelaPixViewProps) {
   const { user, loading: authLoading } = useAuth();
@@ -189,6 +194,7 @@ export default function PhysicalCartelaPixView({
   const [copiedPayload, setCopiedPayload] = useState(false);
   const [reservationConfirmed, setReservationConfirmed] = useState(false);
 
+  const sellerDraft = useRef<string | undefined>(undefined);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   // Carregamento inicial da rifa + listeners em tempo real
@@ -248,7 +254,7 @@ export default function PhysicalCartelaPixView({
           }
         });
 
-        if (privateCheckoutPreview && checkoutMode !== 'partner') {
+        if (privateCheckoutPreview) {
           unsubOrders = subscribeToPublicAvailability(data.id, (tickets) => {
             if (active) setOccupiedTickets(tickets);
           });
@@ -367,8 +373,8 @@ export default function PhysicalCartelaPixView({
   // Pedidos e confirmações pendentes do parceiro logado por token
   const partnerOrders = useMemo(() => {
     if (effectiveMode !== 'partner' || !partner) return [];
-    return orders.filter((o) => o.partner_id === partner.id);
-  }, [effectiveMode, partner, orders]);
+    return (privatePartnerOrders ?? orders).filter((o) => o.partner_id === partner.id);
+  }, [effectiveMode, partner, orders, privatePartnerOrders]);
 
   const pendingPayoutConfirmationsCount = useMemo(
     () => partnerPayouts.filter((p) => p.status === 'pending_confirmation').length,
@@ -763,7 +769,7 @@ export default function PhysicalCartelaPixView({
           : {}),
         ...partnerPayload,
         status: 'pending',
-      });
+      }, { partnerToken: partnerAccessToken, sellerDraft: sellerDraft.current });
 
       if (!res.success || res.error) {
         setReserveError(
@@ -839,6 +845,7 @@ export default function PhysicalCartelaPixView({
 
   // Zera 100% da sessão de atendimento para o próximo cliente
   function handleResetForNextCustomer() {
+    sellerDraft.current = undefined;
     const fresh = buildInitialPartnerCheckoutSession();
     setBuyerName(fresh.buyerName);
     setBuyerPhone(fresh.buyerPhone);
@@ -880,7 +887,7 @@ export default function PhysicalCartelaPixView({
 
   function copyPartnerCheckoutLink() {
     if (!partner) return;
-    const url = `${getRuntimeOrigin()}${getPartnerCheckoutPath(partner.id)}`;
+    const url = `${getRuntimeOrigin()}${getPartnerCheckoutPath(partnerAccessToken ?? partner.id)}`;
     navigator.clipboard.writeText(url);
     setCopiedPartnerLink(true);
     setTimeout(() => setCopiedPartnerLink(false), 2500);
@@ -2137,6 +2144,26 @@ export default function PhysicalCartelaPixView({
           rouletteHighestPercent > 0 ? rouletteHighestPercent : null
         }
         spinRound={rouletteSpinRound}
+        requestSpin={privateCheckoutPreview ? async () => {
+          const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+          if (partnerAccessToken) headers['X-Partner-Access'] = partnerAccessToken;
+          if (effectiveMode === 'organizer_direct') {
+            const token = await auth.currentUser?.getIdToken();
+            if (!token) throw new Error('Entre no painel para girar.');
+            headers.Authorization = 'Bearer ' + token;
+          }
+          if (effectiveMode !== 'public_pix') sellerDraft.current ??= crypto.randomUUID();
+          const response = await fetch('/api/checkout/roulette', {
+            method: 'POST', headers,
+            body: JSON.stringify({
+              raffleId: raffle.id, count: activeTicketCount, channel: effectiveMode === 'public_pix' ? 'public' : effectiveMode,
+              draft: sellerDraft.current, partnerId: partner?.id,
+            }),
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'Não foi possível girar a roleta.');
+          return result;
+        } : undefined}
         onWin={(pct) => {
           setRouletteWonPercent(pct);
           if (discountStartedAtMs === null) {

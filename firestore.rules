@@ -11,7 +11,7 @@ service cloud.firestore {
 
     // Profiles
     match /profiles/{userId} {
-      allow read: if true;
+      allow read: if isRealAuth() && (request.auth.uid == userId || isMaster());
       allow write: if request.auth != null && (request.auth.uid == userId || isMaster());
       allow delete: if isMaster();
     }
@@ -23,30 +23,21 @@ service cloud.firestore {
       allow update, delete: if request.auth != null && (request.auth.uid == resource.data.user_id || isMaster());
     }
 
-    // Orders
+    // Private checkout: public availability is served by the server projection.
     match /orders/{orderId} {
-      allow read: if true;
-      allow create: if request.resource.data.status == 'pending'
-                    && request.resource.data.ticket_numbers is list
-                    && request.resource.data.ticket_numbers.size() > 0
-                    && request.resource.data.total_amount is number
-                    && request.resource.data.total_amount > 0
-                    && request.resource.data.raffle_id is string
-                    && request.resource.data.raffle_id.size() > 0
-                    && get(/databases/$(database)/documents/raffles/$(request.resource.data.raffle_id)).data.status == 'active'
-                    && (
-                      !(request.resource.data.keys().hasAny(['partner_id']) && request.resource.data.partner_id != null) ||
-                      (
-                        request.resource.data.partner_id is string &&
-                        request.resource.data.partner_id.size() > 0 &&
-                        get(/databases/$(database)/documents/raffle_partners/$(request.resource.data.partner_id)).data.status == 'active' &&
-                        get(/databases/$(database)/documents/raffle_partners/$(request.resource.data.partner_id)).data.raffle_id == request.resource.data.raffle_id
-                      )
-                    );
-      allow update, delete: if isRealAuth() && (
-        isMaster() ||
-        get(/databases/$(database)/documents/raffles/$(resource.data.raffle_id)).data.user_id == request.auth.uid
-      );
+      function mayManageOrder() {
+        return isRealAuth() && (
+          isMaster() ||
+          get(/databases/$(database)/documents/raffles/$(resource.data.raffle_id)).data.user_id == request.auth.uid
+        );
+      }
+
+      allow read, delete: if mayManageOrder();
+      allow update: if mayManageOrder()
+                    && resource.data.status == 'pending'
+                    && request.resource.data.status in ['paid', 'cancelled']
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'paid_at']);
+      // Checkout writes through the Admin SDK transaction. Direct client writes are denied.
     }
 
     // Partner Invites (uso único, expira em 24h)
@@ -99,7 +90,7 @@ service cloud.firestore {
 
     // Raffle Partners (token secreto pessoal por campanha)
     match /raffle_partners/{partnerId} {
-      allow get: if true;
+      allow get: if isRealAuth() && (isMaster() || resource.data.organizer_id == request.auth.uid);
       allow list: if isRealAuth() && (
         isMaster() ||
         resource.data.organizer_id == request.auth.uid

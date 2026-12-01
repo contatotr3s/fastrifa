@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { initializeApp as initAdmin, deleteApp as deleteAdmin } from 'firebase-admin/app';
+import { getFirestore as adminFirestore } from 'firebase-admin/firestore';
+import { initializeApp, deleteApp } from 'firebase/app';
+import { collection, connectFirestoreEmulator, doc, getDoc, getDocs, getFirestore, query, setDoc, updateDoc, where } from 'firebase/firestore/lite';
+
+const projectId = 'demo-fastrifa-checkout-local';
+
+test('regras separam pedidos e perfis privados da disponibilidade pública', async () => {
+  assert.equal(process.env.FIRESTORE_EMULATOR_HOST, '127.0.0.1:8190');
+  const admin = initAdmin({ projectId }, 'private-rules');
+  const db = adminFirestore(admin);
+  const owner = 'fictitious-owner';
+  const raffle = db.collection('raffles').doc('private-rules-test');
+  const order = db.collection('orders').doc('private-rules-test');
+  const profile = db.collection('profiles').doc(owner);
+  const clients = [];
+  const makeClient = (name, uid) => {
+    const app = initializeApp({ projectId, apiKey: 'fake-api-key' }, name);
+    clients.push(app);
+    const fs = getFirestore(app);
+    connectFirestoreEmulator(fs, '127.0.0.1', 8190, uid ? { mockUserToken: { sub: uid } } : {});
+    return fs;
+  };
+  try {
+    await raffle.set({ user_id: owner, status: 'active' });
+    await profile.set({ full_name: 'Nome fictício' });
+    await order.set({ raffle_id: raffle.id, buyer_name: 'Comprador fictício', status: 'pending', paid_at: null });
+    const guest = makeClient('guest');
+    const organizer = makeClient('owner', owner);
+    const other = makeClient('other', 'fictitious-other');
+    const rejected = error => error?.code === 'permission-denied';
+    const ordersFor = db => query(collection(db, 'orders'), where('raffle_id', '==', raffle.id));
+    assert((await getDoc(doc(guest, 'raffles', raffle.id))).exists());
+    await assert.rejects(getDoc(doc(guest, 'profiles', owner)), rejected);
+    await assert.rejects(getDocs(ordersFor(guest)), rejected);
+    await assert.rejects(getDocs(ordersFor(other)), rejected);
+    assert.equal((await getDocs(ordersFor(organizer))).size, 1);
+    await assert.rejects(setDoc(doc(organizer, 'orders', 'direct-write'), { raffle_id: raffle.id, status: 'pending' }), rejected);
+    await updateDoc(doc(organizer, 'orders', order.id), { status: 'paid', paid_at: new Date().toISOString() });
+    await assert.rejects(updateDoc(doc(organizer, 'orders', order.id), { status: 'pending' }), rejected);
+  } finally {
+    await Promise.all(clients.map(deleteApp));
+    await Promise.all([raffle.delete(), order.delete(), profile.delete()]);
+    await deleteAdmin(admin);
+  }
+});

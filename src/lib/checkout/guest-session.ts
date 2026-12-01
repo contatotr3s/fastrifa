@@ -1,3 +1,4 @@
+import type { Firestore } from 'firebase-admin/firestore';
 import { createHash, randomBytes } from 'node:crypto';
 import { type NextRequest } from 'next/server';
 
@@ -19,4 +20,12 @@ export function hashGuestToken(token: string) {
 
 export function checkoutEnabled() {
   return process.env.FASTRIFA_PRIVATE_CHECKOUT === 'true';
+}
+
+export async function resolveGuestHash(db: Firestore, token: string) {
+  const hash = hashGuestToken(token);
+  const alias = await db.collection('checkout_guest_aliases').doc(hash).get();
+  const ownerHash = alias.get('ownerHash');
+  return typeof ownerHash === 'string' && /^[a-f0-9]{64}$/.test(ownerHash) &&
+    Number(alias.get('expiresAt')) > Date.now() ? ownerHash : hash;
 }

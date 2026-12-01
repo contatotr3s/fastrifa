@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { getRafflePartnerByToken } from '@/lib/firebase/partners';
 import PhysicalCartelaPixView from '@/components/physical-cartela-pix-view';
 import { AlertCircle, ArrowLeft, Loader2 } from 'lucide-react';
-import type { RafflePartner } from '@/types/database.types';
+import { privateCheckoutPreview } from '@/lib/checkout/public-client';
+import type { Order, RafflePartner } from '@/types/database.types';
 
 export default function PartnerCheckoutPage({
   params,
@@ -15,12 +16,29 @@ export default function PartnerCheckoutPage({
   const { token } = use(params);
 
   const [partner, setPartner] = useState<RafflePartner | null>(null);
+  const [partnerOrders, setPartnerOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   const loadPartner = useCallback(async () => {
     try {
-      const found = await getRafflePartnerByToken(token);
+      let found: RafflePartner | null;
+      if (privateCheckoutPreview) {
+        const response = await fetch('/api/checkout/partner', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token }),
+        });
+        if (response.ok) {
+          const payload = await response.json();
+          found = payload.partner;
+          setPartnerOrders(payload.orders);
+        } else {
+          found = null;
+          setPartnerOrders([]);
+        }
+      } else {
+        found = await getRafflePartnerByToken(token);
+      }
       if (!found) {
         setPartner(null);
         setError('Acesso de parceiro não encontrado.');
@@ -39,6 +57,9 @@ export default function PartnerCheckoutPage({
   useEffect(() => {
     setLoading(true);
     loadPartner();
+    if (!privateCheckoutPreview) return;
+    const timer = setInterval(() => { if (!document.hidden) void loadPartner(); }, 15_000);
+    return () => clearInterval(timer);
   }, [loadPartner]);
 
   if (loading) {
@@ -80,6 +101,8 @@ export default function PartnerCheckoutPage({
       raffleId={partner.raffle_id}
       checkoutMode="partner"
       partner={partner}
+      partnerAccessToken={privateCheckoutPreview ? token : undefined}
+      privatePartnerOrders={privateCheckoutPreview ? partnerOrders : undefined}
       onPartnerRefresh={loadPartner}
     />
   );

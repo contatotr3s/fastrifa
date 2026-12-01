@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { type FormEvent, useEffect, useState } from 'react';
 import Link from 'next/link';
 import type { OrderStatus } from '@/types/database.types';
 
@@ -18,6 +18,45 @@ export default function MeusBilhetesPage() {
   const [orders, setOrders] = useState<TicketOrder[] | null>(null);
   const [error, setError] = useState(false);
 
+  const [refresh, setRefresh] = useState(0);
+  const [input, setInput] = useState('');
+  const [recoveryCode, setRecoveryCode] = useState('');
+  const [recoveryError, setRecoveryError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  async function recover(action: 'issue' | 'redeem') {
+    setBusy(true);
+    setRecoveryError('');
+    if (action === 'issue') setRecoveryCode('');
+    try {
+      const response = await fetch('/api/checkout/recovery', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action, code: action === 'redeem' ? input.trim().toLowerCase() : undefined }),
+      });
+      if (!response.ok) throw new Error();
+      if (action === 'issue') {
+        const result = await response.json();
+        setRecoveryCode(result.code);
+      } else {
+        setInput('');
+        setRecoveryCode('');
+        setError(false);
+        setOrders(null);
+        setRefresh((value) => value + 1);
+      }
+    } catch {
+      setRecoveryError(action === 'issue' ? 'Não foi possível gerar o código.' : 'Código inválido, vencido ou já utilizado.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function submitRecovery(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    void recover('redeem');
+  }
+
   useEffect(() => {
     const controller = new AbortController();
     fetch('/api/checkout/my-tickets', { cache: 'no-store', signal: controller.signal })
@@ -28,7 +67,7 @@ export default function MeusBilhetesPage() {
       .then(({ orders }) => setOrders(orders))
       .catch(() => { if (!controller.signal.aborted) setError(true); });
     return () => controller.abort();
-  }, []);
+  }, [refresh]);
 
   return (
     <main className="ora-hero-stage min-h-screen px-4 py-12 text-[#0D1729]">
@@ -45,6 +84,29 @@ export default function MeusBilhetesPage() {
                 </li>
               ))}
             </ul>}
+        <section className="ora-card space-y-4 rounded-2xl p-5" aria-label="Recuperação de bilhetes">
+          {orders && orders.length > 0 && (
+            <div className="space-y-3">
+              <p>Guarde um código de uso único para abrir os bilhetes em outro navegador. Gerar outro código invalida o anterior.</p>
+              <button type="button" className="ora-btn-secondary px-5 py-2" disabled={busy} onClick={() => void recover('issue')}>
+                Gerar código de recuperação
+              </button>
+              {recoveryCode && (
+                <output className="block select-all break-all font-mono text-sm" aria-label="Código de recuperação">{recoveryCode}</output>
+              )}
+            </div>
+          )}
+          {orders?.length === 0 && (
+            <form onSubmit={submitRecovery} className="space-y-3">
+              <label htmlFor="recovery-code" className="block font-semibold">Código de recuperação</label>
+              <input id="recovery-code" className="w-full rounded-xl border border-[#D9E5F7] px-3 py-2"
+                autoComplete="off" spellCheck={false} maxLength={64} required value={input}
+                onChange={(event) => setInput(event.target.value)} />
+              <button className="ora-btn-primary px-5 py-2" disabled={busy}>Recuperar bilhetes</button>
+            </form>
+          )}
+          {recoveryError && <p role="alert">{recoveryError}</p>}
+        </section>
         <Link href="/" className="ora-btn-secondary inline-flex px-5 py-2">Voltar ao início</Link>
       </div>
     </main>

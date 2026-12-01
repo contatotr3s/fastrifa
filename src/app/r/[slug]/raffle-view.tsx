@@ -205,6 +205,34 @@ export default function RafflePublicView({
   const [isRemoveMode, setIsRemoveMode] = useState(false);
   const [showDiscountRoulette, setShowDiscountRoulette] = useState(false);
   const [liveOrders, setLiveOrders] = useState<Order[]>([]);
+  const [sessionOrders, setSessionOrders] = useState<Pick<Order, 'id' | 'status' | 'discount_percent'>[]>([]);
+  const rouletteOrders = privateCheckoutPreview ? sessionOrders : liveOrders;
+
+  useEffect(() => {
+    if (!privateCheckoutPreview) return;
+    const controller = new AbortController();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    async function refresh() {
+      try {
+        const response = await fetch('/api/checkout/my-tickets', { signal: controller.signal, cache: 'no-store' });
+        if (response.ok) {
+          const { orders } = await response.json();
+          if (!controller.signal.aborted) {
+            setSessionOrders(orders.filter((order: { raffleId: string }) => order.raffleId === raffle.id));
+          }
+        }
+      } catch {
+        // Mantém o último estado conhecido durante indisponibilidade.
+      } finally {
+        if (!controller.signal.aborted) timer = setTimeout(refresh, 15_000);
+      }
+    }
+    void refresh();
+    return () => {
+      controller.abort();
+      clearTimeout(timer);
+    };
+  }, [raffle.id]);
   const [rouletteState, setRouletteState] = useState<StoredRouletteState>(
     EMPTY_ROULETTE_STATE
   );
@@ -430,9 +458,9 @@ export default function RafflePublicView({
 
   // Sincroniza pagamento confirmado no Firestore para liberar novo giro progressivo da roleta
   useEffect(() => {
-    if (liveOrders.length === 0) return;
+    if (rouletteOrders.length === 0) return;
 
-    const orderMap = new Map(liveOrders.map((o) => [o.id, o]));
+    const orderMap = new Map(rouletteOrders.map((o) => [o.id, o]));
     let maxPaidFromOrders = 0;
 
     for (const tracked of rouletteState.orders) {
@@ -479,7 +507,7 @@ export default function RafflePublicView({
         }
       }
     }
-  }, [liveOrders, rouletteState, raffle.id]);
+  }, [rouletteOrders, rouletteState, raffle.id]);
 
   const rouletteOptions = useMemo(
     () => normalizedDiscount.roulette_options || [5, 10, 15, 20],
@@ -502,11 +530,11 @@ export default function RafflePublicView({
     () =>
       Boolean(
         rouletteState.activeOrderId &&
-          liveOrders.some(
+          rouletteOrders.some(
             (o) => o.id === rouletteState.activeOrderId && o.status === 'pending'
           )
       ),
-    [rouletteState.activeOrderId, liveOrders]
+    [rouletteState.activeOrderId, rouletteOrders]
   );
 
   const effectiveRoulettePercent = useMemo(() => {
@@ -2227,6 +2255,16 @@ export default function RafflePublicView({
             ? Math.max(1, rouletteState.spinsCount)
             : rouletteState.spinsCount + 1
         }
+        requestSpin={privateCheckoutPreview ? async () => {
+          const response = await fetch('/api/checkout/roulette', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ raffleId: raffle.id, count: selectedTickets.length }),
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'Não foi possível girar a roleta.');
+          setDiscountExpiresAt(result.expiresAt);
+          return result;
+        } : undefined}
         onWin={handleRouletteWin}
       />
 

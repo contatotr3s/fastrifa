@@ -1,5 +1,7 @@
 'use client';
 
+import { privateCheckoutPreview } from '@/lib/checkout/public-client';
+
 import { use, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -270,6 +272,13 @@ export default function PartnerInvitePage({
         return;
       }
 
+      if (privateCheckoutPreview) {
+        const latestInvite = await getPartnerInviteByToken(token);
+        if (latestInvite) setInvite(latestInvite);
+        setSavedLocalPartnerToken(null);
+        setSubmitting(false);
+        return;
+      }
       savePartnerAccessToken(invite.raffle_id, result.partner.id);
       router.replace(getPartnerCheckoutPath(result.partner.id));
     } catch (err) {
@@ -391,7 +400,7 @@ export default function PartnerInvitePage({
               </p>
             </div>
 
-            {isUsed && savedLocalPartnerToken ? (
+            {isUsed && savedLocalPartnerToken && (!privateCheckoutPreview || savedLocalPartnerToken.startsWith('p2_')) ? (
               <div className="space-y-3 pt-1">
                 <div className="p-3 rounded-[16px] bg-[#ECFDF5] border border-[#A7F3D0] text-xs text-[#065F46] font-medium">
                   Encontramos seu acesso salvo neste aparelho para esta campanha!
@@ -407,7 +416,9 @@ export default function PartnerInvitePage({
             ) : (
               <div className="p-3.5 rounded-[16px] bg-[#FFFBEB] border border-[#FDE68A] text-xs text-[#92400E] leading-relaxed">
                 Solicite ao organizador da campanha o envio de um{' '}
-                <strong>novo link de convite</strong> (ou o reenvio do seu link pessoal de checkout, caso já tenha concluído o cadastro).
+                {privateCheckoutPreview && isUsed
+                  ? <strong>novo link pessoal de vendas</strong>
+                  : <strong>novo link de convite</strong>}.
               </div>
             )}
 

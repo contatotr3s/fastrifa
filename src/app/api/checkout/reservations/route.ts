@@ -1,7 +1,7 @@
-import { getAuth } from 'firebase-admin/auth';
+import { resolveOrganizer } from '@/lib/checkout/organizer';
 import { NextRequest, NextResponse } from 'next/server';
-import { getServerFirebaseApp, getServerFirestore } from '@/lib/firebase/server-firestore';
-import { checkoutEnabled, createGuestToken, guestCookieName, guestSessionLifetime, hashGuestToken, readGuestToken } from '@/lib/checkout/guest-session';
+import { getServerFirestore } from '@/lib/firebase/server-firestore';
+import { checkoutEnabled, createGuestToken, guestCookieName, guestSessionLifetime, hashGuestToken, resolveGuestHash, readGuestToken } from '@/lib/checkout/guest-session';
 import { parseReservation, reserveTickets } from '@/lib/checkout/reservation';
 
 export const runtime = 'nodejs';
@@ -25,31 +25,20 @@ export async function POST(request: NextRequest) {
 
   const token = input.channel === 'public' ? (readGuestToken(request) ?? createGuestToken()) : null;
   try {
-    let organizer: { uid: string; isMaster: boolean } | undefined;
-    if (input.channel === 'organizer_direct') {
-      const authorization = request.headers.get('authorization');
-      if (!authorization?.startsWith('Bearer ')) {
-        return NextResponse.json({ success: false, error: 'Entre no painel para reservar.' }, { status: 401 });
-      }
-      try {
-        const identity = await getAuth(getServerFirebaseApp()).verifyIdToken(authorization.slice(7), true);
-        if (identity.email === 'leitor.publico@fastrifa.com') {
-          return NextResponse.json({ success: false, error: 'Sessão inválida.' }, { status: 403 });
-        }
-        organizer = {
-          uid: identity.uid,
-          isMaster: identity.email_verified === true && identity.email === 'dancos3@gmail.com',
-        };
-      } catch {
-        return NextResponse.json({ success: false, error: 'Sessão inválida.' }, { status: 401 });
-      }
+    const organizer = input.channel === 'organizer_direct' ? await resolveOrganizer(request) : null;
+    if (input.channel === 'organizer_direct' && !organizer) {
+      return NextResponse.json({ success: false, error: 'Entre no painel para reservar.' }, { status: 401 });
     }
+    const db = getServerFirestore();
     const result = await reserveTickets(
-      getServerFirestore(),
+      db,
       input,
-      token ? hashGuestToken(token) : null,
+      token ? await resolveGuestHash(db, token) : null,
       Date.now() + guestSessionLifetime * 1000,
-      organizer,
+      organizer ?? undefined,
+      request.headers.get('x-partner-access'),
+      request.headers.get('x-seller-draft'),
+      token ? hashGuestToken(token) : null,
     );
     if (result.kind !== 'success') {
       return NextResponse.json(

@@ -1,4 +1,6 @@
 'use client';
+import { auth } from '@/lib/firebase/config';
+import { privateCheckoutPreview } from '@/lib/checkout/public-client';
 
 import { use, useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -305,6 +307,28 @@ export default function RafflePartnersAdminPage({
       setTimeout(() => {
         setCopiedKey((prev) => (prev === key ? null : prev));
       }, 2200);
+    }
+  }
+
+  async function copyPartnerLink(partnerId: string, legacyUrl: string) {
+    if (!privateCheckoutPreview) {
+      handleCopyText('partner-link-' + partnerId, legacyUrl);
+      return;
+    }
+    try {
+      const idToken = await auth.currentUser?.getIdToken();
+      if (!idToken) throw new Error('Sessão ausente');
+      const response = await fetch('/api/checkout/partner', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + idToken },
+        body: JSON.stringify({ action: 'replace', partnerId }),
+      });
+      if (!response.ok) throw new Error('Não foi possível gerar o link');
+      const { token } = await response.json();
+      await navigator.clipboard.writeText(shareOrigin + getPartnerCheckoutPath(token));
+      setCopiedKey('partner-link-' + partnerId);
+    } catch {
+      showTemporaryFeedback('Não foi possível gerar ou copiar o link de vendas.');
     }
   }
 
@@ -839,12 +863,7 @@ export default function RafflePartnersAdminPage({
                     <div className="flex flex-wrap items-center gap-2 shrink-0">
                       <button
                         type="button"
-                        onClick={() =>
-                          handleCopyText(
-                            `partner-link-${partner.id}`,
-                            partnerCheckoutUrl
-                          )
-                        }
+                        onClick={() => void copyPartnerLink(partner.id, partnerCheckoutUrl)}
                         className="ora-btn-secondary rounded-full px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         {isCopied ? (
@@ -853,7 +872,7 @@ export default function RafflePartnersAdminPage({
                           <Copy className="w-3.5 h-3.5 text-[#0869F5]" />
                         )}
                         <span>
-                          {isCopied ? 'Link Copiado!' : 'Copiar Link de Vendas'}
+                          {isCopied ? 'Link Copiado!' : privateCheckoutPreview ? 'Gerar novo link de vendas' : 'Copiar Link de Vendas'}
                         </span>
                       </button>
 
