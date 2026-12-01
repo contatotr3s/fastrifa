@@ -624,7 +624,6 @@ export async function createOrder(
   }
 
   const now = new Date().toISOString();
-  const orderId = 'ord_' + Math.random().toString(36).substring(2, 10);
 
   const sanitizedData: Record<string, unknown> = {};
   for (const [key, value] of Object.entries({
@@ -642,13 +641,13 @@ export async function createOrder(
     }
   }
 
-  const newOrder: Order = {
+  const orderWithoutId: Omit<Order, 'id'> = {
     ...(sanitizedData as Omit<Order, 'id' | 'created_at' | 'paid_at'>),
-    id: orderId,
     created_at: now,
     paid_at: null,
   };
 
+  let persistedOrderId: string;
   try {
     const activeDb = await getPublicFirestore();
     const docRef = await addDoc(collection(activeDb, 'orders'), {
@@ -656,7 +655,7 @@ export async function createOrder(
       created_at: now,
       paid_at: null,
     });
-    newOrder.id = docRef.id;
+    persistedOrderId = docRef.id;
   } catch (err) {
     const code = (err as { code?: string })?.code;
     if (
@@ -670,13 +669,21 @@ export async function createOrder(
           'Não foi possível registrar a reserva: campanha indisponível ou vínculo de parceiro inativo.',
       };
     }
-    console.warn('Error saving order to Firestore, saved locally:', err);
+    console.warn('Error saving order to Firestore:', err);
+    return {
+      success: false,
+      error: 'Não foi possível confirmar a reserva. Atualize a página e confira as cotas antes de tentar novamente.',
+    };
   }
 
-  const current = getLocalOrders();
-  saveLocalOrders([newOrder, ...current]);
+  // A falha no cache local não invalida uma reserva confirmada pelo Firestore.
+  try {
+    saveLocalOrders([{ ...orderWithoutId, id: persistedOrderId }, ...getLocalOrders()]);
+  } catch {
+    console.warn('Could not cache the confirmed order locally.');
+  }
 
-  return { success: true, orderId: newOrder.id };
+  return { success: true, orderId: persistedOrderId };
 }
 
 export async function updateOrderStatus(
