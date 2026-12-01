@@ -1,3 +1,4 @@
+import { projectOccupiedTickets } from './public-availability';
 import {
   collection,
   doc,
@@ -563,24 +564,7 @@ export async function getRaffleOrders(raffleId: string): Promise<Order[]> {
 export function computeOccupiedTicketsFromOrders(
   orders: Order[]
 ): OccupiedTicket[] {
-  const occupiedMap = new Map<number, 'pending' | 'paid'>();
-
-  orders
-    .filter((o) => o.status === 'pending' || o.status === 'paid')
-    .forEach((ord) => {
-      const st = ord.status as 'pending' | 'paid';
-      ord.ticket_numbers?.forEach((num) => {
-        // Se já estiver marcado como 'paid', mantém 'paid'
-        if (occupiedMap.get(num) !== 'paid') {
-          occupiedMap.set(num, st);
-        }
-      });
-    });
-
-  return Array.from(occupiedMap.entries()).map(([ticket_number, status]) => ({
-    ticket_number,
-    status,
-  }));
+  return projectOccupiedTickets(orders);
 }
 
 export async function getOccupiedTickets(
