@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { initializeApp as initAdmin, deleteApp as deleteAdmin } from 'firebase-admin/app';
 import { getFirestore as adminFirestore } from 'firebase-admin/firestore';
 import { initializeApp, deleteApp } from 'firebase/app';
-import { collection, connectFirestoreEmulator, doc, getDoc, getDocs, getFirestore, query, setDoc, updateDoc, where } from 'firebase/firestore/lite';
+import { addDoc, collection, connectFirestoreEmulator, doc, getDoc, getDocs, getFirestore, query, setDoc, updateDoc, where } from 'firebase/firestore/lite';
 
 const projectId = 'demo-fastrifa-checkout-local';
 
@@ -18,6 +18,7 @@ test('regras separam pedidos e perfis privados da disponibilidade pública', asy
   const invite = db.collection('partner_invites').doc('private-rules-test');
   const payout = db.collection('partner_payouts').doc('private-rules-test');
   const clients = [];
+  let createdRaffle;
   const makeClient = (name, uid) => {
     const app = initializeApp({ projectId, apiKey: 'fake-api-key' }, name);
     clients.push(app);
@@ -38,6 +39,14 @@ test('regras separam pedidos e perfis privados da disponibilidade pública', asy
     const ordersFor = db => query(collection(db, 'orders'), where('raffle_id', '==', raffle.id));
     await assert.rejects(getDoc(doc(guest, 'raffles', raffle.id)), rejected);
     assert((await getDoc(doc(organizer, 'raffles', raffle.id))).exists());
+    createdRaffle = await addDoc(collection(organizer, 'raffles'), {
+      user_id: owner, slug: 'nova-rifa-teste', status: 'active',
+    });
+    assert((await getDoc(createdRaffle)).exists());
+    const legacyLink = query(collection(organizer, 'raffles'),
+      where('slug', '==', 'nova-rifa-teste'), where('user_id', '==', owner));
+    assert.deepEqual((await getDocs(legacyLink)).docs.map(raffle => raffle.id), [createdRaffle.id]);
+
     await assert.rejects(getDoc(doc(guest, 'profiles', owner)), rejected);
     await assert.rejects(getDoc(doc(guest, 'partner_invites', invite.id)), rejected);
     await assert.rejects(getDoc(doc(guest, 'partner_payouts', payout.id)), rejected);
@@ -51,6 +60,7 @@ test('regras separam pedidos e perfis privados da disponibilidade pública', asy
   } finally {
     await Promise.all(clients.map(deleteApp));
     await Promise.all([raffle.delete(), order.delete(), profile.delete(), invite.delete(), payout.delete()]);
+    if (createdRaffle) await db.collection('raffles').doc(createdRaffle.id).delete();
     await deleteAdmin(admin);
   }
 });
