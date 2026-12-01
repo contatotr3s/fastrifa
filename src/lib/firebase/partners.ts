@@ -1,3 +1,4 @@
+import { privateCheckoutPreview } from '@/lib/checkout/public-client';
 import {
   arrayUnion,
   collection,
@@ -247,9 +248,25 @@ export async function createPartnerInvite(input: {
   return invite;
 }
 
+async function requestPartnerLink<T>(action: string, token: string, input?: object): Promise<T | null> {
+  try {
+    const response = await fetch('/api/checkout/partner-links', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...input, action, token }),
+      cache: 'no-store',
+    });
+    return response.ok ? await response.json() as T : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function getPartnerInviteByToken(token: string): Promise<PartnerInvite | null> {
   const cleanToken = (token || '').trim();
   if (!cleanToken) return null;
+
+  if (privateCheckoutPreview) return requestPartnerLink<PartnerInvite>('invite', cleanToken);
 
   try {
     const activeDb = await getPublicFirestore();
@@ -274,7 +291,7 @@ export async function acceptPartnerInvite(input: {
   fullName: string;
   cpf: string;
   phoneWhatsapp: string;
-}): Promise<{ success: boolean; partner?: RafflePartner; error?: string }> {
+}): Promise<{ success: boolean; partner?: RafflePartner; accessToken?: string; error?: string }> {
   const cleanToken = (input.inviteToken || '').trim();
   const cleanName = (input.fullName || '').trim();
 
@@ -290,6 +307,12 @@ export async function acceptPartnerInvite(input: {
   const phoneError = getBrazilMobileError(input.phoneWhatsapp);
   if (phoneError) {
     return { success: false, error: phoneError };
+  }
+
+  if (privateCheckoutPreview) {
+    return await requestPartnerLink<{ success: boolean; accessToken: string }>('accept', cleanToken, {
+      fullName: cleanName, cpf: input.cpf, phoneWhatsapp: input.phoneWhatsapp,
+    }) ?? { success: false, error: 'Convite indisponível. Solicite um novo link ao organizador.' };
   }
 
   let invite: PartnerInvite | null = null;
@@ -671,6 +694,8 @@ export async function getPartnerPayoutByToken(
   const cleanToken = (payoutToken || '').trim();
   if (!cleanToken) return null;
 
+  if (privateCheckoutPreview) return requestPartnerLink<PartnerPayout>('payout', cleanToken);
+
   try {
     const activeDb = await getPublicFirestore();
     const snap = await getDoc(doc(activeDb, 'partner_payouts', cleanToken));
@@ -711,6 +736,12 @@ export async function confirmPartnerPayout(
   const cleanToken = (payoutToken || '').trim();
   if (!cleanToken) {
     return { success: false, error: 'Recibo de pagamento não encontrado.' };
+  }
+
+  if (privateCheckoutPreview) {
+    const receipt = await requestPartnerLink<PartnerPayout>('confirm', cleanToken);
+    return receipt ? { success: true, payout: receipt }
+      : { success: false, error: 'Não foi possível confirmar o recebimento. Tente novamente.' };
   }
 
   let payout: PartnerPayout | null = null;

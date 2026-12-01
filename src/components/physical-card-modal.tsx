@@ -793,7 +793,7 @@ export default function PhysicalCardModal({
         ctx2.fillStyle = '#475872';
         ctx2.font = 'bold 17px sans-serif';
         ctx2.fillText(
-          `Valor unitário: R$ ${Number(raffle.ticket_price).toFixed(2)}  |  Chave PIX (${raffle.pix_key_type.toUpperCase()}): ${raffle.pix_key}`,
+          `Valor unitário: R$ ${Number(raffle.ticket_price).toFixed(2)}${raffle.pix_key ? '  |  Chave PIX (' + raffle.pix_key_type.toUpperCase() + '): ' + raffle.pix_key : ''}`,
           88,
           p2HeaderY + 116
         );

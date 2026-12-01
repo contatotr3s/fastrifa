@@ -263,35 +263,36 @@ export default function ConfirmPartnerPayoutPage({
             </span>
           </div>
 
-          {/* Dados do Parceiro & Observação */}
-          <div className="space-y-2.5 text-sm">
-            <div className="flex items-center justify-between gap-3 py-2 border-b border-[#E0E9F7]">
-              <span className="text-xs font-semibold text-[#526480]">
-                Parceiro
-              </span>
-              <span className="font-display font-bold text-[#0D1729] text-right truncate">
-                {payout.partner_name}
-              </span>
-            </div>
-
-            <div className="flex items-center justify-between gap-3 py-2 border-b border-[#E0E9F7]">
-              <span className="text-xs font-semibold text-[#526480]">CPF</span>
-              <span className="font-mono font-bold text-xs text-[#14213A] tabular-nums">
-                {maskCpfDisplay(payout.partner_cpf)}
-              </span>
-            </div>
-
-            {payout.note && (
-              <div className="p-3 rounded-[16px] bg-[#F5F9FF] border border-[#D9E5F7] space-y-1">
-                <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#526480] block">
-                  Observação do organizador
+          {payout.partner_name && (
+            <div className="space-y-2.5 text-sm">
+              <div className="flex items-center justify-between gap-3 py-2 border-b border-[#E0E9F7]">
+                <span className="text-xs font-semibold text-[#526480]">
+                  Parceiro
                 </span>
-                <p className="text-xs sm:text-sm text-[#14213A] leading-relaxed">
-                  {payout.note}
-                </p>
+                <span className="font-display font-bold text-[#0D1729] text-right truncate">
+                  {payout.partner_name}
+                </span>
               </div>
+
+              <div className="flex items-center justify-between gap-3 py-2 border-b border-[#E0E9F7]">
+                <span className="text-xs font-semibold text-[#526480]">CPF</span>
+                <span className="font-mono font-bold text-xs text-[#14213A] tabular-nums">
+                  {maskCpfDisplay(payout.partner_cpf)}
+                </span>
+              </div>
+
+              {payout.note && (
+                <div className="p-3 rounded-[16px] bg-[#F5F9FF] border border-[#D9E5F7] space-y-1">
+                  <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#526480] block">
+                    Observação do organizador
+                  </span>
+                  <p className="text-xs sm:text-sm text-[#14213A] leading-relaxed">
+                    {payout.note}
+                  </p>
+                </div>
             )}
-          </div>
+            </div>
+          )}
 
           {confirmError && (
             <div
@@ -349,13 +350,15 @@ export default function ConfirmPartnerPayoutPage({
 
           {/* Atalhos */}
           <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2">
-            <Link
-              href={getPartnerCheckoutPath(payout.partner_id)}
-              className="ora-btn-secondary flex-1 rounded-full px-4 py-3 text-xs font-bold inline-flex items-center justify-center gap-1.5"
-            >
-              <ArrowLeft className="w-3.5 h-3.5 text-[var(--ora-blue,#00A868)]" />
-              <span>Voltar ao Meu Checkout</span>
-            </Link>
+            {payout.partner_id && (
+              <Link
+                href={getPartnerCheckoutPath(payout.partner_id)}
+                className="ora-btn-secondary flex-1 rounded-full px-4 py-3 text-xs font-bold inline-flex items-center justify-center gap-1.5"
+              >
+                <ArrowLeft className="w-3.5 h-3.5 text-[var(--ora-blue,#00A868)]" />
+                <span>Voltar ao Meu Checkout</span>
+              </Link>
+            )}
 
             {raffle && (
               <Link

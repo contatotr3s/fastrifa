@@ -15,6 +15,8 @@ test('regras separam pedidos e perfis privados da disponibilidade pública', asy
   const raffle = db.collection('raffles').doc('private-rules-test');
   const order = db.collection('orders').doc('private-rules-test');
   const profile = db.collection('profiles').doc(owner);
+  const invite = db.collection('partner_invites').doc('private-rules-test');
+  const payout = db.collection('partner_payouts').doc('private-rules-test');
   const clients = [];
   const makeClient = (name, uid) => {
     const app = initializeApp({ projectId, apiKey: 'fake-api-key' }, name);
@@ -27,13 +29,19 @@ test('regras separam pedidos e perfis privados da disponibilidade pública', asy
     await raffle.set({ user_id: owner, status: 'active' });
     await profile.set({ full_name: 'Nome fictício' });
     await order.set({ raffle_id: raffle.id, buyer_name: 'Comprador fictício', status: 'pending', paid_at: null });
+    await invite.set({ organizer_id: owner, status: 'pending' });
+    await payout.set({ organizer_id: owner, status: 'pending_confirmation' });
     const guest = makeClient('guest');
     const organizer = makeClient('owner', owner);
     const other = makeClient('other', 'fictitious-other');
     const rejected = error => error?.code === 'permission-denied';
     const ordersFor = db => query(collection(db, 'orders'), where('raffle_id', '==', raffle.id));
-    assert((await getDoc(doc(guest, 'raffles', raffle.id))).exists());
+    await assert.rejects(getDoc(doc(guest, 'raffles', raffle.id)), rejected);
+    assert((await getDoc(doc(organizer, 'raffles', raffle.id))).exists());
     await assert.rejects(getDoc(doc(guest, 'profiles', owner)), rejected);
+    await assert.rejects(getDoc(doc(guest, 'partner_invites', invite.id)), rejected);
+    await assert.rejects(getDoc(doc(guest, 'partner_payouts', payout.id)), rejected);
+    assert((await getDoc(doc(organizer, 'partner_payouts', payout.id))).exists());
     await assert.rejects(getDocs(ordersFor(guest)), rejected);
     await assert.rejects(getDocs(ordersFor(other)), rejected);
     assert.equal((await getDocs(ordersFor(organizer))).size, 1);
@@ -42,7 +50,7 @@ test('regras separam pedidos e perfis privados da disponibilidade pública', asy
     await assert.rejects(updateDoc(doc(organizer, 'orders', order.id), { status: 'pending' }), rejected);
   } finally {
     await Promise.all(clients.map(deleteApp));
-    await Promise.all([raffle.delete(), order.delete(), profile.delete()]);
+    await Promise.all([raffle.delete(), order.delete(), profile.delete(), invite.delete(), payout.delete()]);
     await deleteAdmin(admin);
   }
 });

@@ -8,6 +8,7 @@ import confetti from 'canvas-confetti';
 import {
   computeOccupiedTicketsFromOrders,
   createOrder,
+  type ReservationPayment,
   getOccupiedTickets,
   getRaffleById,
   getRaffleByPublicParams,
@@ -137,6 +138,7 @@ export default function PhysicalCartelaPixView({
   const [partnerPayouts, setPartnerPayouts] = useState<PartnerPayout[]>([]);
   const [loadingPayouts, setLoadingPayouts] = useState(false);
   const [copiedPartnerLink, setCopiedPartnerLink] = useState(false);
+  const [payment, setPayment] = useState<ReservationPayment>();
   const [showPhysicalCardModal, setShowPhysicalCardModal] = useState(false);
 
   // Fluxo guiado de checkout presencial / direto
@@ -252,7 +254,7 @@ export default function PhysicalCartelaPixView({
           if (typeof window !== 'undefined' && updated.brand_color) {
             document.documentElement.setAttribute('data-theme', updated.brand_color);
           }
-        });
+        }, checkoutMode !== 'organizer_direct' && !requestedOrganizerMode);
 
         if (privateCheckoutPreview) {
           unsubOrders = subscribeToPublicAvailability(data.id, (tickets) => {
@@ -284,7 +286,7 @@ export default function PhysicalCartelaPixView({
         document.documentElement.setAttribute('data-theme', globalTheme);
       }
     };
-  }, [raffleId, slug, brand, keyword, code, checkoutMode]);
+  }, [raffleId, slug, brand, keyword, code, checkoutMode, requestedOrganizerMode, user?.uid]);
 
   // Determinação segura do modo efetivo (organizador direto exige autoria ou Master)
   const isMaster = Boolean(
@@ -654,11 +656,11 @@ export default function PhysicalCartelaPixView({
     setTimeout(() => inputRef.current?.focus(), 80);
   }
 
-  async function buildPixForCurrentAmount(cotaCount: number, exactAmount: number) {
+  async function buildPixForCurrentAmount(cotaCount: number, exactAmount: number, payment?: ReservationPayment) {
     if (!raffle) return;
     const payload = generatePixBrCode({
-      pixKey: raffle.pix_key,
-      pixKeyType: raffle.pix_key_type,
+      pixKey: payment?.key ?? raffle.pix_key,
+      pixKeyType: payment?.type ?? raffle.pix_key_type,
       merchantName: raffle.brand_name || 'FASTRIFA',
       merchantCity: 'BRASIL',
       amount: exactAmount,
@@ -789,7 +791,8 @@ export default function PhysicalCartelaPixView({
       ]);
       setReservationConfirmed(true);
 
-      await buildPixForCurrentAmount(verifiedNumbers.length, finalOrderAmount);
+      setPayment(res.payment);
+      await buildPixForCurrentAmount(verifiedNumbers.length, finalOrderAmount, res.payment);
       setStep('pix');
       fireConfetti('full');
     } catch (err) {
@@ -845,6 +848,7 @@ export default function PhysicalCartelaPixView({
 
   // Zera 100% da sessão de atendimento para o próximo cliente
   function handleResetForNextCustomer() {
+    setPayment(undefined);
     sellerDraft.current = undefined;
     const fresh = buildInitialPartnerCheckoutSession();
     setBuyerName(fresh.buyerName);
@@ -923,7 +927,7 @@ export default function PhysicalCartelaPixView({
     );
   }
 
-  const organizerCleanPhone = (raffle.phone_whatsapp || '').replace(/\D/g, '');
+  const organizerCleanPhone = (payment?.phone ?? raffle.phone_whatsapp ?? '').replace(/\D/g, '');
   const formattedVerifiedNums =
     verifiedNumbers.length > 0
       ? ` (${verifiedNumbers

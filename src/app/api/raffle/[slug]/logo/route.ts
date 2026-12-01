@@ -1,3 +1,5 @@
+import { checkoutEnabled } from '@/lib/checkout/guest-session';
+import { getPublicRaffle } from '@/lib/checkout/public-raffle';
 import { NextRequest, NextResponse } from 'next/server';
 import { getRaffleBySlug } from '@/lib/firebase/raffles';
 
@@ -11,7 +13,7 @@ export async function GET(
       return new NextResponse('Slug não informado', { status: 400 });
     }
 
-    const raffle = await getRaffleBySlug(slug);
+    const raffle = await (checkoutEnabled() ? getPublicRaffle('slug', slug) : getRaffleBySlug(slug));
     if (!raffle) {
       return NextResponse.redirect(new URL('/icone-isolado.png', req.url));
     }

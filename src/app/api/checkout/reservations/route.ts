@@ -47,7 +47,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const response = NextResponse.json({ success: true, orderId: result.orderId }, { status: 201 });
+    const response = NextResponse.json({ success: true, orderId: result.orderId, payment: result.payment }, {
+      status: 201, headers: { 'Cache-Control': 'private, no-store' },
+    });
     if (token) response.cookies.set(guestCookieName, token, {
       httpOnly: true,
       secure: expectedOrigin.startsWith('https://') || process.env.VERCEL_ENV === 'production',

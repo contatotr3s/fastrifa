@@ -84,10 +84,10 @@ export async function generateUniqueRaffleIdentity(
     if (localSlugs.has(slug)) continue;
 
     try {
-      const activeDb = await getPublicFirestore();
-      const q = query(collection(activeDb, 'raffles'), where('slug', '==', slug));
-      const snap = await getDocs(q);
-      if (snap.empty) {
+      const existing = privateCheckoutPreview
+        ? await fetchPublicRaffle('slug', slug)
+        : !(await getDocs(query(collection(await getPublicFirestore(), 'raffles'), where('slug', '==', slug)))).empty;
+      if (!existing) {
         return {
           slug,
           brand_slug: brandSlug,
@@ -330,8 +330,29 @@ export async function getAllCreators(): Promise<
   return creators;
 }
 
+async function fetchPublicRaffle(field: 'id' | 'slug' | 'short_code', value: string, keyword?: string): Promise<Raffle | null> {
+  const query = new URLSearchParams({ field, value });
+  if (keyword) query.set('keyword', keyword);
+  const response = await fetch('/api/checkout/raffle?' + query, { cache: 'no-store' });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error('Consulta de campanha indisponível.');
+  return { user_id: '', pix_key: '', pix_key_type: 'random', ...await response.json() };
+}
+
 export async function getRaffleById(raffleIdOrSlug: string): Promise<Raffle | null> {
   if (!raffleIdOrSlug || raffleIdOrSlug === 'demo-raffle-01') return null;
+
+  if (privateCheckoutPreview) {
+    if (auth.currentUser) {
+      try {
+        const snapshot = await getDoc(doc(db, 'raffles', raffleIdOrSlug));
+        if (snapshot.exists()) return { id: snapshot.id, ...(snapshot.data() as Omit<Raffle, 'id'>) };
+      } catch {
+        // Outras contas consultam somente a projeção pública.
+      }
+    }
+    return await fetchPublicRaffle('id', raffleIdOrSlug) ?? fetchPublicRaffle('slug', raffleIdOrSlug);
+  }
 
   // 1. Tenta primeiro por Document ID do Firestore (compatibilidade com /admin/rifas/[id])
   try {
@@ -377,6 +398,7 @@ export async function getRaffleByPublicParams(
   // 1. Busca direta pelo slug canônico ({keyword}-{code})
   const directMatch = await getRaffleBySlug(`${cleanKeyword}-${cleanCode}`);
   if (directMatch) return directMatch;
+  if (privateCheckoutPreview) return fetchPublicRaffle('short_code', cleanCode, cleanKeyword);
 
   // 2. Fallback resiliente pelo short_code no Firestore (cobre eventual ajuste futuro de palavra-chave)
   try {
@@ -410,6 +432,7 @@ export async function getRaffleByPublicParams(
 
 export async function getRaffleBySlug(slug: string): Promise<Raffle | null> {
   if (slug === 'iphone-16-pro-max') return null;
+  if (privateCheckoutPreview) return fetchPublicRaffle('slug', slug);
 
   let raffleData: Raffle | null = null;
 
@@ -578,10 +601,12 @@ export async function getOccupiedTickets(
   return computeOccupiedTicketsFromOrders(orders);
 }
 
+export type ReservationPayment = { key?: Raffle['pix_key']; type?: Raffle['pix_key_type']; phone?: string | null };
+
 export async function createOrder(
   data: Omit<Order, 'id' | 'created_at' | 'paid_at'>,
   options?: { partnerToken?: string; sellerDraft?: string },
-): Promise<{ success: boolean; orderId?: string; error?: string; conflictingTicket?: number }> {
+): Promise<{ success: boolean; orderId?: string; error?: string; conflictingTicket?: number; payment?: ReservationPayment }> {
   if (privateCheckoutPreview) {
     try {
       const headers: Record<string, string> = { 'Content-Type': 'application/json' };
@@ -599,7 +624,7 @@ export async function createOrder(
       });
       const result = await response.json();
       if (response.ok && typeof result.orderId === 'string') {
-        return { success: true, orderId: result.orderId };
+        return { success: true, orderId: result.orderId, payment: result.payment };
       }
       return {
         success: false,
@@ -1412,8 +1437,22 @@ export async function getAuditLogs(raffleId?: string): Promise<AuditLog[]> {
  */
 export function subscribeToRaffle(
   raffleId: string,
-  onUpdate: (raffle: Raffle | null) => void
+  onUpdate: (raffle: Raffle | null) => void,
+  publicView = false,
 ): () => void {
+  if (privateCheckoutPreview && publicView) {
+    let cancelled = false;
+    const refresh = async () => {
+      try {
+        const raffle = await fetchPublicRaffle('id', raffleId);
+        if (!cancelled) onUpdate(raffle);
+      } catch {
+        // A página preserva o último estado enquanto o servidor não responde.
+      }
+    };
+    const timer = setInterval(() => void refresh(), 15000);
+    return () => { cancelled = true; clearInterval(timer); };
+  }
   let cancelled = false;
   let unsubscribeSnapshot: (() => void) | null = null;
 

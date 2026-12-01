@@ -253,6 +253,12 @@ export default function PartnerInvitePage({
         phoneWhatsapp,
       });
 
+      if (result.success && result.accessToken) {
+        savePartnerAccessToken(invite.raffle_id, result.accessToken);
+        router.replace(getPartnerCheckoutPath(result.accessToken));
+        return;
+      }
+
       if (!result.success || !result.partner) {
         const latestInvite = await getPartnerInviteByToken(token).catch(
           () => null
@@ -272,13 +278,6 @@ export default function PartnerInvitePage({
         return;
       }
 
-      if (privateCheckoutPreview) {
-        const latestInvite = await getPartnerInviteByToken(token);
-        if (latestInvite) setInvite(latestInvite);
-        setSavedLocalPartnerToken(null);
-        setSubmitting(false);
-        return;
-      }
       savePartnerAccessToken(invite.raffle_id, result.partner.id);
       router.replace(getPartnerCheckoutPath(result.partner.id));
     } catch (err) {

@@ -161,7 +161,10 @@ export async function reserveTickets(
       tx.update(db.collection('checkout_guest_aliases').doc(guestAliasHash), { expiresAt: sessionExpiresAt });
     }
     tx.set(lockRef, { last_reservation: orderRef.id });
-    return { kind: 'success', orderId: orderRef.id } as const;
+    return {
+      kind: 'success', orderId: orderRef.id,
+      payment: { key: raffle.pix_key, type: raffle.pix_key_type, phone: raffle.phone_whatsapp ?? null },
+    } as const;
   });
 
   try {

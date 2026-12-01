@@ -67,6 +67,7 @@ const EMPTY_ROULETTE_STATE: StoredRouletteState = {
 
 import {
   createOrder,
+  getRaffleById,
   subscribeToRaffle,
   subscribeToRaffleOrders,
   computeOccupiedTicketsFromOrders,
@@ -125,7 +126,16 @@ export default function RafflePublicView({
   // Identificação do Perfil (Criador Oficial vs Comprador Visitante)
   const userEmail = user?.email?.toLowerCase().trim() || '';
   const isMaster = userEmail === MASTER_EMAIL || profile?.role === 'master';
-  const isCreator = Boolean(user && (user.uid === raffle.user_id || isMaster));
+  const [ownerUid, setOwnerUid] = useState<string | null>(null);
+  useEffect(() => {
+    if (!privateCheckoutPreview || !user?.uid) return;
+    let active = true;
+    void getRaffleById(raffle.id).then((record) => {
+      if (active) setOwnerUid(record?.user_id || null);
+    }).catch(() => {});
+    return () => { active = false; };
+  }, [raffle.id, user?.uid]);
+  const isCreator = Boolean(user && (user.uid === raffle.user_id || user.uid === ownerUid || isMaster));
   const [showEditModal, setShowEditModal] = useState(false);
   const [showParticipationTerms, setShowParticipationTerms] = useState(false);
 
@@ -179,6 +189,7 @@ export default function RafflePublicView({
   // Success / Payment screen state
   const [confirmedOrder, setConfirmedOrder] = useState<{
     orderId: string;
+    payment?: import('@/lib/firebase/raffles').ReservationPayment;
     tickets: number[];
     total: number;
     originalAmount?: number;
@@ -343,7 +354,7 @@ export default function RafflePublicView({
           brand_name: prev.brand_name ?? liveRaffle.brand_name,
         }));
       }
-    });
+    }, true);
 
     const applyAvailability = (liveOccupied: OccupiedTicket[]) => {
       setOccupiedTickets(liveOccupied);
@@ -677,8 +688,8 @@ export default function RafflePublicView({
     }
 
     const payload = generatePixBrCode({
-      pixKey: raffle.pix_key,
-      pixKeyType: raffle.pix_key_type,
+      pixKey: confirmedOrder.payment?.key ?? raffle.pix_key,
+      pixKeyType: confirmedOrder.payment?.type ?? raffle.pix_key_type,
       merchantName: raffle.brand_name || 'FASTRIFA',
       merchantCity: 'BRASIL',
       amount: confirmedOrder.total,
@@ -744,7 +755,7 @@ export default function RafflePublicView({
   }
 
   function copyPixKey() {
-    navigator.clipboard.writeText(raffle.pix_key);
+    navigator.clipboard.writeText(confirmedOrder?.payment?.key ?? raffle.pix_key);
     setCopiedPix(true);
     setTimeout(() => setCopiedPix(false), 2500);
   }
@@ -896,6 +907,7 @@ export default function RafflePublicView({
 
     setConfirmedOrder({
       orderId: result.orderId,
+      payment: result.payment,
       tickets: [...selectedTickets],
       total: amount,
       originalAmount: pricing.originalAmount,
@@ -2172,7 +2184,7 @@ export default function RafflePublicView({
 
                 {/* WhatsApp Receipt Button */}
                 {(() => {
-                  const organizerCleanPhone = (raffle.phone_whatsapp || '').replace(
+                  const organizerCleanPhone = (confirmedOrder.payment?.phone ?? raffle.phone_whatsapp ?? '').replace(
                     /\D/g,
                     ''
                   );
