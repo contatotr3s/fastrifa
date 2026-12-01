@@ -55,7 +55,7 @@ const MODE_OPTIONS: Array<{
   },
   {
     mode: 'buy_x_pay_y',
-    label: 'Compre X, Pague\u00A0Y',
+    label: 'Compre mais, pague menos',
     subtitle: 'Ex.: Compre 3, pague\u00A02',
     badge: 'Cota grátis',
     tone: 'green',

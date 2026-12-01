@@ -1218,7 +1218,7 @@ export default function RafflePublicView({
             className={`mt-3 sm:mt-4 grid grid-cols-1 ${raffle.status === 'active' ? 'md:grid-cols-2' : ''} gap-2.5 sm:gap-3.5 items-stretch`}
           >
             {raffle.status === 'active' && (
-              <div id="hero-live-box" className="h-full">
+              <div id="hero-live-box" className="h-full order-2 md:order-1">
                 <RaffleScarcityWidget
                   totalTickets={raffle.total_tickets}
                   availableCount={allAvailableNumbers.length}
@@ -1234,7 +1234,7 @@ export default function RafflePublicView({
 
             <div
               id="hero-price-box"
-              className="h-full flex flex-col justify-between bg-[#F5F9FF] border border-[#E0E9F7] rounded-[18px] sm:rounded-[20px] p-3 sm:p-3.5 space-y-2 tabular-nums"
+              className="h-full order-1 md:order-2 flex flex-col justify-between bg-[#F5F9FF] border border-[#E0E9F7] rounded-[18px] sm:rounded-[20px] p-3 sm:p-3.5 space-y-2 tabular-nums"
             >
               <div className="flex items-baseline justify-between gap-2">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#526480]">

@@ -227,30 +227,63 @@ export default function AdminDashboardPage() {
         </div>
       ) : (
         <div className="ora-card rounded-[26px] sm:rounded-[30px] p-5 sm:p-7 relative">
-          {/* Navegação no topo: no mobile Home no canto sup esquerdo e Sair no canto sup direito */}
-          <div className="flex md:hidden items-center justify-between w-full mb-4 pb-3 border-b border-[#E0E9F7]">
-            <Link
-              href="/"
-              title="Ir para a página inicial"
-              aria-label="Ir para a página inicial"
-              className="ora-btn-secondary rounded-full w-9 h-9 inline-flex items-center justify-center text-[#14213A] hover:text-[#00A868] transition shrink-0"
-            >
-              <Home className="w-4 h-4" />
-            </Link>
-            <button
-              type="button"
-              onClick={handleLogout}
-              title="Sair da conta"
-              aria-label="Sair da conta"
-              className="w-9 h-9 inline-flex items-center justify-center text-[#475872] hover:text-[#BE123C] bg-[#F8FBFF] hover:bg-[#FFF1F2] border border-[#D9E5F7] hover:border-[#FECDD3] rounded-full transition cursor-pointer shrink-0"
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
+          {/* Mobile: marca no canto sup. esquerdo, textos ao lado e Home/Sair no canto sup. direito (sem divider) */}
+          <div className="md:hidden relative flex items-start gap-3 mb-4">
+            <div className="flex flex-col items-center gap-1 shrink-0 w-[72px]">
+              <div className="w-16 h-16 rounded-[18px] overflow-hidden bg-white border-2 border-[#CDE0FC] shadow-[0_8px_20px_rgba(8,105,245,0.12)] flex items-center justify-center">
+                {profile?.brand_logo_url ? (
+                  <img
+                    src={profile.brand_logo_url}
+                    alt={profile.brand_name || 'Logo'}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#62A5FF] to-[#0869F5] text-white font-display font-bold text-xl">
+                    {profile?.brand_initials || generateBrandInitials(profile?.brand_name || 'FR')}
+                  </div>
+                )}
+              </div>
+              <strong className="font-display font-bold text-[11px] text-[#0D1729] text-center leading-tight w-full truncate">
+                {profile?.brand_name || 'Sua Marca'}
+              </strong>
+            </div>
+
+            <div className="min-w-0 flex-1 pr-[84px] space-y-0.5 text-left">
+              <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#00A868] block">
+                Bem-vindo
+              </span>
+              <h1 className="font-display font-bold text-xl text-[#0D1729] tracking-[-0.04em] leading-tight">
+                Painel de Controle
+              </h1>
+            </div>
+
+            <div className="absolute top-0 right-0 flex items-center gap-1.5">
+              <Link
+                href="/"
+                title="Ir para a página inicial"
+                aria-label="Ir para a página inicial"
+                className="ora-btn-secondary rounded-full w-9 h-9 inline-flex items-center justify-center text-[#14213A] hover:text-[#00A868] transition shrink-0"
+              >
+                <Home className="w-4 h-4" />
+              </Link>
+              <button
+                type="button"
+                onClick={handleLogout}
+                title="Sair da conta"
+                aria-label="Sair da conta"
+                className="w-9 h-9 inline-flex items-center justify-center text-[#475872] hover:text-[#BE123C] bg-[#F8FBFF] hover:bg-[#FFF1F2] border border-[#D9E5F7] hover:border-[#FECDD3] rounded-full transition cursor-pointer shrink-0"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            </div>
           </div>
+          <p className="md:hidden -mt-1 mb-4 text-[13px] text-[#475872] leading-relaxed">
+            Acompanhe suas rifas rápidas, aprove comprovantes e confirme cotas com agilidade no PIX.
+          </p>
 
           <div className="flex flex-col md:flex-row md:items-stretch gap-5 sm:gap-7">
-            {/* Esquerda: Nome da marca acima + Imagem ampliada em destaque abaixo */}
-            <div className="flex flex-col items-center justify-center shrink-0 gap-2.5 md:pr-7 md:border-r md:border-[#E0E9F7]">
+            {/* Desktop: Nome da marca acima + Imagem ampliada em destaque abaixo */}
+            <div className="hidden md:flex flex-col items-center justify-center shrink-0 gap-2.5 md:pr-7 md:border-r md:border-[#E0E9F7]">
               <strong className="font-display font-bold text-base sm:text-lg text-[#0D1729] tracking-[-0.02em] text-center max-w-[168px] leading-tight truncate">
                 {profile?.brand_name || 'Sua Marca'}
               </strong>
@@ -271,7 +304,7 @@ export default function AdminDashboardPage() {
 
             {/* Direita: Hero do Painel com ações principais */}
             <div className="flex-1 min-w-0 flex flex-col xl:flex-row xl:items-stretch xl:justify-between gap-4 sm:gap-5 text-center md:text-left">
-              <div className="space-y-1.5 min-w-0 flex flex-col justify-center">
+              <div className="hidden md:flex space-y-1.5 min-w-0 flex-col justify-center">
                 <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-[#00A868]">
                     Bem-vindo
@@ -282,9 +315,6 @@ export default function AdminDashboardPage() {
                 </h1>
                 <p className="text-[#475872] text-sm sm:text-[15px] leading-relaxed">
                   Acompanhe suas rifas rápidas, aprove comprovantes e confirme cotas com agilidade no PIX.
-                </p>
-                <p className="text-xs text-[#526480] pt-0.5">
-                  Sua marca e logotipo aparecem no topo de todas as suas campanhas públicas para os seus clientes.
                 </p>
               </div>
 

@@ -238,7 +238,7 @@ export default function NewRafflePage() {
         <div className="flex items-start justify-between gap-3 sm:gap-4 pb-5 sm:pb-6 border-b border-[#E0E9F7]">
           <div className="min-w-0 space-y-1">
             <h1 className="font-display font-bold text-2xl sm:text-3xl text-[#0D1729] tracking-[-0.04em] leading-tight">
-              Criar Rifa Rápida
+              Criar Rifa
             </h1>
             <p className="text-xs sm:text-sm text-[#475872] leading-relaxed">
               Configure seu prêmio, valor da cota e chave PIX em 2 minutos para começar a divulgar no WhatsApp.
@@ -531,24 +531,22 @@ export default function NewRafflePage() {
                     : 'bg-[#F5F9FF] border border-[#D9E5F7] focus:border-[#0869F5] focus:ring-2 focus:ring-[#0869F5]/15'
                 }`}
               />
+              {/* Valor por extenso ao lado do número (ex.: R$ 1.00   Um Real) */}
+              {priceInWords && (
+                <span
+                  aria-live="polite"
+                  className="pointer-events-none absolute top-1/2 -translate-y-1/2 right-4 truncate text-sm font-semibold text-[#0869F5]"
+                  style={{ left: `calc(2.75rem + ${Math.max(String(ticketPrice || '').length, 1) + 1.5}ch)` }}
+                >
+                  {priceInWords}
+                </span>
+              )}
             </div>
             {fieldErrors.ticketPrice && (
               <p className="mt-1.5 text-xs font-semibold text-[#BE123C] flex items-center gap-1.5">
                 <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
                 <span>{fieldErrors.ticketPrice}</span>
               </p>
-            )}
-
-            {/* Valor Por Extenso em Destaque */}
-            {priceInWords && (
-              <div className="mt-2.5 px-3.5 py-2.5 bg-[#F0F6FF] border border-[#CDE0FC] rounded-[14px] flex items-center gap-2.5 animate-fadeIn">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#0869F5] bg-[#D8E8FE] px-2 py-0.5 rounded-md flex-shrink-0">
-                  Por extenso
-                </span>
-                <span className="text-sm font-bold text-[#0D1729]">
-                  {priceInWords}
-                </span>
-              </div>
             )}
           </div>
 
@@ -563,8 +561,8 @@ export default function NewRafflePage() {
               </span>
             </div>
             {potentialRevenueInWords && (
-              <p className="text-xs text-[#526480] font-medium">
-                Equivalente a: <strong className="text-[#0D1729] font-bold">{potentialRevenueInWords}</strong>
+              <p className="text-xs text-[#0D1729] font-bold text-right">
+                {potentialRevenueInWords}
               </p>
             )}
           </div>

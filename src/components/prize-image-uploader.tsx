@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef } from 'react';
+import ImageCropModal from './image-crop-modal';
 import { processPrizeImage } from '@/lib/image-processor';
 import {
   Upload,
@@ -14,7 +15,7 @@ import {
   Star,
   Plus,
   Trash2,
-  Camera,
+  Crop,
 } from 'lucide-react';
 
 interface PrizeImageUploaderProps {
@@ -43,7 +44,7 @@ export default function PrizeImageUploader({
   const [showUrlInput, setShowUrlInput] = useState(false);
   const [urlInput, setUrlInput] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [showTips, setShowTips] = useState(true);
+  const [cropIndex, setCropIndex] = useState<number | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -130,10 +131,16 @@ export default function PrizeImageUploader({
       setError(`Limite de ${maxImages} fotos atingido.`);
       return;
     }
-    const updated = [...images, urlInput.trim()];
-    notifyChange(updated);
+    const candidate = URL.parse(urlInput.trim());
+    if (!candidate || !['http:', 'https:'].includes(candidate.protocol)) {
+      setError('Informe um link de imagem válido, começando com https:// ou http://.');
+      return;
+    }
+
+    setError(null);
+    notifyChange([...images, candidate.href]);
     setUrlInput('');
-    setShowUrlInput(false);
+    if (images.length + 1 === maxImages) setShowUrlInput(false);
   }
 
   return (
@@ -167,39 +174,17 @@ export default function PrizeImageUploader({
         </div>
       </div>
 
-      {/* Caixa de Orientações de Enquadramento */}
-      <div className="bg-[#F5F9FF] border border-[#CDE0FC] rounded-[20px] p-3.5 sm:p-4 text-xs text-[#475872] space-y-1.5 shadow-xs">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 font-display font-bold text-[#0D1729]">
-            <Camera className="w-4 h-4 text-[#0869F5]" />
-            <span>Dicas para Enquadramento Perfeito do Prêmio</span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setShowTips(!showTips)}
-            className="text-[11px] text-[#0869F5] hover:underline font-semibold"
-          >
-            {showTips ? 'Ocultar dicas' : 'Ver dicas'}
-          </button>
-        </div>
-
-        {showTips && (
-          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1.5 text-[11px] leading-relaxed text-[#526480]">
-            <li className="flex items-start gap-1.5 bg-white p-2.5 rounded-xl border border-[#E0E9F7]">
-              <span className="text-[#0869F5] font-bold">1.</span>
-              <span><strong>Proporção ideal:</strong> 16:9 (horizontal) ou 4:3. Fotos horizontais preenchem melhor o carrossel no celular.</span>
-            </li>
-            <li className="flex items-start gap-1.5 bg-white p-2.5 rounded-xl border border-[#E0E9F7]">
-              <span className="text-[#0869F5] font-bold">2.</span>
-              <span><strong>Centralize o objeto:</strong> Deixe uma margem ao redor para evitar cortes nas extremidades da tela.</span>
-            </li>
-            <li className="flex items-start gap-1.5 bg-white p-2.5 rounded-xl border border-[#E0E9F7]">
-              <span className="text-[#0869F5] font-bold">3.</span>
-              <span><strong>Boa iluminação:</strong> Destaque detalhes nítidos. Adicione vários ângulos para valorizar o prêmio!</span>
-            </li>
-          </ul>
-        )}
-      </div>
+      {cropIndex !== null && images[cropIndex] && (
+        <ImageCropModal
+          src={images[cropIndex]}
+          outputWidth={1000}
+          onCancel={() => setCropIndex(null)}
+          onApply={(croppedImage) => {
+            notifyChange(images.map((image, index) => index === cropIndex ? croppedImage : image));
+            setCropIndex(null);
+          }}
+        />
+      )}
 
       {error && (
         <div className="p-3 bg-[#FFF1F2] border border-[#FECDD3] text-[#BE123C] text-xs font-semibold rounded-[14px]">
@@ -273,6 +258,17 @@ export default function PrizeImageUploader({
                   title="Remover foto"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setCropIndex(index)}
+                  disabled={isProcessing}
+                  aria-label={`Ajustar enquadramento da foto ${index + 1}`}
+                  className="ora-btn-secondary absolute bottom-2 left-2 inline-flex items-center gap-1 px-2 py-1 text-[10px] font-bold disabled:opacity-50"
+                >
+                  <Crop className="h-3 w-3" aria-hidden="true" />
+                  Ajustar
                 </button>
 
                 {/* Indicador de ordem */}
