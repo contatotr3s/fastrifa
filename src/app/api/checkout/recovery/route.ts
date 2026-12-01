@@ -21,8 +21,11 @@ export async function POST(request: NextRequest) {
       const ownerHash = await resolveGuestHash(db, token);
       const pending = await db.collection('orders').where('guest_session_hash', '==', ownerHash)
         .select('guest_session_expires_at').get();
-      const expiresAt = Math.min(now + guestSessionLifetime * 1000, Math.max(0,
-        ...pending.docs.map((order) => Number(order.get('guest_session_expires_at')) || 0)));
+      const maxExpiry = pending.docs.reduce(
+        (max, order) => Math.max(max, Number(order.get('guest_session_expires_at')) || 0),
+        0,
+      );
+      const expiresAt = Math.min(now + guestSessionLifetime * 1000, maxExpiry);
       if (expiresAt <= now) return NextResponse.json({}, { status: 403, headers });
       const code = createGuestToken();
       await codes.doc(ownerHash).set({ digest: hashGuestToken(code), expiresAt });

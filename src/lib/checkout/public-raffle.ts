@@ -9,7 +9,7 @@ export async function getPublicRaffle(field: 'id' | 'slug' | 'short_code', value
   const snapshots = field === 'id' ? [await raffles.doc(value).get()] : (await raffles.where(field, '==', value).get()).docs;
   for (const snapshot of snapshots) {
     const data = snapshot.data() as Raffle | undefined;
-    if (!data || snapshot.id === 'demo-raffle-01' || data.slug === 'iphone-16-pro-max' ||
+    if (!data || data.status === 'draft' || snapshot.id === 'demo-raffle-01' || data.slug === 'iphone-16-pro-max' ||
       (slug && data.prize_keyword && data.prize_keyword !== slug)) continue;
     const {
       title, subtitle, slug: raffleSlug, brand_slug, prize_keyword, short_code, description,

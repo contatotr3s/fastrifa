@@ -16,6 +16,7 @@ import { auth, db } from './config';
 import type { Profile } from '@/types/database.types';
 
 export const MASTER_EMAIL = 'dancos3@gmail.com';
+const BLOCKED_BRIDGE_EMAIL = 'leitor.publico@fastrifa.com';
 
 export interface AuthResult {
   error?: string;
@@ -181,7 +182,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       unsubscribeAuth = onAuthStateChanged(auth, async (currentUser) => {
         if (currentUser) {
-          const isMaster = currentUser.email?.toLowerCase().trim() === MASTER_EMAIL;
+          const normalizedEmail = currentUser.email?.toLowerCase().trim() || '';
+          if (normalizedEmail === BLOCKED_BRIDGE_EMAIL) {
+            signOut(auth).catch(() => {});
+            clearLocalSessionState();
+            setLoading(false);
+            return;
+          }
+          const isMaster = normalizedEmail === MASTER_EMAIL && currentUser.emailVerified === true;
           setLoading(true);
           let resolvedProfile: Profile | null = null;
 
@@ -213,6 +221,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                 ).catch(() => {});
               } else {
                 const patch: Partial<Profile> = {};
+                if (loadedProfile.role !== 'organizer') {
+                  loadedProfile.role = 'organizer';
+                }
                 if (!loadedProfile.email && currentUser.email) {
                   loadedProfile.email = currentUser.email.toLowerCase().trim();
                   patch.email = loadedProfile.email;
@@ -316,6 +327,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   async function login(email: string, pass: string): Promise<AuthResult> {
     const normalizedEmail = email.trim().toLowerCase();
+    if (normalizedEmail === BLOCKED_BRIDGE_EMAIL) {
+      return { error: 'Conta indisponível para acesso ao painel.' };
+    }
     const isMasterUser = normalizedEmail === MASTER_EMAIL;
 
     try {
@@ -568,7 +582,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   async function updateProfile(updates: Partial<Profile>) {
     if (!user) return;
-    const isMasterUser = user.email?.toLowerCase().trim() === MASTER_EMAIL;
+    const isMasterUser =
+      user.email?.toLowerCase().trim() === MASTER_EMAIL &&
+      Boolean((user as { emailVerified?: boolean }).emailVerified);
 
     const current = profile || {
       id: user.uid,
@@ -584,7 +600,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       ...current,
       ...updates,
       email: updates.email?.toLowerCase().trim() || current.email || user.email?.toLowerCase().trim() || undefined,
-      role: isMasterUser ? 'master' : (updates.role || current.role || 'organizer'),
+      role: isMasterUser ? 'master' : 'organizer',
       updated_at: new Date().toISOString(),
     };
 

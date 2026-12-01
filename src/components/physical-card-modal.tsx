@@ -1107,18 +1107,32 @@ export default function PhysicalCardModal({
     setTimeout(() => URL.revokeObjectURL(url), 5000);
   }
 
+  function escapeHtml(text: string): string {
+    return text
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function handlePrintDirect() {
     if (!page1DataUrl || !page2DataUrl) return;
+    const isSafeCanvasImage = (url: string) =>
+      url.startsWith('data:image/jpeg;base64,') || url.startsWith('data:image/png;base64,');
+    if (!isSafeCanvasImage(page1DataUrl) || !isSafeCanvasImage(page2DataUrl)) return;
+
     const printWin = window.open('', '_blank');
     if (!printWin) {
       handleDownloadPdf();
       return;
     }
+    const safeTitle = escapeHtml(raffle.title || 'FastRifa');
     printWin.document.write(`
       <!DOCTYPE html>
       <html>
         <head>
-          <title>Cartela Física — ${raffle.title}</title>
+          <title>Cartela Física — ${safeTitle}</title>
           <style>
             @page { size: A4 portrait; margin: 0; }
             body { margin: 0; padding: 0; background: #fff; }

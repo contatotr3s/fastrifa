@@ -11,7 +11,11 @@ export default function AdminGuard({ children }: { children: React.ReactNode }) 
   const pathname = usePathname();
 
   const email = user?.email?.toLowerCase().trim() || '';
-  const isMaster = Boolean(user && (email === MASTER_EMAIL || profile?.role === 'master'));
+  const isMaster = Boolean(
+    user &&
+      email === MASTER_EMAIL &&
+      Boolean((user as { emailVerified?: boolean }).emailVerified)
+  );
   const isMasterRoute = Boolean(pathname?.startsWith('/admin/master'));
   const needsOnboarding = Boolean(
     user && !isMaster && profile && (!profile.onboarding_completed || !profile.brand_name?.trim())

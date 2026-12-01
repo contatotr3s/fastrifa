@@ -36,7 +36,7 @@ import {
 } from 'lucide-react';
 import { useAuth, MASTER_EMAIL } from '@/lib/firebase/auth-context';
 import {
-  getRaffleById,
+  getManagedRaffle,
   getRaffleOrders,
   subscribeToRaffle,
   subscribeToRaffleOrders,
@@ -231,13 +231,13 @@ export default function RafflePartnersAdminPage({
       return;
     }
 
-    if (!user || !id) return;
+    if (authLoading || !user || !id) return;
 
     let active = true;
     setLoading(true);
     setError(null);
 
-    getRaffleById(id)
+    getManagedRaffle(id, isMaster)
       .then(async (raffleData) => {
         if (!active) return;
         if (!raffleData) {

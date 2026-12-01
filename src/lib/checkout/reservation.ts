@@ -58,7 +58,7 @@ export async function reserveTickets(
   const orderRef = db.collection('orders').doc();
   const activeOrders = db.collection('orders')
     .where('raffle_id', '==', input.raffleId)
-    .select('ticket_numbers', 'status');
+    .select('ticket_numbers', 'status', 'buyer_phone', 'guest_session_hash');
 
   const transact = () => db.runTransaction(async (tx) => {
     // A mesma trava serializa as novas reservas, inclusive numa campanha sem pedidos.
@@ -116,6 +116,21 @@ export async function reserveTickets(
     }
 
     const snapshot = await tx.get(activeOrders);
+    if (input.channel === 'public') {
+      let pendingForActor = 0;
+      for (const orderDoc of snapshot.docs) {
+        if (orderDoc.get('status') !== 'pending') continue;
+        const samePhone = orderDoc.get('buyer_phone') === input.buyerPhone;
+        const sameSession = Boolean(sessionHash && orderDoc.get('guest_session_hash') === sessionHash);
+        if (samePhone || sameSession) pendingForActor++;
+      }
+      if (pendingForActor >= 3) {
+        return {
+          kind: 'error',
+          error: 'Você já possui 3 reservas pendentes nesta campanha. Aguarde a confirmação do pagamento ou fale com o organizador.',
+        } as const;
+      }
+    }
     const occupied = new Set(projectOccupiedTickets(snapshot.docs.map((doc) => ({
       status: doc.get('status'),
       ticket_numbers: doc.get('ticket_numbers'),

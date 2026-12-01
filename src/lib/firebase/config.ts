@@ -1,10 +1,5 @@
-import { initializeApp, getApps, getApp, type FirebaseApp } from 'firebase/app';
-import {
-  getAuth,
-  signInWithEmailAndPassword,
-  setPersistence,
-  inMemoryPersistence,
-} from 'firebase/auth';
+import { initializeApp, getApps } from 'firebase/app';
+import { getAuth } from 'firebase/auth';
 import { getFirestore, type Firestore } from 'firebase/firestore';
 
 export const firebaseConfig = {
@@ -24,53 +19,9 @@ const app =
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 
-// Isolated Public Bridge App: garante que visitantes não logados (via WhatsApp / QR Code)
-// consigam ler rifas públicas e reservar cotas mesmo se as regras do Firestore exigirem request.auth != null,
-// sem afetar o estado de login (auth.currentUser continua null na interface principal).
-let bridgeApp: FirebaseApp | null = null;
-let bridgeDb: Firestore | null = null;
-let bridgeAuthPromise: Promise<Firestore> | null = null;
-
+// Mantém compatibilidade com chamadas legadas sem autenticar credencial compartilhada no cliente.
 export async function getPublicFirestore(): Promise<Firestore> {
-  if (auth.currentUser) {
-    return db;
-  }
-
-  if (bridgeDb && bridgeApp) {
-    const bAuth = getAuth(bridgeApp);
-    if (bAuth.currentUser) {
-      return bridgeDb;
-    }
-  }
-
-  if (bridgeAuthPromise) {
-    return bridgeAuthPromise;
-  }
-
-  bridgeAuthPromise = (async () => {
-    try {
-      const existing = getApps().find((a) => a.name === 'fastrifa-public-bridge');
-      bridgeApp = existing || initializeApp(firebaseConfig, 'fastrifa-public-bridge');
-      const bAuth = getAuth(bridgeApp);
-      await setPersistence(bAuth, inMemoryPersistence);
-      if (!bAuth.currentUser) {
-        await signInWithEmailAndPassword(
-          bAuth,
-          'leitor.publico@fastrifa.com',
-          'FastRifaPublic2026!'
-        );
-      }
-      bridgeDb = getFirestore(bridgeApp);
-      return bridgeDb;
-    } catch (err) {
-      console.warn('Public bridge fallback to default db:', err);
-      return db;
-    } finally {
-      bridgeAuthPromise = null;
-    }
-  })();
-
-  return bridgeAuthPromise;
+  return db;
 }
 
 export default app;

@@ -2,6 +2,7 @@ import { getServerFirestore } from '@/lib/firebase/server-firestore';
 import { projectOccupiedTickets } from '@/lib/firebase/public-availability';
 
 export const runtime = 'nodejs';
+const noStoreHeaders = { 'Cache-Control': 'no-store' };
 
 export async function GET(
   _request: Request,
@@ -9,18 +10,22 @@ export async function GET(
 ) {
   const { raffleId } = await params;
   if (!/^[A-Za-z0-9_-]{1,120}$/.test(raffleId)) {
-    return Response.json({ error: 'Identificador inválido.' }, { status: 400 });
+    return Response.json({ error: 'Identificador inválido.' }, { status: 400, headers: noStoreHeaders });
   }
 
   if (process.env.FASTRIFA_PUBLIC_AVAILABILITY !== 'true') {
-    return Response.json({ error: 'Consulta indisponível.' }, { status: 503 });
+    return Response.json({ error: 'Consulta indisponível.' }, { status: 503, headers: noStoreHeaders });
+  }
+
+  if (raffleId === 'demo-raffle-01') {
+    return Response.json({ error: 'Campanha não encontrada.' }, { status: 404, headers: noStoreHeaders });
   }
 
   try {
     const db = getServerFirestore();
     const raffle = await db.collection('raffles').doc(raffleId).get();
-    if (!raffle.exists) {
-      return Response.json({ error: 'Campanha não encontrada.' }, { status: 404 });
+    if (!raffle.exists || raffle.get('status') === 'draft') {
+      return Response.json({ error: 'Campanha não encontrada.' }, { status: 404, headers: noStoreHeaders });
     }
 
     const orders = await db.collection('orders')
@@ -32,7 +37,7 @@ export async function GET(
       ticket_numbers: order.get('ticket_numbers'),
     })));
 
-    return Response.json({ occupied }, { headers: { 'Cache-Control': 'no-store' } });
+    return Response.json({ occupied }, { headers: noStoreHeaders });
   } catch (error) {
     const code = (error as { code?: unknown })?.code;
     const category = !process.env.FIREBASE_SERVER_PROJECT_ID ? 'project-not-configured'
@@ -43,6 +48,6 @@ export async function GET(
       : typeof code === 'string' && /^[a-z0-9/_-]{1,90}$/i.test(code) ? code
       : 'unexpected-error';
     console.error('FastRifa checkout availability:', category);
-    return Response.json({ error: 'Não foi possível consultar as cotas.' }, { status: 503 });
+    return Response.json({ error: 'Não foi possível consultar as cotas.' }, { status: 503, headers: noStoreHeaders });
   }
 }

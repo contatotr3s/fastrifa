@@ -12,7 +12,20 @@ service cloud.firestore {
     // Profiles
     match /profiles/{userId} {
       allow read: if isRealAuth() && (request.auth.uid == userId || isMaster());
-      allow write: if request.auth != null && (request.auth.uid == userId || isMaster());
+      allow create: if isRealAuth() && (
+        isMaster() ||
+        (
+          request.auth.uid == userId &&
+          (!('role' in request.resource.data) || request.resource.data.role == 'organizer')
+        )
+      );
+      allow update: if isRealAuth() && (
+        isMaster() ||
+        (
+          request.auth.uid == userId &&
+          (!('role' in request.resource.data) || request.resource.data.role == 'organizer' || request.resource.data.role == resource.data.role)
+        )
+      );
       allow delete: if isMaster();
     }
 
@@ -20,7 +33,11 @@ service cloud.firestore {
     match /raffles/{raffleId} {
       allow read: if isRealAuth() && (isMaster() || resource.data.user_id == request.auth.uid);
       allow create: if isRealAuth() && (isMaster() || request.resource.data.user_id == request.auth.uid);
-      allow update, delete: if request.auth != null && (request.auth.uid == resource.data.user_id || isMaster());
+      allow update: if isRealAuth() && (
+        isMaster() ||
+        (request.auth.uid == resource.data.user_id && request.resource.data.user_id == resource.data.user_id)
+      );
+      allow delete: if isRealAuth() && (request.auth.uid == resource.data.user_id || isMaster());
     }
 
     // Private checkout: public availability is served by the server projection.
@@ -102,15 +119,10 @@ service cloud.firestore {
       ) && request.resource.data.status == 'pending_confirmation'
         && request.resource.data.amount is number
         && request.resource.data.amount >= 0;
-      allow update: if (
-        isRealAuth() && (
-          isMaster() ||
-          resource.data.organizer_id == request.auth.uid
-        )
-      );
+      allow update: if isMaster();
       allow delete: if isRealAuth() && (
         isMaster() ||
-        resource.data.organizer_id == request.auth.uid
+        (resource.data.organizer_id == request.auth.uid && resource.data.status == 'pending_confirmation')
       );
     }
 

@@ -5,29 +5,30 @@ import { getCheckoutOrigin, checkoutEnabled, createGuestToken, guestCookieName, 
 import { parseReservation, reserveTickets } from '@/lib/checkout/reservation';
 
 export const runtime = 'nodejs';
+const noStoreHeaders = { 'Cache-Control': 'private, no-store' };
 
 export async function POST(request: NextRequest) {
-  if (!checkoutEnabled()) return NextResponse.json({ success: false }, { status: 503 });
+  if (!checkoutEnabled()) return NextResponse.json({ success: false }, { status: 503, headers: noStoreHeaders });
   const expectedOrigin = getCheckoutOrigin(request);
   if (!expectedOrigin) {
-    return NextResponse.json({ success: false }, { status: 403 });
+    return NextResponse.json({ success: false }, { status: 403, headers: noStoreHeaders });
   }
 
   const body = await request.text();
-  if (body.length > 12_000) return NextResponse.json({ success: false }, { status: 413 });
+  if (body.length > 12_000) return NextResponse.json({ success: false }, { status: 413, headers: noStoreHeaders });
   let input;
   try {
     input = parseReservation(JSON.parse(body));
   } catch {
-    return NextResponse.json({ success: false, error: 'Pedido inválido.' }, { status: 400 });
+    return NextResponse.json({ success: false, error: 'Pedido inválido.' }, { status: 400, headers: noStoreHeaders });
   }
-  if (!input) return NextResponse.json({ success: false, error: 'Confira os dados da reserva.' }, { status: 400 });
+  if (!input) return NextResponse.json({ success: false, error: 'Confira os dados da reserva.' }, { status: 400, headers: noStoreHeaders });
 
   const token = input.channel === 'public' ? (readGuestToken(request) ?? createGuestToken()) : null;
   try {
     const organizer = input.channel === 'organizer_direct' ? await resolveOrganizer(request) : null;
     if (input.channel === 'organizer_direct' && !organizer) {
-      return NextResponse.json({ success: false, error: 'Entre no painel para reservar.' }, { status: 401 });
+      return NextResponse.json({ success: false, error: 'Entre no painel para reservar.' }, { status: 401, headers: noStoreHeaders });
     }
     const db = getServerFirestore();
     const result = await reserveTickets(
@@ -43,12 +44,12 @@ export async function POST(request: NextRequest) {
     if (result.kind !== 'success') {
       return NextResponse.json(
         { success: false, error: result.error, ...(result.kind === 'conflict' && { conflictingTicket: result.conflictingTicket }) },
-        { status: result.kind === 'conflict' ? 409 : result.kind === 'forbidden' ? 403 : 422 },
+        { status: result.kind === 'conflict' ? 409 : result.kind === 'forbidden' ? 403 : 422, headers: noStoreHeaders },
       );
     }
 
     const response = NextResponse.json({ success: true, orderId: result.orderId, payment: result.payment }, {
-      status: 201, headers: { 'Cache-Control': 'private, no-store' },
+      status: 201, headers: noStoreHeaders,
     });
     if (token) response.cookies.set(guestCookieName, token, {
       httpOnly: true,
@@ -60,6 +61,6 @@ export async function POST(request: NextRequest) {
     return response;
   } catch (error) {
     if (process.env.FIRESTORE_EMULATOR_HOST) console.warn('Falha no emulador de reservas:', error);
-    return NextResponse.json({ success: false, error: 'Não foi possível confirmar a reserva.' }, { status: 503 });
+    return NextResponse.json({ success: false, error: 'Não foi possível confirmar a reserva.' }, { status: 503, headers: noStoreHeaders });
   }
 }

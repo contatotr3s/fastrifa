@@ -12,7 +12,10 @@ export function getServerFirebaseApp() {
 
   const json = process.env.FIREBASE_SERVER_CREDENTIALS;
   const useEmulator = Boolean(process.env.FIRESTORE_EMULATOR_HOST);
-  if ((useEmulator || process.env.FIREBASE_AUTH_EMULATOR_HOST) && process.env.VERCEL_ENV === 'production') {
+  if (
+    (useEmulator || process.env.FIREBASE_AUTH_EMULATOR_HOST) &&
+    (process.env.VERCEL_ENV === 'production' || (process.env.NODE_ENV === 'production' && Boolean(json)))
+  ) {
     throw new Error('Firestore emulator cannot be used in production.');
   }
 
