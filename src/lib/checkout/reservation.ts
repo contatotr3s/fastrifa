@@ -1,13 +1,14 @@
 import type { Firestore } from 'firebase-admin/firestore';
 import { calculateDiscountedPricing, normalizeDiscountConfig, roundCurrency } from '@/lib/discounts';
 import { formatBrazilMobile, isValidBrazilMobile } from '@/lib/validators';
-import type { Raffle } from '@/types/database.types';
+import type { Raffle, RafflePartner } from '@/types/database.types';
+import { calculateOrderCommission } from '@/lib/partner-finance';
 import { projectOccupiedTickets } from '@/lib/firebase/public-availability';
 
 const maxTickets = 500;
 const raffleIdPattern = /^[A-Za-z0-9_-]{1,120}$/;
 
-export function parsePublicReservation(value: unknown) {
+export function parseReservation(value: unknown) {
   if (!value || typeof value !== 'object') return null;
   const data = value as Record<string, unknown>;
   const raffleId = data.raffle_id;
@@ -22,9 +23,15 @@ export function parsePublicReservation(value: unknown) {
       numbers.some((number) => !Number.isSafeInteger(number) || number < 1) ||
       new Set(numbers).size !== numbers.length) return null;
   if (typeof amount !== 'number' || !Number.isFinite(amount) || amount <= 0) return null;
-  if (data.partner_id != null || (data.sale_channel != null && data.sale_channel !== 'public')) return null;
+  const channel = data.sale_channel ?? 'public';
+  if (channel !== 'public' && channel !== 'partner' && channel !== 'organizer_direct') return null;
+  const partnerId = typeof data.partner_id === 'string' && raffleIdPattern.test(data.partner_id)
+    ? data.partner_id : null;
+  if ((channel === 'partner' && !partnerId) || (channel !== 'partner' && data.partner_id != null)) return null;
   return {
     raffleId,
+    channel,
+    partnerId,
     buyerName,
     buyerPhone: formatBrazilMobile(phone),
     ticketNumbers: [...numbers] as number[],
@@ -32,13 +39,14 @@ export function parsePublicReservation(value: unknown) {
   };
 }
 
-type Reservation = NonNullable<ReturnType<typeof parsePublicReservation>>;
+type Reservation = NonNullable<ReturnType<typeof parseReservation>>;
 
-export async function reservePublicTickets(
+export async function reserveTickets(
   db: Firestore,
   input: Reservation,
-  sessionHash: string,
+  sessionHash: string | null,
   sessionExpiresAt: number,
+  organizer?: { uid: string; isMaster: boolean },
 ) {
   const raffleRef = db.collection('raffles').doc(input.raffleId);
   const lockRef = db.collection('reservation_locks').doc(input.raffleId);
@@ -54,6 +62,23 @@ export async function reservePublicTickets(
     if (!raffle || raffle.status !== 'active') {
       return { kind: 'error', error: 'Campanha indisponível para novas reservas.' } as const;
     }
+    if (input.channel === 'organizer_direct' &&
+        (!organizer || (!organizer.isMaster && organizer.uid !== raffle.user_id))) {
+      return { kind: 'forbidden', error: 'Sem autorização para esta campanha.' } as const;
+    }
+
+    let partner: RafflePartner | null = null;
+    if (input.channel === 'partner') {
+      const partnerRef = db.collection('raffle_partners').doc(input.partnerId!);
+      const snapshot = await tx.get(partnerRef);
+      const record = snapshot.data() as RafflePartner | undefined;
+      if (!record || record.status !== 'active' || record.raffle_id !== input.raffleId ||
+          record.organizer_id !== raffle.user_id) {
+        return { kind: 'forbidden', error: 'Vínculo de parceiro indisponível.' } as const;
+      }
+      partner = record;
+    }
+
     if (!Number.isSafeInteger(raffle.total_tickets) || input.ticketNumbers.some((n) => n > raffle.total_tickets)) {
       return { kind: 'error', error: 'Há cotas fora da faixa desta campanha.' } as const;
     }
@@ -93,11 +118,22 @@ export async function reservePublicTickets(
       discount_amount: price.discountAmount,
       discount_label: price.discountLabel,
       status: 'pending',
-      sale_channel: 'public',
+      sale_channel: input.channel,
+      ...(partner && {
+        partner_id: input.partnerId,
+        partner_name: partner.full_name,
+        commission_type: partner.commission_type,
+        commission_value: partner.commission_value,
+        commission_amount: calculateOrderCommission({
+          totalAmount: price.finalAmount,
+          ticketCount: input.ticketNumbers.length,
+          commissionType: partner.commission_type,
+          commissionValue: partner.commission_value,
+        }),
+      }),
       created_at: createdAt,
       paid_at: null,
-      guest_session_hash: sessionHash,
-      guest_session_expires_at: sessionExpiresAt,
+      ...(sessionHash && { guest_session_hash: sessionHash, guest_session_expires_at: sessionExpiresAt }),
     });
     tx.set(lockRef, { last_reservation: orderRef.id });
     return { kind: 'success', orderId: orderRef.id } as const;

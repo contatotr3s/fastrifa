@@ -581,11 +581,17 @@ export async function getOccupiedTickets(
 export async function createOrder(
   data: Omit<Order, 'id' | 'created_at' | 'paid_at'>
 ): Promise<{ success: boolean; orderId?: string; error?: string; conflictingTicket?: number }> {
-  if (privateCheckoutPreview && (!data.sale_channel || data.sale_channel === 'public')) {
+  if (privateCheckoutPreview) {
     try {
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      if (data.sale_channel === 'organizer_direct') {
+        const token = await auth.currentUser?.getIdToken();
+        if (!token) return { success: false, error: 'Entre no painel para reservar.' };
+        headers.Authorization = 'Bearer ' + token;
+      }
       const response = await fetch('/api/checkout/reservations', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify(data),
       });
       const result = await response.json();

@@ -3,16 +3,16 @@ import { getFirestore } from 'firebase-admin/firestore';
 
 const appName = 'fastrifa-server';
 
-export function getServerFirestore() {
+export function getServerFirebaseApp() {
   const existing = getApps().find((app) => app.name === appName);
-  if (existing) return getFirestore(existing);
+  if (existing) return existing;
 
   const projectId = process.env.FIREBASE_SERVER_PROJECT_ID?.trim();
   if (!projectId) throw new Error('Firebase server project is not configured.');
 
   const json = process.env.FIREBASE_SERVER_CREDENTIALS;
   const useEmulator = Boolean(process.env.FIRESTORE_EMULATOR_HOST);
-  if (useEmulator && process.env.VERCEL_ENV === 'production') {
+  if ((useEmulator || process.env.FIREBASE_AUTH_EMULATOR_HOST) && process.env.VERCEL_ENV === 'production') {
     throw new Error('Firestore emulator cannot be used in production.');
   }
 
@@ -24,5 +24,9 @@ export function getServerFirestore() {
   } else if (!useEmulator) {
     credential = applicationDefault();
   }
-  return getFirestore(initializeApp({ projectId, ...(credential && { credential }) }, appName));
+  return initializeApp({ projectId, ...(credential && { credential }) }, appName);
+}
+
+export function getServerFirestore() {
+  return getFirestore(getServerFirebaseApp());
 }

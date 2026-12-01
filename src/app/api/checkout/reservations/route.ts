@@ -1,7 +1,8 @@
+import { getAuth } from 'firebase-admin/auth';
 import { NextRequest, NextResponse } from 'next/server';
-import { getServerFirestore } from '@/lib/firebase/server-firestore';
+import { getServerFirebaseApp, getServerFirestore } from '@/lib/firebase/server-firestore';
 import { checkoutEnabled, createGuestToken, guestCookieName, guestSessionLifetime, hashGuestToken, readGuestToken } from '@/lib/checkout/guest-session';
-import { parsePublicReservation, reservePublicTickets } from '@/lib/checkout/reservation';
+import { parseReservation, reserveTickets } from '@/lib/checkout/reservation';
 
 export const runtime = 'nodejs';
 
@@ -16,30 +17,49 @@ export async function POST(request: NextRequest) {
   if (body.length > 12_000) return NextResponse.json({ success: false }, { status: 413 });
   let input;
   try {
-    input = parsePublicReservation(JSON.parse(body));
+    input = parseReservation(JSON.parse(body));
   } catch {
     return NextResponse.json({ success: false, error: 'Pedido inválido.' }, { status: 400 });
   }
   if (!input) return NextResponse.json({ success: false, error: 'Confira os dados da reserva.' }, { status: 400 });
 
-  const existing = readGuestToken(request);
-  const token = existing ?? createGuestToken();
+  const token = input.channel === 'public' ? (readGuestToken(request) ?? createGuestToken()) : null;
   try {
-    const result = await reservePublicTickets(
+    let organizer: { uid: string; isMaster: boolean } | undefined;
+    if (input.channel === 'organizer_direct') {
+      const authorization = request.headers.get('authorization');
+      if (!authorization?.startsWith('Bearer ')) {
+        return NextResponse.json({ success: false, error: 'Entre no painel para reservar.' }, { status: 401 });
+      }
+      try {
+        const identity = await getAuth(getServerFirebaseApp()).verifyIdToken(authorization.slice(7), true);
+        if (identity.email === 'leitor.publico@fastrifa.com') {
+          return NextResponse.json({ success: false, error: 'Sessão inválida.' }, { status: 403 });
+        }
+        organizer = {
+          uid: identity.uid,
+          isMaster: identity.email_verified === true && identity.email === 'dancos3@gmail.com',
+        };
+      } catch {
+        return NextResponse.json({ success: false, error: 'Sessão inválida.' }, { status: 401 });
+      }
+    }
+    const result = await reserveTickets(
       getServerFirestore(),
       input,
-      hashGuestToken(token),
+      token ? hashGuestToken(token) : null,
       Date.now() + guestSessionLifetime * 1000,
+      organizer,
     );
     if (result.kind !== 'success') {
       return NextResponse.json(
         { success: false, error: result.error, ...(result.kind === 'conflict' && { conflictingTicket: result.conflictingTicket }) },
-        { status: result.kind === 'conflict' ? 409 : 422 },
+        { status: result.kind === 'conflict' ? 409 : result.kind === 'forbidden' ? 403 : 422 },
       );
     }
 
     const response = NextResponse.json({ success: true, orderId: result.orderId }, { status: 201 });
-    response.cookies.set(guestCookieName, token, {
+    if (token) response.cookies.set(guestCookieName, token, {
       httpOnly: true,
       secure: expectedOrigin.startsWith('https://') || process.env.VERCEL_ENV === 'production',
       sameSite: 'lax',
