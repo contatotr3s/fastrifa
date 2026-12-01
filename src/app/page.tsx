@@ -7,7 +7,6 @@ import FacildanTextoDinamico from '@/components/facildan-texto-dinamico';
 import HomeHeaderActions from '@/components/home-header-actions';
 import {
   ArrowUpRight,
-  ArrowRight,
   CheckCircle2,
   Mail,
 } from 'lucide-react';
@@ -129,8 +128,7 @@ export default function HomePage() {
                     href="/cadastro"
                     className="ora-btn-primary rounded-[18px] px-7 py-3.5 sm:px-8 sm:py-4 text-[16px] sm:text-[17px] font-bold inline-flex items-center justify-center gap-2.5 shadow-[0_12px_28px_rgba(8,105,245,0.28)] hover:scale-[1.02] transition-transform"
                   >
-                    <span>Criar Minha Rifa Rápida</span>
-                    <ArrowRight className="w-5 h-5" />
+                    <span>Comece grátis</span>
                   </Link>
                 </div>
 
@@ -142,11 +140,11 @@ export default function HomePage() {
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4 text-[#0869F5]" />
-                    Sem taxa de saque
+                    Sem taxa
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4 text-[#0869F5]" />
-                    Criação em menos de 2 min
+                    2 min para criar
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4 text-[#0869F5]" />
@@ -201,15 +199,6 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  <div className="pt-1 lg:pt-2 flex justify-center lg:justify-start">
-                    <Link
-                      href="/cadastro"
-                      className="ora-btn-primary rounded-[16px] lg:rounded-[18px] px-4 py-2 lg:px-6 lg:py-3 text-[12.5px] lg:text-[14.5px] font-bold inline-flex items-center gap-2"
-                    >
-                      <span>Criar Minha Rifa Agora</span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </Link>
-                  </div>
                 </div>
 
                 {/* Right Animated Soft-Frame Print Showcase */}
