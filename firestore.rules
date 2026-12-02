@@ -126,6 +126,36 @@ service cloud.firestore {
       );
     }
 
+    match /master_launch/support {
+      allow read: if isMaster();
+      allow create, update: if isMaster()
+        && request.resource.data.keys().hasOnly(['channel', 'updatedAt'])
+        && request.resource.data.channel is string
+        && request.resource.data.channel.size() > 0
+        && request.resource.data.channel.size() <= 200
+        && request.resource.data.updatedAt == request.time;
+
+      match /incidents/{incidentId} {
+        allow read: if isMaster();
+        allow create: if isMaster()
+          && request.resource.data.keys().hasOnly(['date', 'campaign', 'category', 'description', 'status', 'createdAt'])
+          && request.resource.data.date is string
+          && request.resource.data.date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+          && request.resource.data.campaign is string
+          && request.resource.data.campaign.size() > 0
+          && request.resource.data.campaign.size() <= 160
+          && request.resource.data.category in ['reservation', 'pix', 'tickets']
+          && request.resource.data.description is string
+          && request.resource.data.description.size() > 0
+          && request.resource.data.description.size() <= 1000
+          && request.resource.data.status == 'open'
+          && request.resource.data.createdAt == request.time;
+        allow update: if isMaster()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+          && request.resource.data.status in ['open', 'resolved'];
+      }
+    }
+
     // System Settings & Global Themes
     match /settings/{settingId} {
       allow read: if true;

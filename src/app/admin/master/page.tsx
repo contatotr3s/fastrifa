@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import MasterLaunchTracking from '@/components/master-launch-tracking';
 import { useRouter } from 'next/navigation';
 import { useAuth, MASTER_EMAIL } from '@/lib/firebase/auth-context';
 import {
@@ -308,6 +309,8 @@ export default function AdminMasterPage() {
           <span>{cleanFeedback}</span>
         </div>
       )}
+
+      <MasterLaunchTracking />
 
       {/* Global Metrics Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
