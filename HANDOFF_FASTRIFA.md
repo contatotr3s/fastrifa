@@ -79,7 +79,7 @@ Validada ponta a ponta em `https://fastrifa.facilfast.site`:
 
 ## 7. Regras Obrigatórias do Projeto (`AGENTS.md`)
 
-- **Design System Oratry (inalterável):** nunca modificar `globals.css` ou `tailwind.config.*` descaracterizando a identidade visual; usar sempre `.ora-btn-primary`, `.ora-btn-secondary`, `.ora-glass-pill` e `.ora-card`, respeitando `raffle.brand_color`.
+- **Design System Fastdev (inalterável):** nunca modificar `globals.css` ou `tailwind.config.*` descaracterizando a identidade visual; usar sempre `.fast-btn-primary`, `.fast-btn-secondary`, `.fast-glass-pill` e `.fast-card`, respeitando `raffle.brand_color`.
 - **Next.js 16+:** consultar `node_modules/next/dist/docs/` antes de alterar convenções do framework.
 - **Ambiente Windows PowerShell:** não usar `&&` (usar `;` ou `if ($LASTEXITCODE -eq 0)`). Em comandos Git com colchetes (`[id]`, `[slug]`), usar aspas simples.
 

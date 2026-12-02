@@ -11,13 +11,13 @@
   letter-spacing: .05em;
   text-transform: uppercase;
 }
-.fr-praticidade-viewport:focus-visible { outline: 2px solid var(--ora-blue); outline-offset: 4px; border-radius: 16px; }
+.fr-praticidade-viewport:focus-visible { outline: 2px solid var(--fast-blue); outline-offset: 4px; border-radius: 16px; }
 .fr-praticidade-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.35vw, 22px); align-items: stretch; }
 .fr-praticidade-step { display: flex; min-width: 0; }
 .fr-praticidade-step-content { display: flex; flex: 1; min-width: 0; flex-direction: column; perspective: 900px; }
 .fr-praticidade-marker { display: flex; align-items: center; gap: 7px; justify-content: center; position: relative; margin-top: auto; padding: 4px 9px 9px; font-weight: 750; font-size: .78rem; color: #284564; }
-.fr-praticidade-marker span:first-child { display: grid; place-items: center; min-width: 31px; min-height: 31px; color: var(--ora-blue); font-variant-numeric: tabular-nums; }
-.fr-praticidade-arrow { position: absolute; right: 0; color: var(--ora-blue); }
+.fr-praticidade-marker span:first-child { display: grid; place-items: center; min-width: 31px; min-height: 31px; color: var(--fast-blue); font-variant-numeric: tabular-nums; }
+.fr-praticidade-arrow { position: absolute; right: 0; color: var(--fast-blue); }
 
 .fr-praticidade-step .fr-praticidade-card {
   flex: 1;

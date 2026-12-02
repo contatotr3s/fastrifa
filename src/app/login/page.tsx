@@ -200,13 +200,13 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="h-[100dvh] md:h-auto md:min-h-screen overflow-hidden md:overflow-visible overscroll-none ora-hero-stage text-[#0D1729] flex flex-col justify-center items-center px-4 py-3 sm:py-10">
+    <div className="h-[100dvh] md:h-auto md:min-h-screen overflow-hidden md:overflow-visible overscroll-none fast-hero-stage text-[#0D1729] flex flex-col justify-center items-center px-4 py-3 sm:py-10">
       <div className="w-full max-w-[440px]">
         {/* Brand Pill Header */}
         <div className="text-center mb-4 sm:mb-8">
           <Link
             href="/"
-            className="ora-glass-pill rounded-full h-10 sm:h-12 px-3 sm:px-4 inline-flex items-center justify-center mb-3 sm:mb-5 hover:border-[#B9D3F8] transition"
+            className="fast-glass-pill rounded-full h-10 sm:h-12 px-3 sm:px-4 inline-flex items-center justify-center mb-3 sm:mb-5 hover:border-[#B9D3F8] transition"
           >
             <img
               src="/logo-fastrifa.png"
@@ -226,7 +226,7 @@ export default function LoginPage() {
         </div>
 
         {/* Card Form */}
-        <div className="ora-card rounded-[24px] sm:rounded-[28px] p-5 sm:p-9">
+        <div className="fast-card rounded-[24px] sm:rounded-[28px] p-5 sm:p-9">
           {error && (
             <div
               role="alert"
@@ -392,7 +392,7 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="ora-btn-primary w-full mt-1 sm:mt-2 py-3 sm:py-4 px-5 font-bold rounded-[16px] sm:rounded-[18px] text-[15px] sm:text-[16px] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  className="fast-btn-primary w-full mt-1 sm:mt-2 py-3 sm:py-4 px-5 font-bold rounded-[16px] sm:rounded-[18px] text-[15px] sm:text-[16px] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {loading ? (
                     <>
@@ -451,7 +451,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="ora-btn-primary w-full py-3.5 px-5 font-bold rounded-[18px] text-[15px] flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                className="fast-btn-primary w-full py-3.5 px-5 font-bold rounded-[18px] text-[15px] flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
               >
                 {loading ? (
                   <>

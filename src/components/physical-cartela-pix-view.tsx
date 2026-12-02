@@ -899,16 +899,16 @@ export default function PhysicalCartelaPixView({
 
   if (loading) {
     return (
-      <div className="min-h-screen ora-hero-stage flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-[var(--ora-blue,#00A868)] animate-spin" />
+      <div className="min-h-screen fast-hero-stage flex items-center justify-center">
+        <Loader2 className="w-8 h-8 text-[var(--fast-blue,#00A868)] animate-spin" />
       </div>
     );
   }
 
   if (error || !raffle) {
     return (
-      <div className="min-h-screen ora-hero-stage flex flex-col items-center justify-center p-4 text-center">
-        <div className="ora-card rounded-[28px] p-8 max-w-md space-y-4">
+      <div className="min-h-screen fast-hero-stage flex flex-col items-center justify-center p-4 text-center">
+        <div className="fast-card rounded-[28px] p-8 max-w-md space-y-4">
           <h1 className="font-display font-bold text-2xl text-[#0D1729]">
             Campanha não encontrada
           </h1>
@@ -917,7 +917,7 @@ export default function PhysicalCartelaPixView({
           </p>
           <Link
             href="/"
-            className="ora-btn-primary rounded-full px-6 py-3 text-xs font-bold inline-flex items-center gap-2"
+            className="fast-btn-primary rounded-full px-6 py-3 text-xs font-bold inline-flex items-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Ir para o Início</span>
@@ -981,9 +981,9 @@ export default function PhysicalCartelaPixView({
         : 'O organizador pausou esta campanha no momento. Novas reservas estão temporariamente bloqueadas.';
 
   return (
-    <div className="min-h-[100dvh] ora-hero-stage text-[#0D1729] flex items-center justify-center p-2.5 sm:p-4">
+    <div className="min-h-[100dvh] fast-hero-stage text-[#0D1729] flex items-center justify-center p-2.5 sm:p-4">
       <main className="max-w-xl w-full">
-        <section className="ora-card rounded-[24px] sm:rounded-[28px] p-3.5 sm:p-5 space-y-3 shadow-[0_20px_50px_rgba(13,23,41,0.08)]">
+        <section className="fast-card rounded-[24px] sm:rounded-[28px] p-3.5 sm:p-5 space-y-3 shadow-[0_20px_50px_rgba(13,23,41,0.08)]">
           {/* ================================================================= */}
           {/* CABEÇALHO SUPERIOR POR MODO                                       */}
           {/* ================================================================= */}
@@ -991,13 +991,13 @@ export default function PhysicalCartelaPixView({
             <div className="flex items-center justify-between gap-1.5 sm:gap-2 pb-2.5 border-b border-[#E0E9F7]">
               <Link
                 href={getRafflePublicPath(raffle)}
-                className="ora-btn-secondary rounded-full px-2.5 sm:px-3 py-1.5 inline-flex items-center gap-1 sm:gap-1.5 text-[10.5px] sm:text-xs font-bold text-[#0D1729] shrink-0 whitespace-nowrap"
+                className="fast-btn-secondary rounded-full px-2.5 sm:px-3 py-1.5 inline-flex items-center gap-1 sm:gap-1.5 text-[10.5px] sm:text-xs font-bold text-[#0D1729] shrink-0 whitespace-nowrap"
               >
-                <ArrowLeft className="w-3.5 h-3.5 text-[var(--ora-blue,#00A868)]" />
+                <ArrowLeft className="w-3.5 h-3.5 text-[var(--fast-blue,#00A868)]" />
                 <span>Ver Rifa Completa</span>
               </Link>
 
-              <div className="ora-glass-pill inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[var(--ora-blue,#00A868)] text-[9.5px] sm:text-[11px] font-bold whitespace-nowrap">
+              <div className="fast-glass-pill inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[var(--fast-blue,#00A868)] text-[9.5px] sm:text-[11px] font-bold whitespace-nowrap">
                 <ShieldCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
                 <span>Checador Oficial • Físico + Digital</span>
               </div>
@@ -1007,7 +1007,7 @@ export default function PhysicalCartelaPixView({
           {effectiveMode === 'organizer_direct' && (
             <div className="space-y-2 pb-2.5 border-b border-[#E0E9F7]">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="ora-glass-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[var(--ora-blue,#00A868)] text-[11px] font-bold">
+                <span className="fast-glass-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[var(--fast-blue,#00A868)] text-[11px] font-bold">
                   <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                   <span>Checkout Direto • Organizador</span>
                 </span>
@@ -1017,9 +1017,9 @@ export default function PhysicalCartelaPixView({
                     href={getRafflePublicPath(raffle)}
                     target="_blank"
                     rel="noreferrer"
-                    className="ora-btn-secondary rounded-full px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-1.5"
+                    className="fast-btn-secondary rounded-full px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-1.5"
                   >
-                    <ExternalLink className="w-3.5 h-3.5 text-[var(--ora-blue,#00A868)]" />
+                    <ExternalLink className="w-3.5 h-3.5 text-[var(--fast-blue,#00A868)]" />
                     <span>Ver Rifa Pública</span>
                   </Link>
 
@@ -1027,9 +1027,9 @@ export default function PhysicalCartelaPixView({
                     <button
                       type="button"
                       onClick={() => setShowPhysicalCardModal(true)}
-                      className="ora-btn-secondary rounded-full px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                      className="fast-btn-secondary rounded-full px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
                     >
-                      <Printer className="w-3.5 h-3.5 text-[var(--ora-blue,#00A868)]" />
+                      <Printer className="w-3.5 h-3.5 text-[var(--fast-blue,#00A868)]" />
                       <span>Imprimir Cartela</span>
                     </button>
                   )}
@@ -1041,15 +1041,15 @@ export default function PhysicalCartelaPixView({
           {effectiveMode === 'partner' && partner && (
             <div className="space-y-2.5 pb-2.5 border-b border-[#E0E9F7]">
               <div className="flex flex-wrap items-center justify-between gap-1.5">
-                <span className="ora-glass-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[var(--ora-blue,#00A868)] text-[11px] font-bold max-w-full">
+                <span className="fast-glass-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[var(--fast-blue,#00A868)] text-[11px] font-bold max-w-full">
                   <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                   <span className="truncate">
                     Parceiro Oficial · {partner.full_name}
                   </span>
                 </span>
 
-                <span className="ora-glass-pill inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[#14213A] text-[10.5px] font-bold">
-                  <Wallet className="w-3 h-3 text-[var(--ora-blue,#00A868)] shrink-0" />
+                <span className="fast-glass-pill inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[#14213A] text-[10.5px] font-bold">
+                  <Wallet className="w-3 h-3 text-[var(--fast-blue,#00A868)] shrink-0" />
                   <span>
                     Comissão:{' '}
                     {formatCommissionRuleLabel(
@@ -1065,9 +1065,9 @@ export default function PhysicalCartelaPixView({
                   href={getRafflePublicPath(raffle)}
                   target="_blank"
                   rel="noreferrer"
-                  className="ora-btn-secondary rounded-full px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-1.5"
+                  className="fast-btn-secondary rounded-full px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-1.5"
                 >
-                  <ExternalLink className="w-3.5 h-3.5 text-[var(--ora-blue,#00A868)]" />
+                  <ExternalLink className="w-3.5 h-3.5 text-[var(--fast-blue,#00A868)]" />
                   <span>Ver Rifa Pública</span>
                 </Link>
 
@@ -1075,9 +1075,9 @@ export default function PhysicalCartelaPixView({
                   <button
                     type="button"
                     onClick={() => setShowPhysicalCardModal(true)}
-                    className="ora-btn-secondary rounded-full px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="fast-btn-secondary rounded-full px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
                   >
-                    <Printer className="w-3.5 h-3.5 text-[var(--ora-blue,#00A868)]" />
+                    <Printer className="w-3.5 h-3.5 text-[var(--fast-blue,#00A868)]" />
                     <span>Imprimir Cartela</span>
                   </button>
                 )}
@@ -1085,7 +1085,7 @@ export default function PhysicalCartelaPixView({
                 <button
                   type="button"
                   onClick={copyPartnerCheckoutLink}
-                  className="ora-btn-secondary rounded-full px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="fast-btn-secondary rounded-full px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   {copiedPartnerLink ? (
                     <>
@@ -1094,7 +1094,7 @@ export default function PhysicalCartelaPixView({
                     </>
                   ) : (
                     <>
-                      <Share2 className="w-3.5 h-3.5 text-[var(--ora-blue,#00A868)]" />
+                      <Share2 className="w-3.5 h-3.5 text-[var(--fast-blue,#00A868)]" />
                       <span>Copiar Meu Link</span>
                     </>
                   )}
@@ -1121,7 +1121,7 @@ export default function PhysicalCartelaPixView({
                   className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl object-cover border border-[#E0E9F7] shrink-0"
                 />
               ) : (
-                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden flex items-center justify-center bg-gradient-to-br from-[#A7F3D0] to-[var(--ora-blue,#00A868)] text-white text-xs font-bold shadow-xs shrink-0">
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden flex items-center justify-center bg-gradient-to-br from-[#A7F3D0] to-[var(--fast-blue,#00A868)] text-white text-xs font-bold shadow-xs shrink-0">
                   {raffle.brand_logo_url ? (
                     <img
                       src={raffle.brand_logo_url}
@@ -1152,7 +1152,7 @@ export default function PhysicalCartelaPixView({
               <span className="text-[9px] font-bold uppercase text-[#526480] block leading-none">
                 Cada Cota
               </span>
-              <strong className="font-display font-bold text-sm sm:text-base text-[var(--ora-blue,#00A868)] leading-tight">
+              <strong className="font-display font-bold text-sm sm:text-base text-[var(--fast-blue,#00A868)] leading-tight">
                 R$ {unitPrice.toFixed(2)}
               </strong>
             </div>
@@ -1166,7 +1166,7 @@ export default function PhysicalCartelaPixView({
                 onClick={() => setActiveTab('sell')}
                 className={`py-2 px-3 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
                   activeTab === 'sell'
-                    ? 'ora-btn-primary shadow-xs'
+                    ? 'fast-btn-primary shadow-xs'
                     : 'text-[#475872] hover:text-[#0D1729]'
                 }`}
               >
@@ -1179,7 +1179,7 @@ export default function PhysicalCartelaPixView({
                 onClick={() => setActiveTab('sales')}
                 className={`py-2 px-3 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
                   activeTab === 'sales'
-                    ? 'ora-btn-primary shadow-xs'
+                    ? 'fast-btn-primary shadow-xs'
                     : 'text-[#475872] hover:text-[#0D1729]'
                 }`}
               >
@@ -1236,7 +1236,7 @@ export default function PhysicalCartelaPixView({
                   <button
                     type="button"
                     onClick={() => setActiveTab('sales')}
-                    className="ora-btn-primary rounded-full px-5 py-2.5 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="fast-btn-primary rounded-full px-5 py-2.5 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Wallet className="w-3.5 h-3.5" />
                     <span>Ver Minhas Vendas e Comissões</span>
@@ -1244,7 +1244,7 @@ export default function PhysicalCartelaPixView({
                 )}
                 <Link
                   href={getRafflePublicPath(raffle)}
-                  className="ora-btn-secondary rounded-full px-5 py-2.5 text-xs font-bold inline-flex items-center gap-1.5"
+                  className="fast-btn-secondary rounded-full px-5 py-2.5 text-xs font-bold inline-flex items-center gap-1.5"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>Ver Página da Campanha</span>
@@ -1300,7 +1300,7 @@ export default function PhysicalCartelaPixView({
               {step === 'qty' && (
                 <div className="space-y-2.5 sm:space-y-3 animate-in fade-in duration-150">
                   <div className="text-center space-y-1">
-                    <span className="px-2.5 py-0.5 rounded-full bg-[var(--ora-surface-alt,#E8F7F0)] text-[var(--ora-blue,#00A868)] text-[10px] sm:text-[11px] font-bold uppercase tracking-wider inline-block">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[var(--fast-surface-alt,#E8F7F0)] text-[var(--fast-blue,#00A868)] text-[10px] sm:text-[11px] font-bold uppercase tracking-wider inline-block">
                       Etapa 1 de 3 • Quantidade
                     </span>
                     <h2 className="font-display font-bold text-lg sm:text-xl text-[#0D1729] tracking-[-0.03em] leading-tight">
@@ -1317,7 +1317,7 @@ export default function PhysicalCartelaPixView({
                   {normalizedDiscount.mode !== 'none' && !discountExpired && (
                     <div className="p-3 rounded-[18px] bg-gradient-to-r from-[#E8F7F0] via-[#F3FAF6] to-[#EDF5FF] border border-[#B9E7D2] space-y-2">
                       <div className="flex items-start gap-2.5">
-                        <span className="w-7 h-7 rounded-xl bg-[var(--ora-blue,#00A868)] text-white flex items-center justify-center shrink-0 shadow-xs">
+                        <span className="w-7 h-7 rounded-xl bg-[var(--fast-blue,#00A868)] text-white flex items-center justify-center shrink-0 shadow-xs">
                           {normalizedDiscount.mode === 'roulette' ? (
                             <Dices className="w-4 h-4" />
                           ) : (
@@ -1325,7 +1325,7 @@ export default function PhysicalCartelaPixView({
                           )}
                         </span>
                         <div className="min-w-0 space-y-0.5">
-                          <span className="text-[10.5px] font-bold uppercase tracking-wider text-[var(--ora-blue,#00A868)] block">
+                          <span className="text-[10.5px] font-bold uppercase tracking-wider text-[var(--fast-blue,#00A868)] block">
                             {normalizedDiscount.mode === 'progressive'
                               ? 'Desconto Progressivo Ativo'
                               : normalizedDiscount.mode === 'buy_x_pay_y'
@@ -1359,7 +1359,7 @@ export default function PhysicalCartelaPixView({
                                   key={tier.min_tickets}
                                   className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10.5px] font-bold border ${
                                     isCurrentTier
-                                      ? 'bg-[var(--ora-blue,#00A868)] border-[var(--ora-blue,#00A868)] text-white'
+                                      ? 'bg-[var(--fast-blue,#00A868)] border-[var(--fast-blue,#00A868)] text-white'
                                       : 'bg-white border-[#D9E5F7] text-[#475872]'
                                   }`}
                                 >
@@ -1415,7 +1415,7 @@ export default function PhysicalCartelaPixView({
                       <button
                         type="button"
                         onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                        className="w-10 h-10 rounded-xl bg-white border border-[var(--ora-border-strong,#B9E7D2)] hover:border-[var(--ora-blue,#00A868)] flex items-center justify-center text-[#0D1729] active:scale-90 transition cursor-pointer shadow-xs"
+                        className="w-10 h-10 rounded-xl bg-white border border-[var(--fast-border-strong,#B9E7D2)] hover:border-[var(--fast-blue,#00A868)] flex items-center justify-center text-[#0D1729] active:scale-90 transition cursor-pointer shadow-xs"
                         aria-label="Diminuir quantidade"
                       >
                         <Minus className="w-4 h-4" />
@@ -1438,7 +1438,7 @@ export default function PhysicalCartelaPixView({
                                   )
                             );
                           }}
-                          className="w-20 text-center font-display font-bold text-3xl text-[var(--ora-blue,#00A868)] bg-transparent focus:outline-none tabular-nums leading-none"
+                          className="w-20 text-center font-display font-bold text-3xl text-[var(--fast-blue,#00A868)] bg-transparent focus:outline-none tabular-nums leading-none"
                         />
                         <span className="block text-[10px] font-bold uppercase tracking-wider text-[#526480] mt-0.5">
                           {quantity === 1 ? 'Número' : 'Números'}
@@ -1455,7 +1455,7 @@ export default function PhysicalCartelaPixView({
                             )
                           )
                         }
-                        className="w-10 h-10 rounded-xl bg-white border border-[var(--ora-border-strong,#B9E7D2)] hover:border-[var(--ora-blue,#00A868)] flex items-center justify-center text-[#0D1729] active:scale-90 transition cursor-pointer shadow-xs"
+                        className="w-10 h-10 rounded-xl bg-white border border-[var(--fast-border-strong,#B9E7D2)] hover:border-[var(--fast-blue,#00A868)] flex items-center justify-center text-[#0D1729] active:scale-90 transition cursor-pointer shadow-xs"
                         aria-label="Aumentar quantidade"
                       >
                         <Plus className="w-4 h-4" />
@@ -1471,8 +1471,8 @@ export default function PhysicalCartelaPixView({
                           onClick={() => setQuantity(preset)}
                           className={`px-3 py-1 rounded-full text-[11px] font-display font-bold border transition active:scale-95 cursor-pointer disabled:opacity-40 ${
                             quantity === preset
-                              ? 'bg-[var(--ora-blue,#00A868)] text-white border-[var(--ora-blue,#00A868)] shadow-xs'
-                              : 'bg-white text-[var(--ora-blue,#00A868)] border-[var(--ora-border-strong,#B9E7D2)] hover:border-[var(--ora-blue,#00A868)]'
+                              ? 'bg-[var(--fast-blue,#00A868)] text-white border-[var(--fast-blue,#00A868)] shadow-xs'
+                              : 'bg-white text-[var(--fast-blue,#00A868)] border-[var(--fast-border-strong,#B9E7D2)] hover:border-[var(--fast-blue,#00A868)]'
                           }`}
                         >
                           {preset} {preset === 1 ? 'cota' : 'cotas'}
@@ -1577,7 +1577,7 @@ export default function PhysicalCartelaPixView({
                     );
                   })()}
 
-                  <div className="px-3.5 py-2.5 rounded-[16px] bg-[var(--ora-surface-alt,#E8F7F0)] border border-[var(--ora-border-strong,#B9E7D2)] flex items-center justify-between tabular-nums">
+                  <div className="px-3.5 py-2.5 rounded-[16px] bg-[var(--fast-surface-alt,#E8F7F0)] border border-[var(--fast-border-strong,#B9E7D2)] flex items-center justify-between tabular-nums">
                     <div>
                       <span className="text-xs font-bold text-[#475872] block leading-tight">
                         {quantity} cota(s) × R$ {unitPrice.toFixed(2)}
@@ -1590,7 +1590,7 @@ export default function PhysicalCartelaPixView({
                       </span>
                     </div>
                     <div className="text-right">
-                      <span className="text-[9.5px] font-bold uppercase tracking-wider text-[var(--ora-blue-deep,#008F58)] block leading-none">
+                      <span className="text-[9.5px] font-bold uppercase tracking-wider text-[var(--fast-blue-deep,#008F58)] block leading-none">
                         Total a Pagar
                       </span>
                       {pricing.discountPercent > 0 && (
@@ -1598,7 +1598,7 @@ export default function PhysicalCartelaPixView({
                           R$ {pricing.originalAmount.toFixed(2)}
                         </span>
                       )}
-                      <span className="font-display font-bold text-xl sm:text-2xl text-[var(--ora-blue,#00A868)] leading-tight">
+                      <span className="font-display font-bold text-xl sm:text-2xl text-[var(--fast-blue,#00A868)] leading-tight">
                         R$ {totalAmount.toFixed(2)}
                       </span>
                     </div>
@@ -1612,7 +1612,7 @@ export default function PhysicalCartelaPixView({
                     <button
                       type="button"
                       onClick={handleStartChecking}
-                      className="ora-btn-primary w-full py-3 rounded-full font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition cursor-pointer"
+                      className="fast-btn-primary w-full py-3 rounded-full font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition cursor-pointer"
                     >
                       <Search className="w-4 h-4" />
                       <span>Verificar Disponibilidade dos {quantity} Números</span>
@@ -1636,7 +1636,7 @@ export default function PhysicalCartelaPixView({
                       <ArrowLeft className="w-3.5 h-3.5" />
                       <span>Mudar quantidade ({quantity})</span>
                     </button>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[var(--ora-surface-alt,#E8F7F0)] text-[var(--ora-blue,#00A868)] text-[11px] font-bold tabular-nums">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[var(--fast-surface-alt,#E8F7F0)] text-[var(--fast-blue,#00A868)] text-[11px] font-bold tabular-nums">
                       Verificando {Math.min(currentSlotIndex, quantity)} de {quantity}
                     </span>
                   </div>
@@ -1676,7 +1676,7 @@ export default function PhysicalCartelaPixView({
                             key={idx}
                             className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border text-[11px] font-display font-bold transition ${
                               isCurrent
-                                ? 'bg-[var(--ora-surface-alt,#E8F7F0)] border-[var(--ora-blue,#00A868)] text-[var(--ora-blue,#00A868)] shadow-xs'
+                                ? 'bg-[var(--fast-surface-alt,#E8F7F0)] border-[var(--fast-blue,#00A868)] text-[var(--fast-blue,#00A868)] shadow-xs'
                                 : 'bg-[#F8FAFC] border-dashed border-[#CBD5E1] text-[#94A3B8]'
                             }`}
                           >
@@ -1765,7 +1765,7 @@ export default function PhysicalCartelaPixView({
                         e.preventDefault();
                         handleCheckNumber();
                       }}
-                      className="p-3.5 bg-[#F5F9FF] border border-[var(--ora-border-strong,#B9E7D2)] rounded-[18px] space-y-2.5"
+                      className="p-3.5 bg-[#F5F9FF] border border-[var(--fast-border-strong,#B9E7D2)] rounded-[18px] space-y-2.5"
                     >
                       <div className="text-center space-y-0.5">
                         <label
@@ -1790,13 +1790,13 @@ export default function PhysicalCartelaPixView({
                         placeholder={`Ex: ${Math.min(12, raffle.total_tickets)}`}
                         value={numberInput}
                         onChange={(e) => setNumberInput(e.target.value)}
-                        className="w-full px-4 py-2.5 bg-white border-2 border-[var(--ora-border-strong,#B9E7D2)] focus:border-[var(--ora-blue,#00A868)] rounded-xl text-center font-display font-bold text-2xl text-[#0D1729] placeholder-[#94A3B8] focus:outline-none tabular-nums shadow-inner"
+                        className="w-full px-4 py-2.5 bg-white border-2 border-[var(--fast-border-strong,#B9E7D2)] focus:border-[var(--fast-blue,#00A868)] rounded-xl text-center font-display font-bold text-2xl text-[#0D1729] placeholder-[#94A3B8] focus:outline-none tabular-nums shadow-inner"
                       />
 
                       <button
                         type="submit"
                         disabled={!numberInput.trim() || isCheckingNumber}
-                        className="ora-btn-primary w-full py-3 rounded-full font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-sm disabled:opacity-45 active:scale-[0.98] transition cursor-pointer"
+                        className="fast-btn-primary w-full py-3 rounded-full font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-sm disabled:opacity-45 active:scale-[0.98] transition cursor-pointer"
                       >
                         {isCheckingNumber ? (
                           <>
@@ -1851,7 +1851,7 @@ export default function PhysicalCartelaPixView({
                             R$ {pricing.originalAmount.toFixed(2)}
                           </span>
                         )}
-                        <strong className="text-[var(--ora-blue,#00A868)]">
+                        <strong className="text-[var(--fast-blue,#00A868)]">
                           R$ {totalAmount.toFixed(2)}
                         </strong>
                         {pricing.discountPercent > 0 && (
@@ -1863,7 +1863,7 @@ export default function PhysicalCartelaPixView({
                       <button
                         type="button"
                         onClick={() => setStep('check')}
-                        className="text-[var(--ora-blue,#00A868)] hover:underline cursor-pointer"
+                        className="text-[var(--fast-blue,#00A868)] hover:underline cursor-pointer"
                       >
                         Alterar números
                       </button>
@@ -1927,7 +1927,7 @@ export default function PhysicalCartelaPixView({
                         className={`w-full px-3.5 py-2.5 rounded-[14px] text-sm font-medium text-[#0D1729] placeholder-[#526480] focus:outline-none focus:bg-white ${
                           buyerFieldErrors.name
                             ? 'bg-[#FFF5F6] border-2 border-[#BE123C] focus:border-[#BE123C]'
-                            : 'bg-[#F5F9FF] border border-[#D9E5F7] focus:border-[var(--ora-blue,#00A868)]'
+                            : 'bg-[#F5F9FF] border border-[#D9E5F7] focus:border-[var(--fast-blue,#00A868)]'
                         }`}
                       />
                       {buyerFieldErrors.name && (
@@ -1972,7 +1972,7 @@ export default function PhysicalCartelaPixView({
                         className={`w-full px-3.5 py-2.5 rounded-[14px] text-sm font-medium text-[#0D1729] placeholder-[#526480] focus:outline-none focus:bg-white ${
                           buyerFieldErrors.phone
                             ? 'bg-[#FFF5F6] border-2 border-[#BE123C] focus:border-[#BE123C]'
-                            : 'bg-[#F5F9FF] border border-[#D9E5F7] focus:border-[var(--ora-blue,#00A868)]'
+                            : 'bg-[#F5F9FF] border border-[#D9E5F7] focus:border-[var(--fast-blue,#00A868)]'
                         }`}
                       />
                       {buyerFieldErrors.phone && (
@@ -1986,7 +1986,7 @@ export default function PhysicalCartelaPixView({
                     <button
                       type="submit"
                       disabled={isSubmittingReservation}
-                      className="ora-btn-primary w-full py-3 rounded-full font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition cursor-pointer"
+                      className="fast-btn-primary w-full py-3 rounded-full font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition cursor-pointer"
                     >
                       {isSubmittingReservation ? (
                         <>
@@ -2044,7 +2044,7 @@ export default function PhysicalCartelaPixView({
                   </div>
 
                   {pixQrDataUrl && (
-                    <div className="mx-auto w-32 h-32 sm:w-36 sm:h-36 p-2 bg-white rounded-[18px] border-2 border-[var(--ora-border-strong,#B9E7D2)] shadow-sm flex items-center justify-center">
+                    <div className="mx-auto w-32 h-32 sm:w-36 sm:h-36 p-2 bg-white rounded-[18px] border-2 border-[var(--fast-border-strong,#B9E7D2)] shadow-sm flex items-center justify-center">
                       <img
                         src={pixQrDataUrl}
                         alt="QR Code PIX com valor somado"
@@ -2059,7 +2059,7 @@ export default function PhysicalCartelaPixView({
                     className={`w-full py-2.5 sm:py-3 px-4 rounded-full font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition active:scale-[0.98] cursor-pointer shadow-sm ${
                       copiedPayload
                         ? 'bg-[#059669] text-white'
-                        : 'ora-btn-primary'
+                        : 'fast-btn-primary'
                     }`}
                   >
                     {copiedPayload ? (
@@ -2112,7 +2112,7 @@ export default function PhysicalCartelaPixView({
                   <button
                     type="button"
                     onClick={handleCustomerBuyMore}
-                    className="ora-btn-secondary w-full py-2.5 px-3 rounded-full text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="fast-btn-secondary w-full py-2.5 px-3 rounded-full text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Dices className="w-3.5 h-3.5 text-[#D97706] shrink-0" />
                     <span>
@@ -2125,9 +2125,9 @@ export default function PhysicalCartelaPixView({
                   <button
                     type="button"
                     onClick={handleResetForNextCustomer}
-                    className="ora-btn-secondary w-full py-2.5 px-3 rounded-full text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="fast-btn-secondary w-full py-2.5 px-3 rounded-full text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                   >
-                    <UserPlus className="w-3.5 h-3.5 text-[var(--ora-blue,#00A868)] shrink-0" />
+                    <UserPlus className="w-3.5 h-3.5 text-[var(--fast-blue,#00A868)] shrink-0" />
                     <span>Novo Cliente</span>
                   </button>
                 </div>

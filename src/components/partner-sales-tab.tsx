@@ -95,7 +95,7 @@ export function PartnerPendingPayoutsBanner({
               href={getPartnerPayoutConfirmPath(payout.id)}
               target="_blank"
               rel="noreferrer"
-              className="ora-btn-primary rounded-full px-3.5 py-1.5 text-[11px] font-bold inline-flex items-center gap-1.5 shrink-0"
+              className="fast-btn-primary rounded-full px-3.5 py-1.5 text-[11px] font-bold inline-flex items-center gap-1.5 shrink-0"
             >
               <BadgeCheck className="w-3.5 h-3.5" />
               <span>Confirmar Recebimento</span>
@@ -206,8 +206,8 @@ export default function PartnerSalesTab({
           </span>
         </div>
 
-        <div className="p-3 rounded-[18px] bg-[var(--ora-surface-alt,#E8F7F0)] border border-[var(--ora-border-strong,#B9E7D2)] space-y-0.5">
-          <div className="flex items-center justify-between gap-1 text-[var(--ora-blue,#00A868)]">
+        <div className="p-3 rounded-[18px] bg-[var(--fast-surface-alt,#E8F7F0)] border border-[var(--fast-border-strong,#B9E7D2)] space-y-0.5">
+          <div className="flex items-center justify-between gap-1 text-[var(--fast-blue,#00A868)]">
             <span className="text-[10px] font-bold uppercase tracking-wider">
               Comissão Confirmada
             </span>
@@ -253,7 +253,7 @@ export default function PartnerSalesTab({
       <div className="p-3.5 rounded-[20px] bg-[#F5F9FF] border border-[#D9E5F7] space-y-2.5">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <Receipt className="w-4 h-4 text-[var(--ora-blue,#00A868)] shrink-0" />
+            <Receipt className="w-4 h-4 text-[var(--fast-blue,#00A868)] shrink-0" />
             <h3 className="font-display font-bold text-sm text-[#0D1729] truncate">
               Pagamentos / Confirmações ({partnerPayouts.length})
             </h3>
@@ -263,7 +263,7 @@ export default function PartnerSalesTab({
             <button
               type="button"
               onClick={() => onRefresh()}
-              className="ora-btn-secondary rounded-full px-2.5 py-1 text-[10.5px] font-bold inline-flex items-center gap-1 cursor-pointer shrink-0"
+              className="fast-btn-secondary rounded-full px-2.5 py-1 text-[10.5px] font-bold inline-flex items-center gap-1 cursor-pointer shrink-0"
             >
               <RefreshCw className="w-3 h-3" />
               <span>Atualizar</span>
@@ -344,7 +344,7 @@ export default function PartnerSalesTab({
                       href={getPartnerPayoutConfirmPath(payout.id)}
                       target="_blank"
                       rel="noreferrer"
-                      className="ora-btn-primary rounded-full px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-1 shrink-0"
+                      className="fast-btn-primary rounded-full px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-1 shrink-0"
                     >
                       <BadgeCheck className="w-3.5 h-3.5" />
                       <span>Confirmar</span>
@@ -362,7 +362,7 @@ export default function PartnerSalesTab({
       <div className="space-y-2">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5">
-            <Ticket className="w-4 h-4 text-[var(--ora-blue,#00A868)]" />
+            <Ticket className="w-4 h-4 text-[var(--fast-blue,#00A868)]" />
             <h3 className="font-display font-bold text-sm text-[#0D1729]">
               Minhas Vendas ({partnerOrders.length})
             </h3>
@@ -469,7 +469,7 @@ export default function PartnerSalesTab({
                       ) : null}
                     </div>
 
-                    <span className="font-bold text-[var(--ora-blue,#00A868)]">
+                    <span className="font-bold text-[var(--fast-blue,#00A868)]">
                       {order.status === 'cancelled'
                         ? 'Comissão: R$ 0.00'
                         : orderRuleType === 'negotiable'

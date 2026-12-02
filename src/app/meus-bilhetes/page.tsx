@@ -70,7 +70,7 @@ export default function MeusBilhetesPage() {
   }, [refresh]);
 
   return (
-    <main className="ora-hero-stage min-h-screen px-4 py-12 text-[#0D1729]">
+    <main className="fast-hero-stage min-h-screen px-4 py-12 text-[#0D1729]">
       <div className="mx-auto max-w-[680px] space-y-5">
         <h1 className="font-display text-3xl font-bold">Meus bilhetes</h1>
         {error ? <p role="alert">Não foi possível carregar seus bilhetes agora.</p>
@@ -78,17 +78,17 @@ export default function MeusBilhetesPage() {
           : orders.length === 0 ? <p>Nenhuma reserva está vinculada à sessão deste navegador.</p>
           : <ul className="space-y-3">
               {orders.map((order) => (
-                <li key={order.id} className="ora-card rounded-2xl p-5">
+                <li key={order.id} className="fast-card rounded-2xl p-5">
                   <p className="font-semibold">{labels[order.status]} · {money.format(order.amount)}</p>
                   <p>Cotas: {order.tickets.join(', ')}</p>
                 </li>
               ))}
             </ul>}
-        <section className="ora-card space-y-4 rounded-2xl p-5" aria-label="Recuperação de bilhetes">
+        <section className="fast-card space-y-4 rounded-2xl p-5" aria-label="Recuperação de bilhetes">
           {orders && orders.length > 0 && (
             <div className="space-y-3">
               <p>Guarde um código de uso único para abrir os bilhetes em outro navegador. Gerar outro código invalida o anterior.</p>
-              <button type="button" className="ora-btn-secondary min-h-11 rounded-full px-5 py-2 text-sm font-bold" disabled={busy} onClick={() => void recover('issue')}>
+              <button type="button" className="fast-btn-secondary min-h-11 rounded-full px-5 py-2 text-sm font-bold" disabled={busy} onClick={() => void recover('issue')}>
                 Gerar código de recuperação
               </button>
               {recoveryCode && (
@@ -102,12 +102,12 @@ export default function MeusBilhetesPage() {
               <input id="recovery-code" className="w-full rounded-xl border border-[#D9E5F7] px-3 py-2"
                 autoComplete="off" spellCheck={false} maxLength={64} required value={input}
                 onChange={(event) => setInput(event.target.value)} />
-              <button className="ora-btn-primary min-h-11 rounded-full px-5 py-2 text-sm font-bold" disabled={busy}>Recuperar bilhetes</button>
+              <button className="fast-btn-primary min-h-11 rounded-full px-5 py-2 text-sm font-bold" disabled={busy}>Recuperar bilhetes</button>
             </form>
           )}
           {recoveryError && <p role="alert">{recoveryError}</p>}
         </section>
-        <Link href="/" className="ora-btn-secondary inline-flex min-h-11 items-center rounded-full px-5 py-2 text-sm font-bold">Voltar ao início</Link>
+        <Link href="/" className="fast-btn-secondary inline-flex min-h-11 items-center rounded-full px-5 py-2 text-sm font-bold">Voltar ao início</Link>
       </div>
     </main>
   );

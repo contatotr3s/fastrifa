@@ -35,7 +35,7 @@ Este projeto transforma o conceito de *Checador Físico* em **Checkout para Parc
 - Não haverá divisão automática (split) de PIX via gateway: 100% dos pagamentos seguem indo diretamente para a `pix_key` do organizador.
 - Parceiros não precisarão criar conta com e-mail/senha nem login Google no Firebase Auth.
 - **Painel `/admin/master` fora do escopo desta entrega:** métricas globais da plataforma e indicador de confiabilidade de parceiros no Master ficam preparados nos dados (`partner_payouts`), mas sua tela será construída em fase futura.
-- Não alterar `globals.css` nem fugir do Design System homologado FastRifa (`.ora-card`, `.ora-btn-primary`, `.ora-btn-secondary`, `.ora-glass-pill`).
+- Não alterar `globals.css` nem fugir do Design System homologado FastRifa (`.fast-card`, `.fast-btn-primary`, `.fast-btn-secondary`, `.fast-glass-pill`).
 
 ### Anti-Objetivos
 - Alterar o destino do QR Code das cartelas físicas impressas ou expor dados do parceiro nele.
@@ -203,7 +203,7 @@ Arquitetura 100% Web SDK (`firebase` 13.3.0), usando `getPublicFirestore()` ([co
 - Nos cards de pedidos de `raffle-manager.tsx`: exibir badge do canal (`Venda Pública` | `Checkout Direto` | `Parceiro: {partner_name} · Comissão`) e filtro rápido por origem/parceiro.
 
 ### 5.2 Página de Parceiros da Rifa (`/admin/rifas/[id]/parceiros`)
-Layout seguindo `.ora-card`, `.ora-btn-primary` e `.ora-btn-secondary`:
+Layout seguindo `.fast-card`, `.fast-btn-primary` e `.fast-btn-secondary`:
 
 ```text
 +-----------------------------------------------------------------------+
@@ -261,7 +261,7 @@ Layout seguindo `.ora-card`, `.ora-btn-primary` e `.ora-btn-secondary`:
       2. **"Novo Cliente"**: zera imediatamente os dados do comprador atual, números verificados, giro da roleta e cronômetro de 10 minutos para atender o próximo cliente do zero.
   - **Aba 2 — Minhas Vendas e Comissões:** lista em tempo real **somente** dos pedidos onde `order.partner_id === partner.id`, cards de resumo (Cotas Pagas, Aguardando PIX, Comissão Confirmada/Pendente, Pagamentos Recebidos) e lista dos seus recibos `partner_payouts`.
 - **`/parceiro/confirmar-pagamento/[payoutToken]`**:
-  - Tela limpa em `.ora-card` exibindo nome do parceiro, rifa, valor informado pelo organizador, observação e botão **Confirmar Recebimento** (`status: 'pending_confirmation' -> 'confirmed'`). Após confirmado, exibe selo verde auditável com data e hora da confirmação.
+  - Tela limpa em `.fast-card` exibindo nome do parceiro, rifa, valor informado pelo organizador, observação e botão **Confirmar Recebimento** (`status: 'pending_confirmation' -> 'confirmed'`). Após confirmado, exibe selo verde auditável com data e hora da confirmação.
 
 ### 5.5 Dashboard Financeiro no `/admin` — [src/app/admin/page.tsx](file:///c:/Users/danco/OneDrive/Documentos/DEV/FAST%20RIFA/src/app/admin/page.tsx)
 Bloco executivo logo acima de *"Suas Campanhas"* (focado exclusivamente no `/admin` nesta etapa), com seletor de filtro (`Todas as campanhas` ou rifa específica):

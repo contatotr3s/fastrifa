@@ -275,7 +275,7 @@ export default function OnboardingPage() {
       </div>
 
       {/* Main Form Card */}
-      <div className="ora-card rounded-[32px] p-6 sm:p-10 shadow-[0_20px_60px_rgba(13,23,41,0.08)] border border-[#E0E9F7]">
+      <div className="fast-card rounded-[32px] p-6 sm:p-10 shadow-[0_20px_60px_rgba(13,23,41,0.08)] border border-[#E0E9F7]">
         {error && (
           <div
             role="alert"
@@ -610,7 +610,7 @@ export default function OnboardingPage() {
                 <div className="flex flex-wrap items-center gap-2 justify-center sm:justify-start">
                   <label
                     htmlFor="onboarding-logo-file"
-                    className="ora-btn-primary rounded-full px-4 py-2 inline-flex items-center gap-2 text-xs font-bold cursor-pointer"
+                    className="fast-btn-primary rounded-full px-4 py-2 inline-flex items-center gap-2 text-xs font-bold cursor-pointer"
                   >
                     <Upload className="w-3.5 h-3.5" />
                     <span>{logoPreview ? 'Trocar Logotipo' : 'Enviar Imagem / Logo'}</span>
@@ -688,7 +688,7 @@ export default function OnboardingPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full ora-btn-primary py-4 px-6 rounded-[20px] font-bold text-base flex items-center justify-center gap-2 shadow-[0_8px_24px_rgba(8,105,245,0.25)] hover:shadow-[0_12px_32px_rgba(8,105,245,0.35)] transition cursor-pointer disabled:opacity-50"
+            className="w-full fast-btn-primary py-4 px-6 rounded-[20px] font-bold text-base flex items-center justify-center gap-2 shadow-[0_8px_24px_rgba(8,105,245,0.25)] hover:shadow-[0_12px_32px_rgba(8,105,245,0.35)] transition cursor-pointer disabled:opacity-50"
           >
             {loading ? (
               <>

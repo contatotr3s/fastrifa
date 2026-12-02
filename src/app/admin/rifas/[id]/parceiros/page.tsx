@@ -591,13 +591,13 @@ export default function RafflePartnersAdminPage({
 
   if (error || !raffle) {
     return (
-      <div className="ora-card rounded-[28px] p-10 text-center space-y-4 max-w-md mx-auto">
+      <div className="fast-card rounded-[28px] p-10 text-center space-y-4 max-w-md mx-auto">
         <div className="text-[#BE123C] font-display font-bold text-lg">
           {error || 'Campanha não encontrada.'}
         </div>
         <Link
           href="/admin"
-          className="ora-btn-secondary rounded-full px-5 py-2.5 inline-flex items-center gap-2 text-xs font-bold"
+          className="fast-btn-secondary rounded-full px-5 py-2.5 inline-flex items-center gap-2 text-xs font-bold"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Voltar ao Painel</span>
@@ -616,19 +616,19 @@ export default function RafflePartnersAdminPage({
   return (
     <div className="space-y-7">
       {/* Integrated Hero Header Box */}
-      <section className="ora-card rounded-[26px] sm:rounded-[30px] p-5 sm:p-7 space-y-5">
+      <section className="fast-card rounded-[26px] sm:rounded-[30px] p-5 sm:p-7 space-y-5">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0 space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 href={getRaffleAdminPath(raffle)}
-                className="ora-glass-pill rounded-full px-3 py-1 text-xs font-bold text-[#14213A] hover:border-[#0869F5] inline-flex items-center gap-1.5 transition"
+                className="fast-glass-pill rounded-full px-3 py-1 text-xs font-bold text-[#14213A] hover:border-[#0869F5] inline-flex items-center gap-1.5 transition"
               >
                 <ArrowLeft className="w-3.5 h-3.5 text-[#0869F5]" />
                 <span>Voltar para a Rifa</span>
               </Link>
 
-              <span className="ora-glass-pill rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0869F5] inline-flex items-center gap-1.5">
+              <span className="fast-glass-pill rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0869F5] inline-flex items-center gap-1.5">
                 <Users className="w-3.5 h-3.5" />
                 <span>Rede de Vendas & Comissões</span>
               </span>
@@ -656,7 +656,7 @@ export default function RafflePartnersAdminPage({
               href={getRaffleAdminPath(raffle)}
               title="Voltar para o gerenciamento da rifa"
               aria-label="Voltar para o gerenciamento da rifa"
-              className="ora-btn-secondary w-9 h-9 sm:w-10 sm:h-10 rounded-full inline-flex items-center justify-center text-[#14213A] hover:text-[#0869F5] transition shrink-0"
+              className="fast-btn-secondary w-9 h-9 sm:w-10 sm:h-10 rounded-full inline-flex items-center justify-center text-[#14213A] hover:text-[#0869F5] transition shrink-0"
             >
               <ArrowLeft className="w-4 h-4" />
             </Link>
@@ -664,7 +664,7 @@ export default function RafflePartnersAdminPage({
               href="/"
               title="Ir para a página inicial"
               aria-label="Ir para a página inicial"
-              className="ora-btn-secondary w-9 h-9 sm:w-10 sm:h-10 rounded-full inline-flex items-center justify-center text-[#14213A] hover:text-[#0869F5] transition shrink-0"
+              className="fast-btn-secondary w-9 h-9 sm:w-10 sm:h-10 rounded-full inline-flex items-center justify-center text-[#14213A] hover:text-[#0869F5] transition shrink-0"
             >
               <Home className="w-4 h-4" />
             </Link>
@@ -686,7 +686,7 @@ export default function RafflePartnersAdminPage({
             <button
               type="button"
               onClick={() => openNewInviteModal(null)}
-              className="ora-btn-primary rounded-full px-5 py-2.5 text-xs sm:text-[13px] font-bold inline-flex items-center gap-2 cursor-pointer"
+              className="fast-btn-primary rounded-full px-5 py-2.5 text-xs sm:text-[13px] font-bold inline-flex items-center gap-2 cursor-pointer"
             >
               <UserPlus className="w-4 h-4" />
               <span>Cadastrar Novo Parceiro (Link 24h)</span>
@@ -695,7 +695,7 @@ export default function RafflePartnersAdminPage({
             <Link
               href={getOrganizerDirectCheckoutPath(raffle)}
               target="_blank"
-              className="ora-btn-secondary rounded-full px-5 py-2.5 text-xs sm:text-[13px] font-bold inline-flex items-center gap-2"
+              className="fast-btn-secondary rounded-full px-5 py-2.5 text-xs sm:text-[13px] font-bold inline-flex items-center gap-2"
             >
               <ExternalLink className="w-4 h-4 text-[#0869F5]" />
               <span>Abrir Meu Checkout Direto</span>
@@ -718,7 +718,7 @@ export default function RafflePartnersAdminPage({
 
       {/* Campaign Network Summary Strip (4 compact KPI cards) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
-        <div className="ora-card rounded-[24px] p-5 space-y-1">
+        <div className="fast-card rounded-[24px] p-5 space-y-1">
           <div className="text-[#475872] text-[11px] font-bold uppercase tracking-wider">
             Parceiros Ativos
           </div>
@@ -730,7 +730,7 @@ export default function RafflePartnersAdminPage({
           </div>
         </div>
 
-        <div className="ora-card rounded-[24px] p-5 space-y-1">
+        <div className="fast-card rounded-[24px] p-5 space-y-1">
           <div className="text-[#475872] text-[11px] font-bold uppercase tracking-wider">
             Cotas via Parceiros
           </div>
@@ -743,7 +743,7 @@ export default function RafflePartnersAdminPage({
           </div>
         </div>
 
-        <div className="ora-card rounded-[24px] p-5 space-y-1">
+        <div className="fast-card rounded-[24px] p-5 space-y-1">
           <div className="text-[#475872] text-[11px] font-bold uppercase tracking-wider">
             Comissões da Campanha
           </div>
@@ -755,7 +755,7 @@ export default function RafflePartnersAdminPage({
           </div>
         </div>
 
-        <div className="ora-card rounded-[24px] p-5 space-y-1">
+        <div className="fast-card rounded-[24px] p-5 space-y-1">
           <div className="text-[#475872] text-[11px] font-bold uppercase tracking-wider">
             Acertado / Confirmado
           </div>
@@ -770,7 +770,7 @@ export default function RafflePartnersAdminPage({
       </div>
 
       {/* Section 1 — Parceiros Habilitados nesta Campanha */}
-      <section className="ora-card rounded-[28px] p-6 sm:p-7 space-y-5">
+      <section className="fast-card rounded-[28px] p-6 sm:p-7 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="font-display font-bold text-xl text-[#0D1729] tracking-[-0.03em]">
@@ -780,7 +780,7 @@ export default function RafflePartnersAdminPage({
               Cada parceiro tem um link exclusivo de checkout e enxerga somente as próprias vendas e comissões.
             </p>
           </div>
-          <span className="ora-glass-pill rounded-full px-3 py-1 text-xs font-bold text-[#14213A] self-start sm:self-auto">
+          <span className="fast-glass-pill rounded-full px-3 py-1 text-xs font-bold text-[#14213A] self-start sm:self-auto">
             {currentRafflePartners.length} parceiro(s)
           </span>
         </div>
@@ -796,7 +796,7 @@ export default function RafflePartnersAdminPage({
             <button
               type="button"
               onClick={() => openNewInviteModal(null)}
-              className="ora-btn-primary rounded-full px-5 py-2.5 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              className="fast-btn-primary rounded-full px-5 py-2.5 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Gerar Convite de 24h</span>
@@ -840,7 +840,7 @@ export default function RafflePartnersAdminPage({
                             : 'Revogado'}
                         </span>
 
-                        <span className="ora-glass-pill rounded-full px-2.5 py-0.5 text-[11px] font-bold text-[#0869F5]">
+                        <span className="fast-glass-pill rounded-full px-2.5 py-0.5 text-[11px] font-bold text-[#0869F5]">
                           {formatCommissionRuleLabel(
                             partner.commission_type,
                             partner.commission_value
@@ -864,7 +864,7 @@ export default function RafflePartnersAdminPage({
                       <button
                         type="button"
                         onClick={() => void copyPartnerLink(partner.id, partnerCheckoutUrl)}
-                        className="ora-btn-secondary rounded-full px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                        className="fast-btn-secondary rounded-full px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         {isCopied ? (
                           <Check className="w-3.5 h-3.5 text-[#00A868]" />
@@ -881,7 +881,7 @@ export default function RafflePartnersAdminPage({
                         onClick={() =>
                           openPayoutModal(partner, stats?.balanceToSettle ?? 0)
                         }
-                        className="ora-btn-primary rounded-full px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                        className="fast-btn-primary rounded-full px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <Wallet className="w-3.5 h-3.5" />
                         <span>Informar Pagamento</span>
@@ -898,7 +898,7 @@ export default function RafflePartnersAdminPage({
                                 partner.status === 'active' ? 'paused' : 'active'
                               )
                             }
-                            className="ora-btn-secondary rounded-full px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                            className="fast-btn-secondary rounded-full px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                           >
                             {isBusy ? (
                               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -995,7 +995,7 @@ export default function RafflePartnersAdminPage({
       </section>
 
       {/* Section 2 — Pagamentos e Confirmações Enviadas */}
-      <section className="ora-card rounded-[28px] p-6 sm:p-7 space-y-5">
+      <section className="fast-card rounded-[28px] p-6 sm:p-7 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="font-display font-bold text-xl text-[#0D1729] tracking-[-0.03em]">
@@ -1005,7 +1005,7 @@ export default function RafflePartnersAdminPage({
               Envie o link de confirmação para o parceiro registrar o recebimento da comissão no histórico.
             </p>
           </div>
-          <span className="ora-glass-pill rounded-full px-3 py-1 text-xs font-bold text-[#14213A] self-start sm:self-auto">
+          <span className="fast-glass-pill rounded-full px-3 py-1 text-xs font-bold text-[#14213A] self-start sm:self-auto">
             {rafflePayouts.length} acerto(s)
           </span>
         </div>
@@ -1085,7 +1085,7 @@ export default function RafflePartnersAdminPage({
                         onClick={() =>
                           handleCopyText(`payout-link-${payout.id}`, confirmUrl)
                         }
-                        className="ora-btn-secondary rounded-full px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                        className="fast-btn-secondary rounded-full px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         {isCopied ? (
                           <Check className="w-3.5 h-3.5 text-[#00A868]" />
@@ -1123,7 +1123,7 @@ export default function RafflePartnersAdminPage({
       </section>
 
       {/* Section 3 — Convites Pendentes (Uso Único · 24h) */}
-      <section className="ora-card rounded-[28px] p-6 sm:p-7 space-y-5">
+      <section className="fast-card rounded-[28px] p-6 sm:p-7 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="font-display font-bold text-xl text-[#0D1729] tracking-[-0.03em]">
@@ -1133,7 +1133,7 @@ export default function RafflePartnersAdminPage({
               Links ainda não aceitos. Cada link expira automaticamente após 24 horas ou no 1º cadastro concluído.
             </p>
           </div>
-          <span className="ora-glass-pill rounded-full px-3 py-1 text-xs font-bold text-[#14213A] self-start sm:self-auto">
+          <span className="fast-glass-pill rounded-full px-3 py-1 text-xs font-bold text-[#14213A] self-start sm:self-auto">
             {pendingInvites.length} pendente(s)
           </span>
         </div>
@@ -1158,7 +1158,7 @@ export default function RafflePartnersAdminPage({
                 >
                   <div className="space-y-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="ora-glass-pill rounded-full px-2.5 py-0.5 text-[11px] font-bold text-[#0869F5]">
+                      <span className="fast-glass-pill rounded-full px-2.5 py-0.5 text-[11px] font-bold text-[#0869F5]">
                         {formatCommissionRuleLabel(
                           invite.commission_type,
                           invite.commission_value
@@ -1188,7 +1188,7 @@ export default function RafflePartnersAdminPage({
                       onClick={() =>
                         handleCopyText(`invite-link-${invite.id}`, inviteUrl)
                       }
-                      className="ora-btn-secondary rounded-full px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                      className="fast-btn-secondary rounded-full px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       {isCopied ? (
                         <Check className="w-3.5 h-3.5 text-[#00A868]" />
@@ -1235,7 +1235,7 @@ export default function RafflePartnersAdminPage({
       </section>
 
       {/* Section 4 — Parceiros de Outras Campanhas suas */}
-      <section className="ora-card rounded-[28px] p-6 sm:p-7 space-y-5">
+      <section className="fast-card rounded-[28px] p-6 sm:p-7 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="font-display font-bold text-xl text-[#0D1729] tracking-[-0.03em]">
@@ -1245,7 +1245,7 @@ export default function RafflePartnersAdminPage({
               Reabilite rapidamente quem já vendeu com você em outras rifas enviando um novo link único de 24 horas.
             </p>
           </div>
-          <span className="ora-glass-pill rounded-full px-3 py-1 text-xs font-bold text-[#14213A] self-start sm:self-auto">
+          <span className="fast-glass-pill rounded-full px-3 py-1 text-xs font-bold text-[#14213A] self-start sm:self-auto">
             {reusablePartners.length} disponível(is)
           </span>
         </div>
@@ -1266,7 +1266,7 @@ export default function RafflePartnersAdminPage({
                     <strong className="font-display font-bold text-sm text-[#0D1729]">
                       {prevPartner.full_name}
                     </strong>
-                    <span className="ora-glass-pill rounded-full px-2 py-0.5 text-[10px] font-bold text-[#526480]">
+                    <span className="fast-glass-pill rounded-full px-2 py-0.5 text-[10px] font-bold text-[#526480]">
                       Última regra:{' '}
                       {formatCommissionRuleLabel(
                         prevPartner.commission_type,
@@ -1291,7 +1291,7 @@ export default function RafflePartnersAdminPage({
                       sourcePartnerId: prevPartner.id,
                     })
                   }
-                  className="ora-btn-secondary rounded-full px-3.5 py-2 text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0 hover:border-[#0869F5]"
+                  className="fast-btn-secondary rounded-full px-3.5 py-2 text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0 hover:border-[#0869F5]"
                 >
                   <UserCheck className="w-3.5 h-3.5 text-[#0869F5]" />
                   <span>Gerar Link p/ Habilitar (24h)</span>
@@ -1305,7 +1305,7 @@ export default function RafflePartnersAdminPage({
       {/* MODAL 1: Cadastrar Novo Parceiro / Habilitar via Link 24h */}
       {showInviteModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#0D1729]/60 backdrop-blur-sm">
-          <div className="ora-card rounded-[24px] sm:rounded-[28px] max-w-lg w-full p-5 sm:p-7 space-y-5 relative max-h-[92vh] overflow-y-auto bg-white">
+          <div className="fast-card rounded-[24px] sm:rounded-[28px] max-w-lg w-full p-5 sm:p-7 space-y-5 relative max-h-[92vh] overflow-y-auto bg-white">
             <button
               type="button"
               onClick={() => setShowInviteModal(false)}
@@ -1316,7 +1316,7 @@ export default function RafflePartnersAdminPage({
             </button>
 
             <div className="space-y-1 pr-8">
-              <span className="ora-glass-pill rounded-full px-3 py-1 text-[11px] font-bold text-[#0869F5] inline-flex items-center gap-1.5">
+              <span className="fast-glass-pill rounded-full px-3 py-1 text-[11px] font-bold text-[#0869F5] inline-flex items-center gap-1.5">
                 <Link2 className="w-3.5 h-3.5" />
                 <span>Convite Único · Validade 24 horas</span>
               </span>
@@ -1499,14 +1499,14 @@ export default function RafflePartnersAdminPage({
                   <button
                     type="button"
                     onClick={() => setShowInviteModal(false)}
-                    className="ora-btn-secondary rounded-full px-4 py-2.5 text-xs font-bold cursor-pointer"
+                    className="fast-btn-secondary rounded-full px-4 py-2.5 text-xs font-bold cursor-pointer"
                   >
                     Cancelar
                   </button>
                   <button
                     type="submit"
                     disabled={inviteSubmitting}
-                    className="ora-btn-primary rounded-full px-5 py-2.5 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                    className="fast-btn-primary rounded-full px-5 py-2.5 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
                     {inviteSubmitting ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -1546,7 +1546,7 @@ export default function RafflePartnersAdminPage({
                     onClick={() =>
                       handleCopyText('modal-generated-invite', generatedInviteUrl)
                     }
-                    className="ora-btn-secondary flex-1 rounded-full py-2.5 px-4 text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="fast-btn-secondary flex-1 rounded-full py-2.5 px-4 text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     {copiedKey === 'modal-generated-invite' ? (
                       <Check className="w-4 h-4 text-[#00A868]" />
@@ -1592,7 +1592,7 @@ export default function RafflePartnersAdminPage({
       {/* MODAL 2: Informar Pagamento de Comissão */}
       {payoutPartner && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#0D1729]/60 backdrop-blur-sm">
-          <div className="ora-card rounded-[24px] sm:rounded-[28px] max-w-lg w-full p-5 sm:p-7 space-y-5 relative max-h-[92vh] overflow-y-auto bg-white">
+          <div className="fast-card rounded-[24px] sm:rounded-[28px] max-w-lg w-full p-5 sm:p-7 space-y-5 relative max-h-[92vh] overflow-y-auto bg-white">
             <button
               type="button"
               onClick={() => setPayoutPartner(null)}
@@ -1603,7 +1603,7 @@ export default function RafflePartnersAdminPage({
             </button>
 
             <div className="space-y-1 pr-8">
-              <span className="ora-glass-pill rounded-full px-3 py-1 text-[11px] font-bold text-[#0869F5] inline-flex items-center gap-1.5">
+              <span className="fast-glass-pill rounded-full px-3 py-1 text-[11px] font-bold text-[#0869F5] inline-flex items-center gap-1.5">
                 <Receipt className="w-3.5 h-3.5" />
                 <span>Acerto de Comissão</span>
               </span>
@@ -1655,14 +1655,14 @@ export default function RafflePartnersAdminPage({
                   <button
                     type="button"
                     onClick={() => setPayoutPartner(null)}
-                    className="ora-btn-secondary rounded-full px-4 py-2.5 text-xs font-bold cursor-pointer"
+                    className="fast-btn-secondary rounded-full px-4 py-2.5 text-xs font-bold cursor-pointer"
                   >
                     Cancelar
                   </button>
                   <button
                     type="submit"
                     disabled={payoutSubmitting}
-                    className="ora-btn-primary rounded-full px-5 py-2.5 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                    className="fast-btn-primary rounded-full px-5 py-2.5 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
                     {payoutSubmitting ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -1703,7 +1703,7 @@ export default function RafflePartnersAdminPage({
                         createdPayoutConfirmUrl
                       )
                     }
-                    className="ora-btn-secondary flex-1 rounded-full py-2.5 px-4 text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="fast-btn-secondary flex-1 rounded-full py-2.5 px-4 text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     {copiedKey === 'modal-created-payout' ? (
                       <Check className="w-4 h-4 text-[#00A868]" />

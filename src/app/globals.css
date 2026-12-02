@@ -1,38 +1,38 @@
 @import "tailwindcss";
 
 :root {
-  --ora-bg: #FFFFFF;
-  --ora-surface: #F5F9FF;
-  --ora-surface-alt: #EDF5FF;
-  --ora-ink: #0D1729;
-  --ora-ink-strong: #111827;
-  --ora-ink-secondary: #475872;
-  --ora-ink-muted: #526480;
-  --ora-blue: #0869F5;
-  --ora-blue-deep: #0755DE;
-  --ora-blue-dark: #052498;
-  --ora-blue-soft: #E1EDFF;
-  --ora-border: #E0E9F7;
-  --ora-border-strong: #CDE0FC;
+  --fast-bg: #FFFFFF;
+  --fast-surface: #F5F9FF;
+  --fast-surface-alt: #EDF5FF;
+  --fast-ink: #0D1729;
+  --fast-ink-strong: #111827;
+  --fast-ink-secondary: #475872;
+  --fast-ink-muted: #526480;
+  --fast-blue: #0869F5;
+  --fast-blue-deep: #0755DE;
+  --fast-blue-dark: #052498;
+  --fast-blue-soft: #E1EDFF;
+  --fast-border: #E0E9F7;
+  --fast-border-strong: #CDE0FC;
   --font-display: 'Satoshi', var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   /* Atmosfera Dinâmica da Órbita 3D e Glows */
-  --ora-glow-primary: rgba(98, 165, 255, 0.38);
-  --ora-glow-secondary: rgba(225, 237, 255, 0.55);
-  --ora-glow-ticket: rgba(98, 165, 255, 0.45);
-  --ora-glow-ticket-core: rgba(8, 105, 245, 0.22);
-  --ora-orbit-ring-1: rgba(185, 211, 248, 0.75);
-  --ora-orbit-ring-2: rgba(205, 224, 252, 0.50);
-  --ora-orbit-shadow: rgba(8, 105, 245, 0.07);
-  --ora-orbit-badge-bg: #EDF5FF;
-  --ora-orbit-badge-border: #D0E2FC;
-  --ora-orbit-badge-text: #0869F5;
+  --fast-glow-primary: rgba(98, 165, 255, 0.38);
+  --fast-glow-secondary: rgba(225, 237, 255, 0.55);
+  --fast-glow-ticket: rgba(98, 165, 255, 0.45);
+  --fast-glow-ticket-core: rgba(8, 105, 245, 0.22);
+  --fast-orbit-ring-1: rgba(185, 211, 248, 0.75);
+  --fast-orbit-ring-2: rgba(205, 224, 252, 0.50);
+  --fast-orbit-shadow: rgba(8, 105, 245, 0.07);
+  --fast-orbit-badge-bg: #EDF5FF;
+  --fast-orbit-badge-border: #D0E2FC;
+  --fast-orbit-badge-text: #0869F5;
 }
 
 @theme inline {
-  --color-background: var(--ora-bg);
-  --color-foreground: var(--ora-ink);
+  --color-background: var(--fast-bg);
+  --color-foreground: var(--fast-ink);
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
 }
@@ -57,7 +57,7 @@ h1, h2, h3, h4, .font-display {
   letter-spacing: -0.04em;
 }
 
-/* Browser surfaces themed to Oratry palette */
+/* Browser surfaces themed to Fastdev palette */
 ::selection {
   background-color: #D9ECFF;
   color: #052498;
@@ -92,20 +92,20 @@ h1, h2, h3, h4, .font-display {
   font-variant-numeric: tabular-nums;
 }
 
-/* Oratry Atmosphere & Surface Helpers */
-.ora-hero-stage {
+/* Fastdev Atmosphere & Surface Helpers */
+.fast-hero-stage {
   background: radial-gradient(60% 55% at 50% 54%, #E1EDFF 0%, #F3F8FF 46%, #FFFFFF 76%);
 }
 
-.ora-section-glow {
+.fast-section-glow {
   background:
     radial-gradient(circle at 18% 28%, rgba(107, 174, 255, 0.14), transparent 32%),
     radial-gradient(circle at 82% 68%, rgba(8, 105, 245, 0.09), transparent 34%),
     #FFFFFF;
 }
 
-/* Cápsula de Navegação Suave (Oratry Style) */
-.ora-glass-pill {
+/* Cápsula de Navegação Suave (Fastdev Style) */
+.fast-glass-pill {
   background: rgba(255, 255, 255, 0.90);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -113,8 +113,8 @@ h1, h2, h3, h4, .font-display {
   box-shadow: 0 8px 24px rgba(32, 75, 134, 0.06);
 }
 
-/* Header Liquid Glass Edge Effect (Oratry Style + iOS 26 blur): desfoque suave contínuo entre botões sem linha de corte */
-.ora-header-container {
+/* Header Liquid Glass Edge Effect (Fastdev Style + iOS 26 blur): desfoque suave contínuo entre botões sem linha de corte */
+.fast-header-container {
   position: sticky;
   top: 0;
   z-index: 50;
@@ -124,7 +124,7 @@ h1, h2, h3, h4, .font-display {
   box-shadow: none;
 }
 
-.ora-header-container::before {
+.fast-header-container::before {
   content: "";
   position: absolute;
   z-index: 0;
@@ -161,8 +161,8 @@ h1, h2, h3, h4, .font-display {
   );
 }
 
-/* Transições suaves e dividers luminosos entre seções (Oratry Style) */
-.ora-section-seam {
+/* Transições suaves e dividers luminosos entre seções (Fastdev Style) */
+.fast-section-seam {
   position: relative;
   scroll-margin-top: 86px;
   border-top: 1px solid #EFF4FB;
@@ -172,7 +172,7 @@ h1, h2, h3, h4, .font-display {
     #FFFFFF;
 }
 
-.ora-section-seam::before {
+.fast-section-seam::before {
   content: "";
   position: absolute;
   left: 50%;
@@ -184,7 +184,7 @@ h1, h2, h3, h4, .font-display {
   pointer-events: none;
 }
 
-html[data-theme="green"] .ora-section-seam {
+html[data-theme="green"] .fast-section-seam {
   border-top-color: #E6F4EC;
   background:
     radial-gradient(ellipse 65% 48% at 22% 52%, rgba(52, 211, 153, 0.075), transparent 68%),
@@ -192,24 +192,24 @@ html[data-theme="green"] .ora-section-seam {
     #FFFFFF;
 }
 
-html[data-theme="green"] .ora-section-seam::before {
+html[data-theme="green"] .fast-section-seam::before {
   background: linear-gradient(90deg, transparent, #A3E4C6, transparent);
 }
 
-.ora-print-soft-mask {
+.fast-print-soft-mask {
   -webkit-mask-image: radial-gradient(108% 106% at 50% 50%, #000 84%, rgba(0, 0, 0, 0.6) 94%, transparent 100%);
   mask-image: radial-gradient(108% 106% at 50% 50%, #000 84%, rgba(0, 0, 0, 0.6) 94%, transparent 100%);
 }
 
-.ora-demo-stage {
+.fast-demo-stage {
   background: radial-gradient(ellipse at 50% 40%, #DCECFF, #F5FAFF 80%);
 }
 
-html[data-theme="green"] .ora-demo-stage {
+html[data-theme="green"] .fast-demo-stage {
   background: radial-gradient(ellipse at 50% 40%, #E3F6EC, #F5FBF8 80%);
 }
 
-.ora-nav-link {
+.fast-nav-link {
   color: #475268;
   font-size: 14.5px;
   font-weight: 500;
@@ -218,29 +218,29 @@ html[data-theme="green"] .ora-demo-stage {
   transition: color 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.ora-nav-link:hover {
+.fast-nav-link:hover {
   color: #0869F5;
   background-color: rgba(237, 245, 255, 0.75);
 }
 
-html[data-theme="green"] .ora-nav-link:hover {
+html[data-theme="green"] .fast-nav-link:hover {
   color: #00A868;
   background-color: rgba(230, 247, 238, 0.75);
 }
 
-.ora-card {
+.fast-card {
   background: #FFFFFF;
   border: 1px solid #E0E9F7;
   box-shadow: 0 14px 40px rgba(32, 75, 134, 0.06);
 }
 
-.ora-card-soft {
+.fast-card-soft {
   background: #F5F9FF;
   border: 1px solid rgba(151, 186, 231, 0.32);
   box-shadow: 0 18px 50px rgba(32, 77, 139, 0.06);
 }
 
-.ora-btn-primary {
+.fast-btn-primary {
   background: linear-gradient(145deg, #1D7BFD 0%, #0869F5 55%, #0550C8 100%);
   border: 1px solid #3888FF;
   color: #FFFFFF;
@@ -249,17 +249,17 @@ html[data-theme="green"] .ora-nav-link:hover {
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
 }
 
-.ora-btn-primary:hover:not(:disabled) {
+.fast-btn-primary:hover:not(:disabled) {
   filter: brightness(1.04);
   transform: translateY(-1px);
   box-shadow: 0 16px 36px rgba(8, 105, 245, 0.26);
 }
 
-.ora-btn-primary:active:not(:disabled) {
+.fast-btn-primary:active:not(:disabled) {
   transform: translateY(0);
 }
 
-.ora-btn-secondary {
+.fast-btn-secondary {
   background: #FFFFFF;
   border: 1px solid #D9E5F7;
   color: #14213A;
@@ -268,7 +268,7 @@ html[data-theme="green"] .ora-nav-link:hover {
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.ora-btn-secondary:hover:not(:disabled) {
+.fast-btn-secondary:hover:not(:disabled) {
   background: #F5F9FF;
   border-color: #B9D3F8;
   transform: translateY(-1px);
@@ -290,31 +290,31 @@ html[data-theme="green"] .ora-nav-link:hover {
 /* ==========================================================================
    TEMA EQUIVALENTE VERDE ESMERALDA (Luminoso, Suave e Tecnológico)
    Ativado exclusivamente quando html[data-theme="green"].
-   Mantém a mesma assinatura visual de alta qualidade do Oratry.
+   Mantém a mesma assinatura visual de alta qualidade do Fastdev.
    ========================================================================== */
 
 html[data-theme="green"] {
-  --ora-bg: #FFFFFF;
-  --ora-surface: #F3FAF6;
-  --ora-surface-alt: #E8F7F0;
-  --ora-blue: #00A868;
-  --ora-blue-deep: #008F58;
-  --ora-blue-dark: #064E3B;
-  --ora-blue-soft: #DCF4E9;
-  --ora-border: #D6EFE3;
-  --ora-border-strong: #B9E7D2;
+  --fast-bg: #FFFFFF;
+  --fast-surface: #F3FAF6;
+  --fast-surface-alt: #E8F7F0;
+  --fast-blue: #00A868;
+  --fast-blue-deep: #008F58;
+  --fast-blue-dark: #064E3B;
+  --fast-blue-soft: #DCF4E9;
+  --fast-border: #D6EFE3;
+  --fast-border-strong: #B9E7D2;
 
   /* Atmosfera Dinâmica da Órbita 3D e Glows adaptados ao Verde */
-  --ora-glow-primary: rgba(16, 185, 129, 0.35);
-  --ora-glow-secondary: rgba(220, 244, 233, 0.50);
-  --ora-glow-ticket: rgba(16, 185, 129, 0.40);
-  --ora-glow-ticket-core: rgba(0, 168, 104, 0.22);
-  --ora-orbit-ring-1: rgba(167, 243, 208, 0.75);
-  --ora-orbit-ring-2: rgba(185, 231, 210, 0.50);
-  --ora-orbit-shadow: rgba(0, 168, 104, 0.08);
-  --ora-orbit-badge-bg: #E8F7F0;
-  --ora-orbit-badge-border: #B9E7D2;
-  --ora-orbit-badge-text: #00A868;
+  --fast-glow-primary: rgba(16, 185, 129, 0.35);
+  --fast-glow-secondary: rgba(220, 244, 233, 0.50);
+  --fast-glow-ticket: rgba(16, 185, 129, 0.40);
+  --fast-glow-ticket-core: rgba(0, 168, 104, 0.22);
+  --fast-orbit-ring-1: rgba(167, 243, 208, 0.75);
+  --fast-orbit-ring-2: rgba(185, 231, 210, 0.50);
+  --fast-orbit-shadow: rgba(0, 168, 104, 0.08);
+  --fast-orbit-badge-bg: #E8F7F0;
+  --fast-orbit-badge-border: #B9E7D2;
+  --fast-orbit-badge-text: #00A868;
 }
 
 html[data-theme="green"] ::selection {
@@ -338,45 +338,45 @@ html[data-theme="green"] ::-webkit-scrollbar-thumb:hover {
   background: #00A868;
 }
 
-/* Superfícies Atmosféricas e Iluminação Oratry no Tema Verde */
-html[data-theme="green"] .ora-hero-stage {
+/* Superfícies Atmosféricas e Iluminação Fastdev no Tema Verde */
+html[data-theme="green"] .fast-hero-stage {
   background: radial-gradient(60% 55% at 50% 54%, #DCF4E9 0%, #F1FAF5 46%, #FFFFFF 76%);
 }
 
-html[data-theme="green"] .ora-section-glow {
+html[data-theme="green"] .fast-section-glow {
   background:
     radial-gradient(circle at 18% 28%, rgba(52, 211, 153, 0.16), transparent 32%),
     radial-gradient(circle at 82% 68%, rgba(0, 168, 104, 0.10), transparent 34%),
     #FFFFFF;
 }
 
-html[data-theme="green"] .ora-glass-pill {
+html[data-theme="green"] .fast-glass-pill {
   border-color: #D6EFE3;
   box-shadow: 0 8px 24px rgba(20, 100, 65, 0.05);
 }
 
-html[data-theme="green"] .ora-card {
+html[data-theme="green"] .fast-card {
   border-color: #D6EFE3;
   box-shadow: 0 14px 40px rgba(20, 100, 65, 0.05);
 }
 
-html[data-theme="green"] .ora-card-soft {
+html[data-theme="green"] .fast-card-soft {
   background: #F3FAF6;
   border-color: rgba(134, 215, 180, 0.35);
   box-shadow: 0 18px 50px rgba(20, 100, 65, 0.05);
 }
 
-html[data-theme="green"] .ora-btn-primary {
+html[data-theme="green"] .fast-btn-primary {
   background: linear-gradient(145deg, #34D399 0%, #00A868 55%, #047857 100%);
   border: 1px solid #22C55E;
   box-shadow: 0 12px 30px rgba(0, 168, 104, 0.22);
 }
 
-html[data-theme="green"] .ora-btn-primary:hover:not(:disabled) {
+html[data-theme="green"] .fast-btn-primary:hover:not(:disabled) {
   box-shadow: 0 16px 36px rgba(0, 168, 104, 0.30);
 }
 
-html[data-theme="green"] .ora-btn-secondary:hover:not(:disabled) {
+html[data-theme="green"] .fast-btn-secondary:hover:not(:disabled) {
   background: #F3FAF6;
   border-color: #B9E7D2;
 }

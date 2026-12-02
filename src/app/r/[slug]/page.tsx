@@ -69,8 +69,8 @@ export default function RafflePublicPage({
 
   if (error || !raffle) {
     return (
-      <div className="min-h-screen ora-hero-stage text-[#0D1729] flex flex-col items-center justify-center p-4 text-center">
-        <div className="ora-card rounded-[28px] p-10 max-w-md space-y-4">
+      <div className="min-h-screen fast-hero-stage text-[#0D1729] flex flex-col items-center justify-center p-4 text-center">
+        <div className="fast-card rounded-[28px] p-10 max-w-md space-y-4">
           <h1 className="font-display font-bold text-2xl text-[#0D1729]">
             Campanha não encontrada
           </h1>
@@ -79,7 +79,7 @@ export default function RafflePublicPage({
           </p>
           <Link
             href="/"
-            className="ora-btn-primary rounded-full px-6 py-3 text-xs font-bold inline-flex items-center gap-2"
+            className="fast-btn-primary rounded-full px-6 py-3 text-xs font-bold inline-flex items-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Ir para o Início</span>

@@ -37,7 +37,7 @@ export default function AdminHeader() {
             <div className="justify-self-start flex items-center">
               <Link
                 href="/admin/onboarding"
-                className="ora-glass-pill rounded-full h-11 sm:h-12 px-3 sm:px-4 inline-flex items-center justify-center hover:border-[#B9D3F8] transition"
+                className="fast-glass-pill rounded-full h-11 sm:h-12 px-3 sm:px-4 inline-flex items-center justify-center hover:border-[#B9D3F8] transition"
                 title="Fast Rifa — Configuração Inicial"
               >
                 <img
@@ -77,7 +77,7 @@ export default function AdminHeader() {
                   {/* Brand Pill (Master) */}
                   <Link
                     href="/admin/master"
-                    className="ora-glass-pill rounded-full pl-2.5 pr-4 py-2 flex items-center gap-2.5 hover:border-[#B9D3F8] transition"
+                    className="fast-glass-pill rounded-full pl-2.5 pr-4 py-2 flex items-center gap-2.5 hover:border-[#B9D3F8] transition"
                     title="FastRifa — Painel Master"
                   >
                     <img
@@ -117,7 +117,7 @@ export default function AdminHeader() {
                   href="/"
                   title="Ir para a página inicial"
                   aria-label="Ir para a página inicial"
-                  className="ora-btn-secondary rounded-full w-11 h-11 inline-flex items-center justify-center text-[#14213A] hover:text-[#0869F5] transition shrink-0"
+                  className="fast-btn-secondary rounded-full w-11 h-11 inline-flex items-center justify-center text-[#14213A] hover:text-[#0869F5] transition shrink-0"
                 >
                   <Home className="w-5 h-5" />
                 </Link>
@@ -130,7 +130,7 @@ export default function AdminHeader() {
                   href="/"
                   title="Ir para a página inicial"
                   aria-label="Ir para a página inicial"
-                  className="ora-btn-secondary rounded-full w-10 h-10 inline-flex items-center justify-center text-[#14213A] hover:text-[#0869F5] transition shrink-0"
+                  className="fast-btn-secondary rounded-full w-10 h-10 inline-flex items-center justify-center text-[#14213A] hover:text-[#0869F5] transition shrink-0"
                 >
                   <Home className="w-4 h-4" />
                 </Link>

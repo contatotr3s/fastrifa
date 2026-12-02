@@ -134,7 +134,7 @@ export function PlatformTermsModal({ isOpen, onClose, onAccept }: ModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="ora-btn-secondary rounded-full px-5 py-2.5 text-xs font-bold"
+            className="fast-btn-secondary rounded-full px-5 py-2.5 text-xs font-bold"
           >
             Fechar
           </button>
@@ -145,7 +145,7 @@ export function PlatformTermsModal({ isOpen, onClose, onAccept }: ModalProps) {
                 onAccept();
                 onClose();
               }}
-              className="ora-btn-primary rounded-full px-6 py-2.5 text-xs font-bold flex items-center gap-2"
+              className="fast-btn-primary rounded-full px-6 py-2.5 text-xs font-bold flex items-center gap-2"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Li e Concordo</span>
@@ -263,7 +263,7 @@ export function RaffleCreationTermsModal({ isOpen, onClose, onAccept }: ModalPro
           <button
             type="button"
             onClick={onClose}
-            className="ora-btn-secondary rounded-full px-5 py-2.5 text-xs font-bold"
+            className="fast-btn-secondary rounded-full px-5 py-2.5 text-xs font-bold"
           >
             Fechar
           </button>
@@ -274,7 +274,7 @@ export function RaffleCreationTermsModal({ isOpen, onClose, onAccept }: ModalPro
                 onAccept();
                 onClose();
               }}
-              className="ora-btn-primary rounded-full px-6 py-2.5 text-xs font-bold flex items-center gap-2"
+              className="fast-btn-primary rounded-full px-6 py-2.5 text-xs font-bold flex items-center gap-2"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Li e Concordo com os Termos</span>
@@ -395,7 +395,7 @@ export function BuyerParticipationTermsModal({ isOpen, onClose, onAccept }: Moda
           <button
             type="button"
             onClick={onClose}
-            className="ora-btn-secondary rounded-full px-5 py-2.5 text-xs font-bold cursor-pointer"
+            className="fast-btn-secondary rounded-full px-5 py-2.5 text-xs font-bold cursor-pointer"
           >
             Fechar
           </button>
@@ -406,7 +406,7 @@ export function BuyerParticipationTermsModal({ isOpen, onClose, onAccept }: Moda
                 onAccept();
                 onClose();
               }}
-              className="ora-btn-primary rounded-full px-6 py-2.5 text-xs font-bold flex items-center gap-2 cursor-pointer"
+              className="fast-btn-primary rounded-full px-6 py-2.5 text-xs font-bold flex items-center gap-2 cursor-pointer"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Li e Concordo</span>
@@ -536,7 +536,7 @@ export function OrganizerSignupTermsModal({ isOpen, onClose, onAccept }: ModalPr
           <button
             type="button"
             onClick={onClose}
-            className="ora-btn-secondary rounded-full px-5 py-2.5 text-xs font-bold cursor-pointer"
+            className="fast-btn-secondary rounded-full px-5 py-2.5 text-xs font-bold cursor-pointer"
           >
             Fechar
           </button>
@@ -547,7 +547,7 @@ export function OrganizerSignupTermsModal({ isOpen, onClose, onAccept }: ModalPr
                 onAccept();
                 onClose();
               }}
-              className="ora-btn-primary rounded-full px-6 py-2.5 text-xs font-bold flex items-center gap-2 cursor-pointer"
+              className="fast-btn-primary rounded-full px-6 py-2.5 text-xs font-bold flex items-center gap-2 cursor-pointer"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Li e Concordo com os Termos</span>

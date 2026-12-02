@@ -1,7 +1,7 @@
-# FASTRIFA — Design System (Oratry Visual Direction)
+# FASTRIFA — Design System (Fastdev Visual Direction)
 
 ## 1. Aesthetic Direction & Point of View
-- **Visual World:** Luminous Editorial Tech / Translucent Cobalt Glassmorphism (inspired directly by `https://www.oratry.com.br/`).
+- **Visual World:** Luminous Editorial Tech / Translucent Cobalt Glassmorphism.
 - **Anti-Reference:** Dark-mode `#020617` (`slate-950`) + neon emerald `#10b981` ("AI slop" raffle templates).
 - **Core Feeling:** Crisp, luminous, trustworthy, editorial, high-contrast light mode where pure white `#FFFFFF` meets atmospheric cobalt radial glows (`#E1EDFF` to `#F5F9FF`) and deep navy ink (`#0D1729`).
 

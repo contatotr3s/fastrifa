@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
 /**
- * Componente isolado do Hero Header estilo Ora com elemento em pill ao lado do texto.
+ * Componente isolado do Hero Header estilo Fastdev com elemento em pill ao lado do texto.
  * Pode ser colado diretamente em qualquer página ou projeto com Tailwind CSS.
  */
 export default function HeroHeaderBanner() {

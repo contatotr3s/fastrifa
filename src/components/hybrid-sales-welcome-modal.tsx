@@ -32,7 +32,7 @@ export default function HybridSalesWelcomeModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-[#0D1729]/60 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-200">
-      <div className="ora-card rounded-[24px] sm:rounded-[32px] max-w-xl w-full p-4 sm:p-8 space-y-5 sm:space-y-6 relative border-2 border-[var(--ora-border-strong,#B9E7D2)] shadow-[0_24px_60px_rgba(0,168,104,0.18)] my-auto max-h-[92vh] overflow-y-auto">
+      <div className="fast-card rounded-[24px] sm:rounded-[32px] max-w-xl w-full p-4 sm:p-8 space-y-5 sm:space-y-6 relative border-2 border-[var(--fast-border-strong,#B9E7D2)] shadow-[0_24px_60px_rgba(0,168,104,0.18)] my-auto max-h-[92vh] overflow-y-auto">
         {/* Fechar */}
         <button
           type="button"
@@ -45,7 +45,7 @@ export default function HybridSalesWelcomeModal({
 
         {/* Cabeçalho de Sucesso */}
         <div className="text-center space-y-2 pt-2">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--ora-surface-alt,#E8F7F0)] text-[var(--ora-blue,#00A868)] text-xs font-bold border border-[var(--ora-border-strong,#B9E7D2)] shadow-xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--fast-surface-alt,#E8F7F0)] text-[var(--fast-blue,#00A868)] text-xs font-bold border border-[var(--fast-border-strong,#B9E7D2)] shadow-xs">
             <Sparkles className="w-4 h-4" />
             <span>Sua Campanha Está Pronta e Publicada!</span>
           </div>
@@ -70,8 +70,8 @@ export default function HybridSalesWelcomeModal({
         </div>
 
         {/* Destaque da Solução */}
-        <div className="p-4 sm:p-5 rounded-[24px] bg-gradient-to-br from-[#F3FAF6] to-white border border-[var(--ora-border,#D6EFE3)] space-y-3.5 shadow-xs">
-          <div className="flex items-center gap-2.5 text-[var(--ora-blue,#00A868)] font-display font-bold text-sm">
+        <div className="p-4 sm:p-5 rounded-[24px] bg-gradient-to-br from-[#F3FAF6] to-white border border-[var(--fast-border,#D6EFE3)] space-y-3.5 shadow-xs">
+          <div className="flex items-center gap-2.5 text-[var(--fast-blue,#00A868)] font-display font-bold text-sm">
             <Smartphone className="w-5 h-5 flex-shrink-0" />
             <span>
               {isVirtualOnly
@@ -84,7 +84,7 @@ export default function HybridSalesWelcomeModal({
             {!isVirtualOnly ? (
               <>
                 <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-[var(--ora-surface-alt,#E8F7F0)] text-[var(--ora-blue,#00A868)] flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[var(--fast-surface-alt,#E8F7F0)] text-[var(--fast-blue,#00A868)] flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
                     1
                   </span>
                   <p>
@@ -93,7 +93,7 @@ export default function HybridSalesWelcomeModal({
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-[var(--ora-surface-alt,#E8F7F0)] text-[var(--ora-blue,#00A868)] flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[var(--fast-surface-alt,#E8F7F0)] text-[var(--fast-blue,#00A868)] flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
                     2
                   </span>
                   <p>
@@ -104,7 +104,7 @@ export default function HybridSalesWelcomeModal({
             ) : (
               <>
                 <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-[var(--ora-surface-alt,#E8F7F0)] text-[var(--ora-blue,#00A868)] flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[var(--fast-surface-alt,#E8F7F0)] text-[var(--fast-blue,#00A868)] flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
                     1
                   </span>
                   <p>
@@ -113,7 +113,7 @@ export default function HybridSalesWelcomeModal({
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-[var(--ora-surface-alt,#E8F7F0)] text-[var(--ora-blue,#00A868)] flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[var(--fast-surface-alt,#E8F7F0)] text-[var(--fast-blue,#00A868)] flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
                     2
                   </span>
                   <p>
@@ -124,7 +124,7 @@ export default function HybridSalesWelcomeModal({
             )}
 
             <div className="flex items-start gap-2.5">
-              <span className="w-5 h-5 rounded-full bg-[var(--ora-surface-alt,#E8F7F0)] text-[var(--ora-blue,#00A868)] flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
+              <span className="w-5 h-5 rounded-full bg-[var(--fast-surface-alt,#E8F7F0)] text-[var(--fast-blue,#00A868)] flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
                 3
               </span>
               <p>
@@ -143,7 +143,7 @@ export default function HybridSalesWelcomeModal({
                 onClose();
                 onOpenPrintModal();
               }}
-              className="ora-btn-primary w-full py-4 px-6 rounded-[20px] font-bold text-[15px] sm:text-base flex items-center justify-center gap-2.5 shadow-md cursor-pointer transition active:scale-[0.98]"
+              className="fast-btn-primary w-full py-4 px-6 rounded-[20px] font-bold text-[15px] sm:text-base flex items-center justify-center gap-2.5 shadow-md cursor-pointer transition active:scale-[0.98]"
             >
               <Printer className="w-5 h-5" />
               <span>Ver Cartela e Imprimir Versão Física</span>
@@ -155,7 +155,7 @@ export default function HybridSalesWelcomeModal({
             type="button"
             onClick={onClose}
             className={`${
-              isVirtualOnly ? 'ora-btn-primary text-white' : 'ora-btn-secondary text-[#475872] hover:text-[#0D1729]'
+              isVirtualOnly ? 'fast-btn-primary text-white' : 'fast-btn-secondary text-[#475872] hover:text-[#0D1729]'
             } w-full py-3.5 px-5 rounded-[18px] font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition`}
           >
             <span>Ir para Gerenciamento da Rifa</span>

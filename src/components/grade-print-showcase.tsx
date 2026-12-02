@@ -138,7 +138,7 @@ export default function GradePrintShowcase() {
             src="/demo-grade-print.jpg"
             alt="Demonstração da Grade Ágil de Cotas Interativas FastRifa"
             draggable={false}
-            className="w-full max-h-[156px] sm:max-h-[240px] lg:max-h-[min(420px,50vh)] object-contain block mx-auto ora-print-soft-mask"
+            className="w-full max-h-[156px] sm:max-h-[240px] lg:max-h-[min(420px,50vh)] object-contain block mx-auto fast-print-soft-mask"
           />
 
           {/* Reflexo luminoso suave ao passar o mouse */}

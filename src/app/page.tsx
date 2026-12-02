@@ -41,17 +41,17 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#FFFFFF] text-[#0D1729] flex flex-col">
-      {/* Oratry-style Clean Atmosphere Header */}
+      {/* Fastdev-style Clean Atmosphere Header */}
       <header
         data-menu-open="false"
         style={{ '--nav-blur-height': '75px' } as React.CSSProperties}
-        className="ora-header-container flex items-center"
+        className="fast-header-container flex items-center"
       >
         <div className="relative z-10 max-w-[1400px] w-full mx-auto px-4 sm:px-8 flex items-center justify-between gap-3 sm:gap-4">
           {/* Brand Pill */}
           <Link
             href="/"
-            className="ora-glass-pill rounded-full h-11 sm:h-12 px-3 sm:px-4 flex items-center justify-center hover:border-[#B9D3F8] transition shrink-0"
+            className="fast-glass-pill rounded-full h-11 sm:h-12 px-3 sm:px-4 flex items-center justify-center hover:border-[#B9D3F8] transition shrink-0"
           >
             <img
               src="/logo-fastrifa.png"
@@ -60,21 +60,21 @@ export default function HomePage() {
             />
           </Link>
 
-          {/* Center Navigation Pill with Oratry Smooth Links */}
+          {/* Center Navigation Pill with Fastdev Smooth Links */}
           <nav
             aria-label="Navegação principal"
-            className="ora-glass-pill rounded-full px-3 py-1.5 hidden md:flex items-center gap-1"
+            className="fast-glass-pill rounded-full px-3 py-1.5 hidden md:flex items-center gap-1"
           >
-            <a href="#como-funciona" className="ora-nav-link">
+            <a href="#como-funciona" className="fast-nav-link">
               Como funciona
             </a>
-            <a href="#campanha-ao-vivo" className="ora-nav-link">
+            <a href="#campanha-ao-vivo" className="fast-nav-link">
               Demonstração
             </a>
-            <a href="#transparencia" className="ora-nav-link">
+            <a href="#transparencia" className="fast-nav-link">
               PIX Direto
             </a>
-            <a href="#perguntas" className="ora-nav-link">
+            <a href="#perguntas" className="fast-nav-link">
               Dúvidas
             </a>
           </nav>
@@ -84,9 +84,9 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* Hero Stage — Pure Luminous Oratry Aesthetic */}
+      {/* Hero Stage — Pure Luminous Fastdev Aesthetic */}
       <main className="flex-1">
-        <section className="ora-hero-stage pt-2 pb-8 sm:pt-3 sm:pb-14 relative overflow-hidden min-h-[calc(100svh-72px)] flex flex-col justify-center">
+        <section className="fast-hero-stage pt-2 pb-8 sm:pt-3 sm:pb-14 relative overflow-hidden min-h-[calc(100svh-72px)] flex flex-col justify-center">
           <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-8">
             <div className="flex flex-col lg:flex-row gap-6 lg:gap-0 items-center relative">
               {/* Left Column: Text & CTAs (Upper layer - z-20) */}
@@ -126,7 +126,7 @@ export default function HomePage() {
                 <div className="pt-0.5 sm:pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
                   <Link
                     href="/cadastro"
-                    className="ora-btn-primary rounded-[18px] px-7 py-3.5 sm:px-8 sm:py-4 text-[16px] sm:text-[17px] font-bold inline-flex items-center justify-center gap-2.5 shadow-[0_12px_28px_rgba(8,105,245,0.28)] hover:scale-[1.02] transition-transform"
+                    className="fast-btn-primary rounded-[18px] px-7 py-3.5 sm:px-8 sm:py-4 text-[16px] sm:text-[17px] font-bold inline-flex items-center justify-center gap-2.5 shadow-[0_12px_28px_rgba(8,105,245,0.28)] hover:scale-[1.02] transition-transform"
                   >
                     <span>Comece grátis</span>
                   </Link>
@@ -162,9 +162,9 @@ export default function HomePage() {
         </section>
 
         {/* Section 2: Interactive Live Demo Stage (Ajustado à dimensão da tela) */}
-        <section id="campanha-ao-vivo" className="ora-section-seam scroll-mt-20 py-2 sm:py-4 lg:py-12 min-h-[calc(100svh-75px)] flex items-center justify-center px-3.5 sm:px-8">
+        <section id="campanha-ao-vivo" className="fast-section-seam scroll-mt-20 py-2 sm:py-4 lg:py-12 min-h-[calc(100svh-75px)] flex items-center justify-center px-3.5 sm:px-8">
           <div className="max-w-[1280px] w-full mx-auto">
-            <div className="ora-demo-stage rounded-[22px] lg:rounded-[30px] p-3.5 sm:p-5 lg:p-8 xl:p-10 border border-[#D9E5F7] shadow-[0_22px_60px_rgba(32,77,139,0.08)]">
+            <div className="fast-demo-stage rounded-[22px] lg:rounded-[30px] p-3.5 sm:p-5 lg:p-8 xl:p-10 border border-[#D9E5F7] shadow-[0_22px_60px_rgba(32,77,139,0.08)]">
               <div className="flex flex-col lg:flex-row gap-2.5 sm:gap-4 lg:gap-8 items-center">
                 {/* Left Editorial Explanation */}
                 <div className="w-full lg:w-[calc(41.666667%-18.6667px)] lg:shrink-0 min-w-0 space-y-1.5 sm:space-y-2.5 lg:space-y-4 text-center lg:text-left">
@@ -214,9 +214,9 @@ export default function HomePage() {
         <HowItWorksShowcase />
 
         {/* Section 4: Transparency & Direct PIX Highlight */}
-        <section id="transparencia" className="ora-section-seam py-14 sm:py-20 px-4 sm:px-8">
+        <section id="transparencia" className="fast-section-seam py-14 sm:py-20 px-4 sm:px-8">
           <div className="max-w-[1160px] mx-auto">
-            <div className="ora-card rounded-[32px] p-8 sm:p-12 border-2 border-[#0869F5] shadow-[0_20px_50px_rgba(8,105,245,0.10)] flex flex-col lg:flex-row gap-8 items-center">
+            <div className="fast-card rounded-[32px] p-8 sm:p-12 border-2 border-[#0869F5] shadow-[0_20px_50px_rgba(8,105,245,0.10)] flex flex-col lg:flex-row gap-8 items-center">
               <div className="w-full lg:w-[calc(66.666667%-10.6667px)] lg:shrink-0 min-w-0 space-y-4 text-center lg:text-left">
                 <span className="block text-[#0869f5] text-xs font-bold tracking-wider uppercase">
                   Dinheiro Direto na Sua Conta Bancária
@@ -231,7 +231,7 @@ export default function HomePage() {
               <div className="w-full lg:flex-1 min-w-0 flex flex-col justify-center">
                 <Link
                   href="/cadastro"
-                  className="ora-btn-primary rounded-[18px] px-6 py-4 text-center text-[16px] font-bold flex items-center justify-center gap-2"
+                  className="fast-btn-primary rounded-[18px] px-6 py-4 text-center text-[16px] font-bold flex items-center justify-center gap-2"
                 >
                   <span>Criar Rifa Rápida Agora</span>
                   <ArrowUpRight className="w-5 h-5" />
@@ -241,8 +241,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Section 5: FAQ Section (Oratry Sticky Split Layout + Mobile Stacking Deck) */}
-        <section id="perguntas" className="ora-section-seam scroll-mt-20 py-12 sm:py-16 lg:py-20 px-4 sm:px-8">
+        {/* Section 5: FAQ Section (Fastdev Sticky Split Layout + Mobile Stacking Deck) */}
+        <section id="perguntas" className="fast-section-seam scroll-mt-20 py-12 sm:py-16 lg:py-20 px-4 sm:px-8">
           <div className="max-w-[1240px] mx-auto flex flex-col lg:flex-row gap-6 lg:gap-10 items-start">
             <div className="w-full lg:w-[calc(41.666667%-23.3333px)] lg:shrink-0 min-w-0 lg:sticky lg:top-28 space-y-4 text-center lg:text-left max-w-xl mx-auto lg:mx-0 lg:max-w-none">
               <span className="text-[#0869f5] text-xs font-bold uppercase tracking-wider block">
@@ -266,7 +266,7 @@ export default function HomePage() {
                       zIndex: idx + 1,
                     } as React.CSSProperties
                   }
-                  className="ora-card rounded-[24px] p-5 sm:p-6 lg:p-7 space-y-2.5 hover:border-[#B9D3F8] transition sticky top-[var(--faq-top)] lg:static lg:top-auto bg-white shadow-[0_-10px_28px_rgba(13,23,41,0.06),0_12px_30px_rgba(32,77,139,0.08)] lg:shadow-none"
+                  className="fast-card rounded-[24px] p-5 sm:p-6 lg:p-7 space-y-2.5 hover:border-[#B9D3F8] transition sticky top-[var(--faq-top)] lg:static lg:top-auto bg-white shadow-[0_-10px_28px_rgba(13,23,41,0.06),0_12px_30px_rgba(32,77,139,0.08)] lg:shadow-none"
                 >
                   <div className="flex lg:hidden items-center justify-between text-[11px] font-bold text-[#0869f5] uppercase tracking-wider">
                     <span>Dúvida 0{idx + 1}</span>
@@ -287,7 +287,7 @@ export default function HomePage() {
         </section>
 
         {/* Closing CTA Section */}
-        <section className="ora-section-seam py-14 sm:py-20 px-4 text-center">
+        <section className="fast-section-seam py-14 sm:py-20 px-4 text-center">
           <div className="max-w-3xl mx-auto space-y-6">
             <h2 className="font-display font-bold text-[clamp(2.2rem,4.4vw,3.75rem)] leading-[1.06] tracking-[-0.04em] text-[#0D1729]">
               Pronto para colocar sua rifa no ar?
@@ -298,7 +298,7 @@ export default function HomePage() {
             <div className="pt-2">
               <Link
                 href="/cadastro"
-                className="ora-btn-primary rounded-[18px] px-9 py-4 text-[18px] font-bold inline-flex items-center gap-3"
+                className="fast-btn-primary rounded-[18px] px-9 py-4 text-[18px] font-bold inline-flex items-center gap-3"
               >
                 <span>Criar Rifa Rápida Grátis</span>
                 <ArrowUpRight className="w-5 h-5" />

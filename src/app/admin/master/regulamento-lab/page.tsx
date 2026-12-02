@@ -344,7 +344,7 @@ export default function MasterRegulamentoLabPage() {
 
   if (!isMaster) {
     return (
-      <div className="ora-card rounded-[28px] p-10 text-center space-y-4 max-w-md mx-auto">
+      <div className="fast-card rounded-[28px] p-10 text-center space-y-4 max-w-md mx-auto">
         <div className="w-12 h-12 rounded-2xl bg-[#FFF1F2] border border-[#FECDD3] text-[#BE123C] flex items-center justify-center mx-auto">
           <ShieldCheck className="w-6 h-6" />
         </div>
@@ -356,7 +356,7 @@ export default function MasterRegulamentoLabPage() {
         </p>
         <Link
           href="/admin"
-          className="ora-btn-primary rounded-full px-5 py-2.5 inline-flex items-center gap-2 text-xs font-bold"
+          className="fast-btn-primary rounded-full px-5 py-2.5 inline-flex items-center gap-2 text-xs font-bold"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Voltar ao Meu Painel</span>
@@ -368,17 +368,17 @@ export default function MasterRegulamentoLabPage() {
   return (
     <div className="text-[#0D1729] space-y-6">
       {/* Barra Superior Integrada do Lab Master (oculta na impressão) */}
-      <div className="ora-card rounded-[22px] p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 print:hidden">
+      <div className="fast-card rounded-[22px] p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 print:hidden">
         <div className="flex items-center gap-2.5">
           <Link
             href="/admin/master"
-            className="ora-btn-secondary rounded-full px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5 shrink-0"
+            className="fast-btn-secondary rounded-full px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5 shrink-0"
             title="Voltar ao Painel Master"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Painel Master</span>
           </Link>
-          <span className="ora-glass-pill rounded-full px-3 py-1 text-[11px] font-bold text-[#00A868] hidden md:inline-flex items-center gap-1.5">
+          <span className="fast-glass-pill rounded-full px-3 py-1 text-[11px] font-bold text-[#00A868] hidden md:inline-flex items-center gap-1.5">
             <Scale className="w-3.5 h-3.5" />
             <span>Lab Regulamento · Exclusivo Master</span>
           </span>
@@ -387,7 +387,7 @@ export default function MasterRegulamentoLabPage() {
         <div
           role="tablist"
           aria-label="Vistas do FastRegulamento"
-          className="ora-glass-pill rounded-full p-1 inline-flex items-center gap-0.5 sm:gap-1 order-3 sm:order-2 w-full sm:w-auto justify-between sm:justify-center max-w-full"
+          className="fast-glass-pill rounded-full p-1 inline-flex items-center gap-0.5 sm:gap-1 order-3 sm:order-2 w-full sm:w-auto justify-between sm:justify-center max-w-full"
         >
           {tabs.map((tab) => {
             const Icon = tab.icon;
@@ -401,7 +401,7 @@ export default function MasterRegulamentoLabPage() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex-1 sm:flex-initial min-w-0 px-2 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-[13px] font-bold inline-flex items-center justify-center gap-1 sm:gap-1.5 transition cursor-pointer whitespace-nowrap ${
                   isActive
-                    ? 'ora-btn-primary text-white shadow-sm'
+                    ? 'fast-btn-primary text-white shadow-sm'
                     : 'text-[#475872] hover:text-[#0D1729] hover:bg-[#F2F7FF]'
                 }`}
               >
@@ -417,7 +417,7 @@ export default function MasterRegulamentoLabPage() {
           <button
             type="button"
             onClick={() => setShowLegalAuditModal(true)}
-            className="ora-btn-secondary rounded-full px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+            className="fast-btn-secondary rounded-full px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
             <ShieldAlert className="w-3.5 h-3.5 text-[#D97706]" />
             <span className="sm:hidden">Auditoria</span>
@@ -426,7 +426,7 @@ export default function MasterRegulamentoLabPage() {
           <button
             type="button"
             onClick={() => setShowTermsCompareModal(true)}
-            className="ora-btn-secondary rounded-full px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+            className="fast-btn-secondary rounded-full px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
             <Scale className="w-3.5 h-3.5 text-[#0869F5]" />
             <span className="sm:hidden">Termos</span>
@@ -447,7 +447,7 @@ export default function MasterRegulamentoLabPage() {
           <button
             type="button"
             onClick={handleResetLab}
-            className="ora-btn-secondary rounded-full px-3.5 py-1.5 text-[11px] font-bold inline-flex items-center gap-1.5 shrink-0 self-start sm:self-auto cursor-pointer"
+            className="fast-btn-secondary rounded-full px-3.5 py-1.5 text-[11px] font-bold inline-flex items-center gap-1.5 shrink-0 self-start sm:self-auto cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Restaurar exemplo</span>
@@ -461,7 +461,7 @@ export default function MasterRegulamentoLabPage() {
           <div className="flex flex-col lg:flex-row items-start gap-6 lg:gap-7">
             <div className="w-full lg:flex-1 min-w-0 space-y-5">
               {/* Cabeçalho + Modalidade */}
-              <section className="ora-card rounded-[26px] p-5 sm:p-7 space-y-4">
+              <section className="fast-card rounded-[26px] p-5 sm:p-7 space-y-4">
                 <div>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#0869F5] block mb-1">
                     Etapa Final do Cadastramento · FastRegulamento
@@ -680,7 +680,7 @@ export default function MasterRegulamentoLabPage() {
               </section>
 
               {/* Bloco 1: Resumo Sincronizado do Cadastro + Regras Raiz (Sem duplicar decisão) */}
-              <section className="ora-card rounded-[26px] p-5 sm:p-6 space-y-4">
+              <section className="fast-card rounded-[26px] p-5 sm:p-6 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <Lock className="w-4 h-4 text-[#00A868] shrink-0" />
@@ -873,7 +873,7 @@ export default function MasterRegulamentoLabPage() {
               </section>
 
               {/* Bloco Principal Configurável: Divulgação, Entrega e Cancelamento */}
-              <section className="ora-card rounded-[26px] p-5 sm:p-7 space-y-6">
+              <section className="fast-card rounded-[26px] p-5 sm:p-7 space-y-6">
                 <div className="flex items-start gap-3">
                   <span className="w-9 h-9 rounded-[14px] bg-[#EDF5FF] border border-[#CDE0FC] text-[#0869F5] flex items-center justify-center shrink-0 mt-0.5">
                     <Share2 className="w-4 h-4" />
@@ -1214,7 +1214,7 @@ export default function MasterRegulamentoLabPage() {
               </section>
 
               {/* Cláusulas Fixas Protegidas */}
-              <section className="ora-card-soft rounded-[26px] p-5 sm:p-6 space-y-3 border border-[#CDE0FC]">
+              <section className="fast-card-soft rounded-[26px] p-5 sm:p-6 space-y-3 border border-[#CDE0FC]">
                 <div className="flex items-center gap-2 text-[#0D1729]">
                   <Lock className="w-4 h-4 text-[#0869F5] shrink-0" />
                   <h2 className="font-display font-bold text-base">
@@ -1240,7 +1240,7 @@ export default function MasterRegulamentoLabPage() {
 
             {/* Coluna Direita Sticky: Status, Aprovações e Resumo */}
             <aside className="w-full lg:w-[360px] xl:w-[390px] lg:shrink-0 lg:sticky lg:top-24 space-y-4">
-              <div className="ora-card rounded-[26px] p-5 sm:p-6 space-y-4">
+              <div className="fast-card rounded-[26px] p-5 sm:p-6 space-y-4">
                 <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#E0E9F7]">
                   <div>
                     <span className="text-[11px] font-bold uppercase tracking-wider text-[#526480] block">
@@ -1323,7 +1323,7 @@ export default function MasterRegulamentoLabPage() {
                 <button
                   type="button"
                   onClick={() => setActiveTab('regulation')}
-                  className="ora-btn-primary w-full rounded-full px-5 py-3.5 text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
+                  className="fast-btn-primary w-full rounded-full px-5 py-3.5 text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Visualizar Papel Timbrado</span>
                   <ArrowRight className="w-4 h-4" />
@@ -1344,7 +1344,7 @@ export default function MasterRegulamentoLabPage() {
                 <button
                   type="button"
                   onClick={() => setActiveTab('config')}
-                  className="ora-btn-secondary rounded-full px-4 py-2.5 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="fast-btn-secondary rounded-full px-4 py-2.5 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Voltar para Configurar</span>
@@ -1352,7 +1352,7 @@ export default function MasterRegulamentoLabPage() {
                 <button
                   type="button"
                   onClick={handleCopyRegulation}
-                  className="ora-btn-secondary rounded-full px-4 py-2.5 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="fast-btn-secondary rounded-full px-4 py-2.5 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   {copiedReg ? (
                     <>
@@ -1369,7 +1369,7 @@ export default function MasterRegulamentoLabPage() {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="ora-btn-secondary rounded-full px-4 py-2.5 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="fast-btn-secondary rounded-full px-4 py-2.5 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>Imprimir / PDF</span>
@@ -1377,7 +1377,7 @@ export default function MasterRegulamentoLabPage() {
                 <button
                   type="button"
                   onClick={() => setShowLegalAuditModal(true)}
-                  className="ora-btn-secondary rounded-full px-4 py-2.5 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="fast-btn-secondary rounded-full px-4 py-2.5 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <ShieldAlert className="w-3.5 h-3.5 text-[#D97706]" />
                   <span>Auditoria Jurídica</span>
@@ -1387,7 +1387,7 @@ export default function MasterRegulamentoLabPage() {
               <button
                 type="button"
                 onClick={() => setActiveTab('public')}
-                className="ora-btn-primary rounded-full px-5 py-2.5 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                className="fast-btn-primary rounded-full px-5 py-2.5 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <span>Ver Experiência do Participante</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -1502,7 +1502,7 @@ export default function MasterRegulamentoLabPage() {
             ============================================================ */}
         {activeTab === 'public' && (
           <div className="max-w-[960px] mx-auto space-y-6">
-            <div className="ora-card-soft rounded-[22px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="fast-card-soft rounded-[22px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="text-xs text-[#334661]">
                 <strong className="text-[#0D1729] block">Controles do Simulador Público</strong>
                 <span>Teste a aprovação dos campos de Entrega/Cancelamento e a proteção de versão no checkout.</span>
@@ -1533,7 +1533,7 @@ export default function MasterRegulamentoLabPage() {
                 <button
                   type="button"
                   onClick={handleSimulateRuleChange}
-                  className="ora-btn-secondary rounded-full px-3.5 py-1.5 text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="fast-btn-secondary rounded-full px-3.5 py-1.5 text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <RefreshCw className="w-3.5 h-3.5 text-[#0869F5]" />
                   <span>Simular mudança ({versionLabel} → v1.{versionMinor + 1})</span>
@@ -1541,7 +1541,7 @@ export default function MasterRegulamentoLabPage() {
               </div>
             </div>
 
-            <div className="ora-card rounded-[28px] p-5 sm:p-8 space-y-6">
+            <div className="fast-card rounded-[28px] p-5 sm:p-8 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-[#E0E9F7]">
                 <div className="space-y-1">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#00A868] block">
@@ -1570,7 +1570,7 @@ export default function MasterRegulamentoLabPage() {
                   <button
                     type="button"
                     onClick={() => setShowPublicRegModal(true)}
-                    className="ora-btn-secondary rounded-full px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="fast-btn-secondary rounded-full px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <FileText className="w-3.5 h-3.5 text-[#0869F5]" />
                     <span>Ver regulamento completo</span>
@@ -1650,7 +1650,7 @@ export default function MasterRegulamentoLabPage() {
                     type="button"
                     disabled={!buyerAccepted}
                     onClick={handleSimulateConfirmReservation}
-                    className="ora-btn-primary rounded-full px-6 py-3 text-xs sm:text-sm font-bold inline-flex items-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+                    className="fast-btn-primary rounded-full px-6 py-3 text-xs sm:text-sm font-bold inline-flex items-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     <span>Confirmar Reserva (Simulação)</span>
@@ -1692,7 +1692,7 @@ export default function MasterRegulamentoLabPage() {
             {draft.usesPhysicalCard && draft.quantity <= MAX_PHYSICAL_CARD_QUOTAS && (
               <div
                 id="physical-card-integration-preview"
-                className="ora-card rounded-[28px] p-5 sm:p-8 space-y-5"
+                className="fast-card rounded-[28px] p-5 sm:p-8 space-y-5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
@@ -1810,7 +1810,7 @@ export default function MasterRegulamentoLabPage() {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="ora-btn-secondary rounded-full px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                className="fast-btn-secondary rounded-full px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>Imprimir</span>
@@ -1818,7 +1818,7 @@ export default function MasterRegulamentoLabPage() {
               <button
                 type="button"
                 onClick={() => setShowPublicRegModal(false)}
-                className="ora-btn-primary rounded-full px-5 py-2 text-xs font-bold cursor-pointer"
+                className="fast-btn-primary rounded-full px-5 py-2 text-xs font-bold cursor-pointer"
               >
                 Fechar
               </button>
@@ -1830,7 +1830,7 @@ export default function MasterRegulamentoLabPage() {
       {/* Modal: Comparativo Termos Atuais vs Aditivo Proposto */}
       {showTermsCompareModal && (
         <div className="fixed inset-0 z-50 bg-[#0D1729]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-          <div className="ora-card rounded-[26px] sm:rounded-[30px] max-w-4xl w-full max-h-[90vh] flex flex-col p-5 sm:p-7">
+          <div className="fast-card rounded-[26px] sm:rounded-[30px] max-w-4xl w-full max-h-[90vh] flex flex-col p-5 sm:p-7">
             <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E0E9F7]">
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#0869F5] block">
@@ -1880,7 +1880,7 @@ export default function MasterRegulamentoLabPage() {
               <button
                 type="button"
                 onClick={() => setShowTermsCompareModal(false)}
-                className="ora-btn-primary rounded-full px-6 py-2.5 text-xs font-bold cursor-pointer"
+                className="fast-btn-primary rounded-full px-6 py-2.5 text-xs font-bold cursor-pointer"
               >
                 Entendi
               </button>
@@ -1894,7 +1894,7 @@ export default function MasterRegulamentoLabPage() {
         <div className="fixed inset-0 z-50 bg-[#0D1729]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
           <div
             id="legal-audit-modal"
-            className="ora-card rounded-[26px] sm:rounded-[30px] max-w-4xl w-full max-h-[90vh] flex flex-col p-5 sm:p-7"
+            className="fast-card rounded-[26px] sm:rounded-[30px] max-w-4xl w-full max-h-[90vh] flex flex-col p-5 sm:p-7"
           >
             <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E0E9F7]">
               <div className="space-y-1">
@@ -1979,7 +1979,7 @@ export default function MasterRegulamentoLabPage() {
               <button
                 type="button"
                 onClick={() => setShowLegalAuditModal(false)}
-                className="ora-btn-primary rounded-full px-6 py-2.5 text-xs font-bold cursor-pointer"
+                className="fast-btn-primary rounded-full px-6 py-2.5 text-xs font-bold cursor-pointer"
               >
                 Fechar Auditoria
               </button>

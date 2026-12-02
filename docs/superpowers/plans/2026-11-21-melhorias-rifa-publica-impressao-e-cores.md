@@ -4,7 +4,7 @@
 
 **Goal:** Refinar a experiência da página pública de rifas (removendo distrações visuais e destacando a marca do criador), implementar onboarding pós-criação para venda híbrida (físico + online), aprimorar o PDF da cartela física (emojis menores e legendas condicionais), garantir coerência cromática verde/dinâmica em todo o sistema (checador físico, cartela e layouts) e estruturar o favicon dinâmico.
 
-**Architecture:** Abordagem orientada a componentes e design system Oratry:
+**Architecture:** Abordagem orientada a componentes e design system Fastdev:
 - Remoção cirúrgica de marca d'água de fundo em `raffle-view.tsx` mantendo a iluminação de atmosfera da Hero.
 - Reorganização do cabeçalho público (remover FastRifa do topo e destacar a logo do criador; mover FastRifa com CTA para o rodapé).
 - Atualização do favicon oficial com o novo ícone do bilhete FR (`public/icone-mobile-fastrifa.png` -> `src/app/icon.png`) e chaveamento dinâmico em metadata e painel.
@@ -18,7 +18,7 @@
 
 ## Global Constraints
 - Respostas SEMPRE em Português do Brasil (`pt-BR`).
-- Seguir estritamente o Design System Oratry homologado em `AGENTS.md` (`.ora-btn-primary`, `.ora-btn-secondary`, `.ora-card`, `.ora-glass-pill`).
+- Seguir estritamente o Design System Fastdev homologado em `AGENTS.md` (`.fast-btn-primary`, `.fast-btn-secondary`, `.fast-card`, `.fast-glass-pill`).
 - Manter o servidor dev rodando e conferir build sem erros de compilação ou TypeScript.
 
 ---
@@ -42,8 +42,8 @@
 **Steps:**
 - [ ] 1.1 Remover a camada de emojis/ícones de fundo flutuantes (trevos e ferraduras gigantes fixos) em `raffle-view.tsx`.
 - [ ] 1.2 No topo da página pública (`raffle-view.tsx`), remover a logo Fast Rifa e posicionar a **logo do cliente/organizador** com tamanho ampliado (h-10 sm:h-12), borda suave e visual nítido. Caso não haja logo, exibir iniciais estilizadas com o nome da marca.
-- [ ] 1.3 No rodapé da página pública (`raffle-view.tsx`), adicionar a logo Fast Rifa em tamanho harmonioso junto à frase de tecnologia/segurança PIX e um botão CTA com `.ora-btn-secondary` ou link elegante: "Crie sua rifa" apontando para a home (`/`).
-- [ ] 1.4 Garantir que o link de checkout / seleção respeite o tema ativo (usando classes dinâmicas e variáveis Oratry em vez de `#0869F5` hardcoded).
+- [ ] 1.3 No rodapé da página pública (`raffle-view.tsx`), adicionar a logo Fast Rifa em tamanho harmonioso junto à frase de tecnologia/segurança PIX e um botão CTA com `.fast-btn-secondary` ou link elegante: "Crie sua rifa" apontando para a home (`/`).
+- [ ] 1.4 Garantir que o link de checkout / seleção respeite o tema ativo (usando classes dinâmicas e variáveis Fastdev em vez de `#0869F5` hardcoded).
 
 ---
 
@@ -73,7 +73,7 @@
   - Como funciona o sistema híbrido exclusivo da Fast Rifa: venda física com cartela impressa A4 e venda online no WhatsApp sincronizadas ao mesmo tempo.
   - A checagem em tempo real pelo QR Code do Checador Físico que impede qualquer duplicidade de cotas.
   - Orientação passo a passo rápida.
-  - CTA principal `.ora-btn-primary`: "Ver Cartela e Imprimir Versão Física" (que aciona a abertura do `PhysicalCardModal`).
+  - CTA principal `.fast-btn-primary`: "Ver Cartela e Imprimir Versão Física" (que aciona a abertura do `PhysicalCardModal`).
   - CTA secundário: "Acessar Gerenciamento da Rifa".
 - [ ] 3.3 Integrar o modal em `raffle-manager.tsx`, abrindo automaticamente quando a URL contiver `?created=true`.
 - [ ] 3.4 Verificar os botões públicos de "Criar Minha Rifa" (inclusive na home e rodapé) garantindo que apontem para a home `/` conforme orientado.

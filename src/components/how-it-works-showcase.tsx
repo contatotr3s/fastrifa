@@ -116,7 +116,7 @@ export default function HowItWorksShowcase() {
   }, [carousel]);
 
   return (
-    <section ref={sectionRef} id="como-funciona" aria-labelledby="como-funciona-titulo" className="ora-section-seam scroll-mt-20 fr-praticidade-section">
+    <section ref={sectionRef} id="como-funciona" aria-labelledby="como-funciona-titulo" className="fast-section-seam scroll-mt-20 fr-praticidade-section">
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-8">
         <header className="fr-praticidade-header">
           <span>Praticidade de Ponta a Ponta</span>
@@ -144,7 +144,7 @@ export default function HowItWorksShowcase() {
               return (
                 <li key={step.id} className="fr-praticidade-step">
                   <div className="fr-praticidade-step-content">
-                    <article className="ora-card fr-praticidade-card">
+                    <article className="fast-card fr-praticidade-card">
                       <div className="fr-praticidade-visual" data-image={step.id}>
                         {isBonus ? (
                           <Image
@@ -169,7 +169,7 @@ export default function HowItWorksShowcase() {
                         <p>{'description' in step ? step.description : bonusDescription}</p>
                       </div>
                       <div className="fr-praticidade-marker" aria-hidden="true">
-                        <span className="ora-glass-pill">{isBonus ? '+' : String(index + 1).padStart(2, '0')}</span>
+                        <span className="fast-glass-pill">{isBonus ? '+' : String(index + 1).padStart(2, '0')}</span>
                         <span>{step.label}</span>
                         {!isBonus && <ArrowRight className="fr-praticidade-arrow" size={15} />}
                       </div>

@@ -1159,7 +1159,7 @@ export default function PhysicalCardModal({
   if (raffle.total_tickets > 200) {
     return (
       <div className="fixed inset-0 z-50 bg-[#0D1729]/60 backdrop-blur-md flex items-center justify-center p-4">
-        <div className="ora-card rounded-[24px] max-w-md w-full p-6 space-y-4 text-center relative">
+        <div className="fast-card rounded-[24px] max-w-md w-full p-6 space-y-4 text-center relative">
           <button
             type="button"
             onClick={onClose}
@@ -1180,7 +1180,7 @@ export default function PhysicalCardModal({
           <button
             type="button"
             onClick={onClose}
-            className="ora-btn-primary w-full py-3 rounded-[16px] text-sm font-bold cursor-pointer"
+            className="fast-btn-primary w-full py-3 rounded-[16px] text-sm font-bold cursor-pointer"
           >
             Entendi
           </button>
@@ -1191,7 +1191,7 @@ export default function PhysicalCardModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-[#0D1729]/60 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-      <div className="ora-card rounded-[24px] sm:rounded-[32px] max-w-4xl w-full p-4 sm:p-8 space-y-5 sm:space-y-6 relative my-auto max-h-[92vh] overflow-y-auto">
+      <div className="fast-card rounded-[24px] sm:rounded-[32px] max-w-4xl w-full p-4 sm:p-8 space-y-5 sm:space-y-6 relative my-auto max-h-[92vh] overflow-y-auto">
         <button
           type="button"
           onClick={onClose}
@@ -1333,7 +1333,7 @@ export default function PhysicalCardModal({
               type="button"
               disabled={isGenerating}
               onClick={handlePrintDirect}
-              className="ora-btn-secondary w-full sm:w-auto px-5 py-3.5 rounded-[18px] text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="fast-btn-secondary w-full sm:w-auto px-5 py-3.5 rounded-[18px] text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <Printer className={`w-4 h-4 ${isGreen ? 'text-[#00A868]' : 'text-[#0869F5]'}`} />
               <span>Imprimir Direto</span>
@@ -1343,7 +1343,7 @@ export default function PhysicalCardModal({
               type="button"
               disabled={isGenerating}
               onClick={handleDownloadPdf}
-              className={`ora-btn-primary w-full sm:w-auto px-6 py-3.5 rounded-[18px] text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer ${
+              className={`fast-btn-primary w-full sm:w-auto px-6 py-3.5 rounded-[18px] text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer ${
                 isGreen
                   ? 'shadow-[0_12px_28px_rgba(0,168,104,0.28)]'
                   : 'shadow-[0_12px_28px_rgba(8,105,245,0.28)]'

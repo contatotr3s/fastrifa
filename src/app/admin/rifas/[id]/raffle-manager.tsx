@@ -368,7 +368,7 @@ Entre em contato para combinarmos a entrega do seu prêmio.
   return (
     <div className="space-y-8">
       {/* Box Hero Unificada da Rifa (Capa, Título, Navegação, Ações e Físico + Virtual / Somente Virtual) */}
-      <section className="ora-card rounded-[26px] sm:rounded-[30px] p-5 sm:p-7 space-y-5">
+      <section className="fast-card rounded-[26px] sm:rounded-[30px] p-5 sm:p-7 space-y-5">
         <div className="flex flex-col md:flex-row md:items-stretch gap-5 sm:gap-6">
           {/* Esquerda: Imagem da rifa em destaque */}
           <div className="flex flex-col items-center justify-center shrink-0 md:pr-6 md:border-r md:border-[#E0E9F7]">
@@ -429,7 +429,7 @@ Entre em contato para combinarmos a entrega do seu prêmio.
                   href="/admin"
                   title="Voltar para o painel"
                   aria-label="Voltar para o painel"
-                  className="ora-btn-secondary w-9 h-9 sm:w-10 sm:h-10 rounded-full inline-flex items-center justify-center text-[#14213A] hover:text-[#00A868] transition shrink-0"
+                  className="fast-btn-secondary w-9 h-9 sm:w-10 sm:h-10 rounded-full inline-flex items-center justify-center text-[#14213A] hover:text-[#00A868] transition shrink-0"
                 >
                   <ArrowLeft className="w-4 h-4" />
                 </Link>
@@ -437,7 +437,7 @@ Entre em contato para combinarmos a entrega do seu prêmio.
                   href="/"
                   title="Ir para a página inicial"
                   aria-label="Ir para a página inicial"
-                  className="ora-btn-secondary w-9 h-9 sm:w-10 sm:h-10 rounded-full inline-flex items-center justify-center text-[#14213A] hover:text-[#00A868] transition shrink-0"
+                  className="fast-btn-secondary w-9 h-9 sm:w-10 sm:h-10 rounded-full inline-flex items-center justify-center text-[#14213A] hover:text-[#00A868] transition shrink-0"
                 >
                   <Home className="w-4 h-4" />
                 </Link>
@@ -459,7 +459,7 @@ Entre em contato para combinarmos a entrega do seu prêmio.
                 <button
                   type="button"
                   onClick={() => setShowDrawModal(true)}
-                  className="ora-btn-primary inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 text-xs font-bold rounded-full cursor-pointer"
+                  className="fast-btn-primary inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 text-xs font-bold rounded-full cursor-pointer"
                 >
                   <Trophy className="w-3.5 h-3.5" />
                   <span>Sorteio</span>
@@ -468,7 +468,7 @@ Entre em contato para combinarmos a entrega do seu prêmio.
                 <button
                   type="button"
                   onClick={() => setShowDrawModal(true)}
-                  className="ora-btn-secondary inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-xs font-bold rounded-full cursor-pointer border-[#F5D08A] text-[#9A6700] hover:bg-[#FFF8EB]"
+                  className="fast-btn-secondary inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-xs font-bold rounded-full cursor-pointer border-[#F5D08A] text-[#9A6700] hover:bg-[#FFF8EB]"
                   title="Abrir roleta novamente para transmissão ao vivo ou gravação de tela"
                 >
                   <Trophy className="w-3.5 h-3.5 text-[#9A6700]" />
@@ -481,7 +481,7 @@ Entre em contato para combinarmos a entrega do seu prêmio.
                   type="button"
                   onClick={() => setShowPhysicalCardModal(true)}
                   title="Gerar cartela física em PDF (2 páginas A4)"
-                  className="ora-btn-primary inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-xs font-bold rounded-full cursor-pointer"
+                  className="fast-btn-primary inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-xs font-bold rounded-full cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>Gerar Cartela</span>
@@ -490,7 +490,7 @@ Entre em contato para combinarmos a entrega do seu prêmio.
 
               <Link
                 href={getRafflePartnersAdminPath(raffle)}
-                className="ora-btn-secondary inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-xs font-bold rounded-full cursor-pointer hover:border-[#0869F5]"
+                className="fast-btn-secondary inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-xs font-bold rounded-full cursor-pointer hover:border-[#0869F5]"
                 title="Gerenciar rede de vendedores e gerar links de parceiros"
               >
                 <Users className="w-3.5 h-3.5 text-[#0869F5]" />
@@ -500,7 +500,7 @@ Entre em contato para combinarmos a entrega do seu prêmio.
               <button
                 type="button"
                 onClick={() => setShowEditModal(true)}
-                className="ora-btn-secondary inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-xs font-bold rounded-full cursor-pointer hover:border-[#0869F5]"
+                className="fast-btn-secondary inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-xs font-bold rounded-full cursor-pointer hover:border-[#0869F5]"
                 title="Editar título, fotos, descrição e valor com registro de auditoria"
               >
                 <Pencil className="w-3.5 h-3.5 text-[#0869F5]" />
@@ -510,7 +510,7 @@ Entre em contato para combinarmos a entrega do seu prêmio.
               <button
                 type="button"
                 onClick={() => setShowShareModal(true)}
-                className="ora-btn-secondary inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-xs font-bold rounded-full cursor-pointer hover:border-[#0869F5]"
+                className="fast-btn-secondary inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-xs font-bold rounded-full cursor-pointer hover:border-[#0869F5]"
                 title="Gerar card com QR Code para Stories e WhatsApp"
               >
                 <Share2 className="w-3.5 h-3.5 text-[#0869F5]" />
@@ -520,7 +520,7 @@ Entre em contato para combinarmos a entrega do seu prêmio.
               <button
                 type="button"
                 onClick={copyPublicLink}
-                className="ora-btn-secondary inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-xs font-bold rounded-full cursor-pointer"
+                className="fast-btn-secondary inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-xs font-bold rounded-full cursor-pointer"
               >
                 {copied ? (
                   <Check className="w-3.5 h-3.5 text-[#0869F5]" />
@@ -533,7 +533,7 @@ Entre em contato para combinarmos a entrega do seu prêmio.
               <Link
                 href={getRafflePublicPath(raffle)}
                 target="_blank"
-                className="ora-btn-secondary inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-xs font-bold rounded-full"
+                className="fast-btn-secondary inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-xs font-bold rounded-full"
               >
                 <ExternalLink className="w-3.5 h-3.5 text-[#0869F5]" />
                 <span>Página Pública</span>
@@ -587,7 +587,7 @@ Entre em contato para combinarmos a entrega do seu prêmio.
 
       {/* Banner Triunfante de Sorteio Concluído */}
       {raffle.status === 'completed' && raffle.winner_ticket != null && (
-        <div className="ora-card rounded-[28px] p-6 sm:p-7 bg-gradient-to-r from-[#FFFDF0] via-[#FFF8EB] to-white border-2 border-[#F5D08A] shadow-[0_12px_32px_rgba(245,158,11,0.12)] space-y-4">
+        <div className="fast-card rounded-[28px] p-6 sm:p-7 bg-gradient-to-r from-[#FFFDF0] via-[#FFF8EB] to-white border-2 border-[#F5D08A] shadow-[0_12px_32px_rgba(245,158,11,0.12)] space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start sm:items-center gap-3.5">
               <span className="w-12 h-12 rounded-2xl bg-[#9A6700] text-white flex items-center justify-center flex-shrink-0 shadow-sm text-2xl">
@@ -628,7 +628,7 @@ Entre em contato para combinarmos a entrega do seu prêmio.
               <button
                 type="button"
                 onClick={() => setShowDrawModal(true)}
-                className="ora-btn-secondary px-4 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                className="fast-btn-secondary px-4 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                 title="Abrir roleta novamente para transmissão ao vivo ou gravação de tela"
               >
                 <RotateCcw className="w-4 h-4 text-[#9A6700]" />
@@ -640,7 +640,7 @@ Entre em contato para combinarmos a entrega do seu prêmio.
       )}
 
       {/* Orders List Section */}
-      <div className="ora-card rounded-[28px] p-6 sm:p-8 space-y-6">
+      <div className="fast-card rounded-[28px] p-6 sm:p-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
@@ -785,7 +785,7 @@ Entre em contato para combinarmos a entrega do seu prêmio.
                 type="button"
                 disabled={isBatchProcessing}
                 onClick={handleBatchApprovePending}
-                className="ora-btn-primary px-3.5 py-2 text-xs font-bold rounded-[14px] inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 shadow-xs"
+                className="fast-btn-primary px-3.5 py-2 text-xs font-bold rounded-[14px] inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 shadow-xs"
                 title="Aprova todos os pedidos que estão marcados como pendentes"
               >
                 {isBatchProcessing && batchActionType === 'approve' ? (
@@ -935,7 +935,7 @@ Entre em contato para combinarmos a entrega do seu prêmio.
                           type="button"
                           onClick={() => handleStatusChange(order.id, 'paid')}
                           disabled={actionLoading === order.id}
-                          className="ora-btn-primary inline-flex items-center gap-1.5 px-4 py-2 font-bold rounded-[14px] text-xs cursor-pointer"
+                          className="fast-btn-primary inline-flex items-center gap-1.5 px-4 py-2 font-bold rounded-[14px] text-xs cursor-pointer"
                         >
                           {actionLoading === order.id ? (
                             <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -974,7 +974,7 @@ Entre em contato para combinarmos a entrega do seu prêmio.
 
       {/* ZONA EXCLUSIVA MASTER: Excluir Rifa */}
       {isMaster && (
-        <div className="ora-card rounded-[28px] p-6 border border-[#FECDD3] bg-[#FFF8F8] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="fast-card rounded-[28px] p-6 border border-[#FECDD3] bg-[#FFF8F8] flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 text-xs font-bold text-[#BE123C] uppercase tracking-wider mb-1">
               <ShieldCheck className="w-4 h-4" />

@@ -34,7 +34,7 @@ export default function HomeHeaderActions() {
       <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
         <Link
           href={panelHref}
-          className="ora-btn-secondary rounded-full h-11 sm:h-12 pl-2 pr-4 sm:pl-2.5 sm:pr-5 text-[13.5px] sm:text-[14px] font-semibold inline-flex items-center justify-center gap-2"
+          className="fast-btn-secondary rounded-full h-11 sm:h-12 pl-2 pr-4 sm:pl-2.5 sm:pr-5 text-[13.5px] sm:text-[14px] font-semibold inline-flex items-center justify-center gap-2"
           title={`Acessar Painel — ${brandName}`}
         >
           <span className="w-7 h-7 rounded-full overflow-hidden flex items-center justify-center shrink-0 border border-[#D9E5F7] bg-white shadow-xs">
@@ -61,7 +61,7 @@ export default function HomeHeaderActions() {
 
         <Link
           href={createHref}
-          className="ora-btn-primary rounded-full h-11 sm:h-12 px-4 sm:px-6 text-[13.5px] sm:text-[14px] font-bold inline-flex items-center justify-center"
+          className="fast-btn-primary rounded-full h-11 sm:h-12 px-4 sm:px-6 text-[13.5px] sm:text-[14px] font-bold inline-flex items-center justify-center"
         >
           <span>Criar rifa</span>
         </Link>
@@ -73,14 +73,14 @@ export default function HomeHeaderActions() {
     <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
       <Link
         href="/login"
-        className="ora-btn-secondary rounded-full h-11 sm:h-12 px-3.5 sm:px-5 text-[13.5px] sm:text-[14px] font-semibold inline-flex items-center justify-center gap-1.5 sm:gap-2"
+        className="fast-btn-secondary rounded-full h-11 sm:h-12 px-3.5 sm:px-5 text-[13.5px] sm:text-[14px] font-semibold inline-flex items-center justify-center gap-1.5 sm:gap-2"
       >
         <UserCheck className="w-4 h-4 text-[#0869F5]" />
         <span>Entrar</span>
       </Link>
       <Link
         href="/cadastro"
-        className="ora-btn-primary rounded-full h-11 sm:h-12 px-4 sm:px-6 text-[13.5px] sm:text-[14px] font-bold inline-flex items-center justify-center"
+        className="fast-btn-primary rounded-full h-11 sm:h-12 px-4 sm:px-6 text-[13.5px] sm:text-[14px] font-bold inline-flex items-center justify-center"
       >
         <span>Criar rifa</span>
       </Link>

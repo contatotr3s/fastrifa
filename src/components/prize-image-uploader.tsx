@@ -205,7 +205,7 @@ export default function PrizeImageUploader({
           <button
             type="button"
             onClick={handleUrlSubmit}
-            className="ora-btn-primary px-4 py-2.5 rounded-[16px] text-xs font-bold whitespace-nowrap cursor-pointer"
+            className="fast-btn-primary px-4 py-2.5 rounded-[16px] text-xs font-bold whitespace-nowrap cursor-pointer"
           >
             Adicionar Foto
           </button>
@@ -265,7 +265,7 @@ export default function PrizeImageUploader({
                   onClick={() => setCropIndex(index)}
                   disabled={isProcessing}
                   aria-label={`Ajustar enquadramento da foto ${index + 1}`}
-                  className="ora-btn-secondary absolute bottom-2 left-2 inline-flex items-center gap-1 px-2 py-1 text-[10px] font-bold disabled:opacity-50"
+                  className="fast-btn-secondary absolute bottom-2 left-2 inline-flex items-center gap-1 px-2 py-1 text-[10px] font-bold disabled:opacity-50"
                 >
                   <Crop className="h-3 w-3" aria-hidden="true" />
                   Ajustar

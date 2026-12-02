@@ -234,7 +234,7 @@ export default function NewRafflePage() {
   return (
     <div className="max-w-2xl mx-auto">
       {/* Form Box Única com Cabeçalho e Navegação integrados */}
-      <form onSubmit={handleSubmit} noValidate className="ora-card rounded-[28px] p-5 sm:p-9 space-y-7 sm:space-y-8">
+      <form onSubmit={handleSubmit} noValidate className="fast-card rounded-[28px] p-5 sm:p-9 space-y-7 sm:space-y-8">
         <div className="flex items-start justify-between gap-3 sm:gap-4 pb-5 sm:pb-6 border-b border-[#E0E9F7]">
           <div className="min-w-0 space-y-1">
             <h1 className="font-display font-bold text-2xl sm:text-3xl text-[#0D1729] tracking-[-0.04em] leading-tight">
@@ -250,7 +250,7 @@ export default function NewRafflePage() {
               href="/admin"
               title="Voltar para o painel"
               aria-label="Voltar para o painel"
-              className="ora-btn-secondary w-9 h-9 sm:w-10 sm:h-10 rounded-full inline-flex items-center justify-center text-[#14213A] hover:text-[#00A868] transition shrink-0"
+              className="fast-btn-secondary w-9 h-9 sm:w-10 sm:h-10 rounded-full inline-flex items-center justify-center text-[#14213A] hover:text-[#00A868] transition shrink-0"
             >
               <ArrowLeft className="w-4 h-4" />
             </Link>
@@ -258,7 +258,7 @@ export default function NewRafflePage() {
               href="/"
               title="Ir para a página inicial"
               aria-label="Ir para a página inicial"
-              className="ora-btn-secondary w-9 h-9 sm:w-10 sm:h-10 rounded-full inline-flex items-center justify-center text-[#14213A] hover:text-[#00A868] transition shrink-0"
+              className="fast-btn-secondary w-9 h-9 sm:w-10 sm:h-10 rounded-full inline-flex items-center justify-center text-[#14213A] hover:text-[#00A868] transition shrink-0"
             >
               <Home className="w-4 h-4" />
             </Link>
@@ -783,7 +783,7 @@ export default function NewRafflePage() {
           <button
             type="submit"
             disabled={loading}
-            className="ora-btn-primary w-full py-4 px-5 font-bold rounded-[18px] text-[16px] flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+            className="fast-btn-primary w-full py-4 px-5 font-bold rounded-[18px] text-[16px] flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
           >
             {loading ? (
               <>

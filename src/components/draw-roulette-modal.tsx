@@ -351,7 +351,7 @@ Entre em contato para combinarmos a entrega do seu prêmio.
             <button
               type="button"
               onClick={handleStartDraw}
-              className="ora-btn-primary w-full py-4 rounded-[20px] text-base font-bold flex items-center justify-center gap-2 cursor-pointer shadow-[0_10px_30px_rgba(8,105,245,0.4)]"
+              className="fast-btn-primary w-full py-4 rounded-[20px] text-base font-bold flex items-center justify-center gap-2 cursor-pointer shadow-[0_10px_30px_rgba(8,105,245,0.4)]"
             >
               <Flame className="w-5 h-5 text-[#FFD700]" />
               <span>Girar a Roleta & Sortear Agora</span>
@@ -443,7 +443,7 @@ Entre em contato para combinarmos a entrega do seu prêmio.
                 type="button"
                 onClick={handleConfirmSave}
                 disabled={isSaving}
-                className="ora-btn-primary w-full py-3.5 rounded-[18px] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="fast-btn-primary w-full py-3.5 rounded-[18px] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {isSaving ? (
                   <>

@@ -15,7 +15,7 @@ export default function ThemeSwitcher({ variant = 'compact' }: ThemeSwitcherProp
 
   if (variant === 'full') {
     return (
-      <div className="ora-card rounded-[26px] p-6 sm:p-7 space-y-5">
+      <div className="fast-card rounded-[26px] p-6 sm:p-7 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-[#EDF5FF] text-[#0869F5] flex items-center justify-center border border-[#D0E2FC] shadow-sm flex-shrink-0">
@@ -58,7 +58,7 @@ export default function ThemeSwitcher({ variant = 'compact' }: ThemeSwitcherProp
               <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#62A5FF] via-[#0869F5] to-[#052498] shadow-[0_4px_12px_rgba(8,105,245,0.35)] flex-shrink-0" />
               <div>
                 <strong className="block text-sm font-bold text-[#0D1729]">
-                  Azul Cobalto (Oratry Padrão)
+                  Azul Cobalto (Fastdev Padrão)
                 </strong>
                 <small className="block text-xs text-[#526480] mt-0.5">
                   Tom tecnológico, luminoso e clássico

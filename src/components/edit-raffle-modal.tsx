@@ -512,14 +512,14 @@ export default function EditRaffleModal({
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="ora-btn-secondary w-full sm:w-auto px-5 py-3 rounded-full text-xs font-bold cursor-pointer justify-center"
+              className="fast-btn-secondary w-full sm:w-auto px-5 py-3 rounded-full text-xs font-bold cursor-pointer justify-center"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="ora-btn-primary w-full sm:w-auto px-6 py-3 rounded-full text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="fast-btn-primary w-full sm:w-auto px-6 py-3 rounded-full text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>

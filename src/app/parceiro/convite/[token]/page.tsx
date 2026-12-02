@@ -291,16 +291,16 @@ export default function PartnerInvitePage({
 
   if (loading) {
     return (
-      <div className="min-h-[100dvh] ora-hero-stage flex items-center justify-center p-4">
-        <Loader2 className="w-8 h-8 text-[var(--ora-blue,#00A868)] animate-spin" />
+      <div className="min-h-[100dvh] fast-hero-stage flex items-center justify-center p-4">
+        <Loader2 className="w-8 h-8 text-[var(--fast-blue,#00A868)] animate-spin" />
       </div>
     );
   }
 
   if (loadError || !invite) {
     return (
-      <div className="min-h-[100dvh] ora-hero-stage text-[#0D1729] flex items-center justify-center p-4">
-        <div className="ora-card rounded-[28px] p-7 sm:p-8 max-w-md w-full text-center space-y-4">
+      <div className="min-h-[100dvh] fast-hero-stage text-[#0D1729] flex items-center justify-center p-4">
+        <div className="fast-card rounded-[28px] p-7 sm:p-8 max-w-md w-full text-center space-y-4">
           <div className="w-12 h-12 rounded-2xl bg-[#FFF1F2] border border-[#FECDD3] text-[#BE123C] flex items-center justify-center mx-auto">
             <AlertCircle className="w-6 h-6" />
           </div>
@@ -313,7 +313,7 @@ export default function PartnerInvitePage({
           </p>
           <Link
             href="/"
-            className="ora-btn-secondary rounded-full px-6 py-3 text-xs font-bold inline-flex items-center gap-2"
+            className="fast-btn-secondary rounded-full px-6 py-3 text-xs font-bold inline-flex items-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Ir para o Início</span>
@@ -349,12 +349,12 @@ export default function PartnerInvitePage({
         : 'O prazo de 24 horas para aceitar este convite terminou.';
 
     return (
-      <div className="min-h-[100dvh] ora-hero-stage text-[#0D1729] flex items-center justify-center p-4">
+      <div className="min-h-[100dvh] fast-hero-stage text-[#0D1729] flex items-center justify-center p-4">
         <main className="max-w-md w-full">
-          <section className="ora-card rounded-[28px] p-6 sm:p-8 space-y-5 text-center">
-            <div className="ora-glass-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-[#475872] mx-auto">
+          <section className="fast-card rounded-[28px] p-6 sm:p-8 space-y-5 text-center">
+            <div className="fast-glass-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-[#475872] mx-auto">
               {isUsed ? (
-                <UserCheck className="w-3.5 h-3.5 text-[var(--ora-blue,#00A868)]" />
+                <UserCheck className="w-3.5 h-3.5 text-[var(--fast-blue,#00A868)]" />
               ) : isRevoked ? (
                 <Ban className="w-3.5 h-3.5 text-[#BE123C]" />
               ) : (
@@ -367,7 +367,7 @@ export default function PartnerInvitePage({
               <div
                 className={`w-12 h-12 rounded-2xl flex items-center justify-center mx-auto border ${
                   isUsed
-                    ? 'bg-[#F5F9FF] border-[#D9E5F7] text-[var(--ora-blue,#00A868)]'
+                    ? 'bg-[#F5F9FF] border-[#D9E5F7] text-[var(--fast-blue,#00A868)]'
                     : isRevoked
                       ? 'bg-[#FFF1F2] border-[#FECDD3] text-[#BE123C]'
                       : 'bg-[#FFFBEB] border-[#FDE68A] text-[#B45309]'
@@ -406,7 +406,7 @@ export default function PartnerInvitePage({
                 </div>
                 <Link
                   href={getPartnerCheckoutPath(savedLocalPartnerToken)}
-                  className="ora-btn-primary w-full rounded-full py-3.5 px-5 text-sm font-bold inline-flex items-center justify-center gap-2"
+                  className="fast-btn-primary w-full rounded-full py-3.5 px-5 text-sm font-bold inline-flex items-center justify-center gap-2"
                 >
                   <span>Abrir Meu Checkout de Parceiro</span>
                   <ArrowRight className="w-4 h-4" />
@@ -425,15 +425,15 @@ export default function PartnerInvitePage({
               {raffle && (
                 <Link
                   href={getRafflePublicPath(raffle)}
-                  className="ora-btn-secondary rounded-full px-4 py-2.5 text-xs font-bold inline-flex items-center gap-1.5"
+                  className="fast-btn-secondary rounded-full px-4 py-2.5 text-xs font-bold inline-flex items-center gap-1.5"
                 >
-                  <ExternalLink className="w-3.5 h-3.5 text-[var(--ora-blue,#00A868)]" />
+                  <ExternalLink className="w-3.5 h-3.5 text-[var(--fast-blue,#00A868)]" />
                   <span>Ver Campanha</span>
                 </Link>
               )}
               <Link
                 href="/"
-                className="ora-btn-secondary rounded-full px-4 py-2.5 text-xs font-bold inline-flex items-center gap-1.5"
+                className="fast-btn-secondary rounded-full px-4 py-2.5 text-xs font-bold inline-flex items-center gap-1.5"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Início</span>
@@ -446,11 +446,11 @@ export default function PartnerInvitePage({
   }
 
   return (
-    <div className="min-h-[100dvh] ora-hero-stage text-[#0D1729] flex items-center justify-center px-4 py-8 sm:py-12">
+    <div className="min-h-[100dvh] fast-hero-stage text-[#0D1729] flex items-center justify-center px-4 py-8 sm:py-12">
       <main className="w-full max-w-[480px] space-y-5">
         {/* Selo Superior */}
         <div className="text-center space-y-3">
-          <div className="ora-glass-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold text-[var(--ora-blue,#00A868)]">
+          <div className="fast-glass-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold text-[var(--fast-blue,#00A868)]">
             <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
             <span>Convite Oficial de Parceiro • Uso Único (24h)</span>
           </div>
@@ -464,11 +464,11 @@ export default function PartnerInvitePage({
         </div>
 
         {/* Card Principal */}
-        <section className="ora-card rounded-[28px] p-5 sm:p-7 space-y-5">
+        <section className="fast-card rounded-[28px] p-5 sm:p-7 space-y-5">
           {/* Resumo da Campanha + Regra de Comissão */}
           <div className="p-3.5 sm:p-4 rounded-[20px] bg-[#F5F9FF] border border-[#D9E5F7] space-y-3">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl overflow-hidden flex items-center justify-center bg-gradient-to-br from-[#A7F3D0] to-[var(--ora-blue,#00A868)] text-white text-xs font-bold shadow-xs shrink-0">
+              <div className="w-11 h-11 rounded-xl overflow-hidden flex items-center justify-center bg-gradient-to-br from-[#A7F3D0] to-[var(--fast-blue,#00A868)] text-white text-xs font-bold shadow-xs shrink-0">
                 {raffle?.brand_logo_url ? (
                   <img
                     src={raffle.brand_logo_url}
@@ -501,20 +501,20 @@ export default function PartnerInvitePage({
                   target="_blank"
                   rel="noreferrer"
                   title="Abrir página pública da campanha"
-                  className="ora-btn-secondary rounded-full p-2 shrink-0"
+                  className="fast-btn-secondary rounded-full p-2 shrink-0"
                 >
-                  <ExternalLink className="w-3.5 h-3.5 text-[var(--ora-blue,#00A868)]" />
+                  <ExternalLink className="w-3.5 h-3.5 text-[var(--fast-blue,#00A868)]" />
                 </Link>
               )}
             </div>
 
             <div className="pt-2.5 border-t border-[#E0E9F7] flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="inline-flex items-center gap-1.5 font-semibold text-[#475872]">
-                <Wallet className="w-3.5 h-3.5 text-[var(--ora-blue,#00A868)]" />
+                <Wallet className="w-3.5 h-3.5 text-[var(--fast-blue,#00A868)]" />
                 <span>Comissão combinada:</span>
               </span>
-              <span className="ora-glass-pill px-2.5 py-1 rounded-full font-display font-bold text-[#0D1729] inline-flex items-center gap-1">
-                <Sparkles className="w-3 h-3 text-[var(--ora-blue,#00A868)]" />
+              <span className="fast-glass-pill px-2.5 py-1 rounded-full font-display font-bold text-[#0D1729] inline-flex items-center gap-1">
+                <Sparkles className="w-3 h-3 text-[var(--fast-blue,#00A868)]" />
                 <span>
                   {isVoluntary
                     ? `Ajuda voluntária (${commissionLabel})`
@@ -530,7 +530,7 @@ export default function PartnerInvitePage({
                   Válido até {formatExpirationPtBr(invite.expires_at_ms, invite.expires_at)}
                 </span>
               </span>
-              <span className="font-semibold text-[var(--ora-blue,#00A868)]">
+              <span className="font-semibold text-[var(--fast-blue,#00A868)]">
                 PIX direto p/ organizador
               </span>
             </div>
@@ -659,7 +659,7 @@ export default function PartnerInvitePage({
             <button
               type="submit"
               disabled={submitting}
-              className="ora-btn-primary w-full rounded-full py-3.5 px-6 text-sm sm:text-[15px] font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+              className="fast-btn-primary w-full rounded-full py-3.5 px-6 text-sm sm:text-[15px] font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
             >
               {submitting ? (
                 <>

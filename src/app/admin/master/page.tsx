@@ -219,7 +219,7 @@ export default function AdminMasterPage() {
   // Se não for master, bloqueia o acesso
   if (!isMaster) {
     return (
-      <div className="ora-card rounded-[28px] p-10 text-center space-y-4 max-w-md mx-auto">
+      <div className="fast-card rounded-[28px] p-10 text-center space-y-4 max-w-md mx-auto">
         <div className="w-12 h-12 rounded-2xl bg-[#FFF1F2] border border-[#FECDD3] text-[#BE123C] flex items-center justify-center mx-auto">
           <ShieldCheck className="w-6 h-6" />
         </div>
@@ -231,7 +231,7 @@ export default function AdminMasterPage() {
         </p>
         <Link
           href="/admin"
-          className="ora-btn-primary rounded-full px-5 py-2.5 inline-flex items-center gap-2 text-xs font-bold"
+          className="fast-btn-primary rounded-full px-5 py-2.5 inline-flex items-center gap-2 text-xs font-bold"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Voltar ao Meu Painel</span>
@@ -270,7 +270,7 @@ export default function AdminMasterPage() {
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
             href="/admin/master/regulamento-lab"
-            className="ora-btn-secondary rounded-full px-4 py-2.5 text-xs font-bold inline-flex items-center gap-2 border-[#CDE0FC] text-[#0D1729] hover:border-[#00A868]"
+            className="fast-btn-secondary rounded-full px-4 py-2.5 text-xs font-bold inline-flex items-center gap-2 border-[#CDE0FC] text-[#0D1729] hover:border-[#00A868]"
             title="Laboratório de Regulamento (exclusivo Master, em desenvolvimento)"
           >
             <Scale className="w-4 h-4 text-[#00A868]" />
@@ -294,7 +294,7 @@ export default function AdminMasterPage() {
 
           <Link
             href="/admin"
-            className="ora-btn-secondary rounded-full px-4 py-2.5 text-xs font-bold inline-flex items-center gap-2"
+            className="fast-btn-secondary rounded-full px-4 py-2.5 text-xs font-bold inline-flex items-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Voltar ao Painel</span>
@@ -311,7 +311,7 @@ export default function AdminMasterPage() {
 
       {/* Global Metrics Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
-        <div className="ora-card rounded-[24px] p-5">
+        <div className="fast-card rounded-[24px] p-5">
           <div className="flex items-center justify-between text-[#475872] text-xs font-bold uppercase tracking-wider mb-2">
             <span>Criadores Registrados</span>
             <span className="w-8 h-8 rounded-full bg-[#F2F7FF] text-[#0869F5] flex items-center justify-center">
@@ -322,7 +322,7 @@ export default function AdminMasterPage() {
           <span className="text-[11px] text-[#526480] mt-1 block">Organizações e marcas</span>
         </div>
 
-        <div className="ora-card rounded-[24px] p-5">
+        <div className="fast-card rounded-[24px] p-5">
           <div className="flex items-center justify-between text-[#475872] text-xs font-bold uppercase tracking-wider mb-2">
             <span>Rifas na Rede</span>
             <span className="w-8 h-8 rounded-full bg-[#EDF5FF] text-[#0869F5] flex items-center justify-center">
@@ -333,7 +333,7 @@ export default function AdminMasterPage() {
           <span className="text-[11px] text-[#526480] mt-1 block">{activeRaffles} campanhas ativas</span>
         </div>
 
-        <div className="ora-card rounded-[24px] p-5">
+        <div className="fast-card rounded-[24px] p-5">
           <div className="flex items-center justify-between text-[#475872] text-xs font-bold uppercase tracking-wider mb-2">
             <span>Cotas em Circulação</span>
             <span className="w-8 h-8 rounded-full bg-[#F5F9FF] text-[#0869F5] flex items-center justify-center">
@@ -344,7 +344,7 @@ export default function AdminMasterPage() {
           <span className="text-[11px] text-[#526480] mt-1 block">Números cadastrados</span>
         </div>
 
-        <div className="ora-card rounded-[24px] p-5">
+        <div className="fast-card rounded-[24px] p-5">
           <div className="flex items-center justify-between text-[#475872] text-xs font-bold uppercase tracking-wider mb-2">
             <span>Volume Potencial (GTV)</span>
             <span className="w-8 h-8 rounded-full bg-[#EBF7F0] text-[#00A868] flex items-center justify-center">
@@ -405,7 +405,7 @@ export default function AdminMasterPage() {
 
       {/* Creators Table */}
       {activeTab === 'creators' && (
-        <div className="ora-card rounded-[28px] overflow-hidden">
+        <div className="fast-card rounded-[28px] overflow-hidden">
           <div className="p-6 border-b border-[#E0E9F7] flex items-center justify-between">
             <div>
               <h2 className="font-display font-bold text-xl text-[#0D1729]">
@@ -530,7 +530,7 @@ export default function AdminMasterPage() {
                           <button
                             type="button"
                             onClick={() => setSelectedUserToEdit(c)}
-                            className="ora-btn-secondary px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer hover:border-[#0869F5] hover:text-[#0869F5] transition"
+                            className="fast-btn-secondary px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer hover:border-[#0869F5] hover:text-[#0869F5] transition"
                             title="Editar dados cadastrais, marca, PIX e redefinir senha"
                           >
                             <Edit3 className="w-3.5 h-3.5 text-[#0869F5]" />
@@ -542,7 +542,7 @@ export default function AdminMasterPage() {
                               href={`https://wa.me/55${cleanPhone}`}
                               target="_blank"
                               rel="noreferrer"
-                              className="ora-btn-secondary px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5"
+                              className="fast-btn-secondary px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5"
                             >
                               <Phone className="w-3.5 h-3.5 text-[#0869F5]" />
                               <span>Suporte</span>
@@ -580,7 +580,7 @@ export default function AdminMasterPage() {
 
       {/* Raffles Table */}
       {activeTab === 'raffles' && (
-        <div className="ora-card rounded-[28px] overflow-hidden">
+        <div className="fast-card rounded-[28px] overflow-hidden">
           <div className="p-6 border-b border-[#E0E9F7] flex items-center justify-between">
             <div>
               <h2 className="font-display font-bold text-xl text-[#0D1729]">
@@ -659,7 +659,7 @@ export default function AdminMasterPage() {
                         <button
                           type="button"
                           onClick={() => setSelectedRaffleToEdit(r)}
-                          className="ora-btn-secondary px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer hover:border-[#0869F5] hover:text-[#0869F5] transition"
+                          className="fast-btn-secondary px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer hover:border-[#0869F5] hover:text-[#0869F5] transition"
                           title="Ajustar dados da rifa, valor da cota e status"
                         >
                           <Edit3 className="w-3.5 h-3.5 text-[#0869F5]" />
@@ -701,7 +701,7 @@ export default function AdminMasterPage() {
 
       {/* Audit Logs Table (Demanda de Suporte & Auditoria) */}
       {activeTab === 'audits' && (
-        <div className="ora-card rounded-[28px] overflow-hidden space-y-4">
+        <div className="fast-card rounded-[28px] overflow-hidden space-y-4">
           <div className="p-6 border-b border-[#E0E9F7] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
@@ -830,7 +830,7 @@ export default function AdminMasterPage() {
                               navigator.clipboard.writeText(formatted);
                               alert('Log auditável copiado em formato JSON para chamado de suporte.');
                             }}
-                            className="ora-btn-secondary px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer hover:border-[#0869F5]"
+                            className="fast-btn-secondary px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer hover:border-[#0869F5]"
                             title="Copiar relatório completo para chamado de suporte"
                           >
                             <FileText className="w-3.5 h-3.5 text-[#0869F5]" />

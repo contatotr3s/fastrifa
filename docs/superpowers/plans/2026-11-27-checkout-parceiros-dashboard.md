@@ -15,7 +15,7 @@
 ## Global Constraints
 
 - **Stack e Infra:** Next.js 16.4.6 + React 19 + Firebase Web SDK 13.3.0, sem `firebase-admin`; todas as queries Firestore usam no máximo 1 filtro `where` de campo único (`organizer_id` ou `raffle_id`), com ordenação e cruzamentos em memória.
-- **Design System FastRifa (Inviolável):** NUNCA alterar `globals.css` nem `tailwind.config.*`; usar `.ora-card` em containers/modais, `.ora-btn-primary` na ação primária, `.ora-btn-secondary` na ação secundária e `.ora-glass-pill` em selos/pílulas, respeitando `raffle.brand_color`.
+- **Design System FastRifa (Inviolável):** NUNCA alterar `globals.css` nem `tailwind.config.*`; usar `.fast-card` em containers/modais, `.fast-btn-primary` na ação primária, `.fast-btn-secondary` na ação secundária e `.fast-glass-pill` em selos/pílulas, respeitando `raffle.brand_color`.
 - **Regras da Cartela Impressa:** QR Code do PDF A4 (`PhysicalCardModal`) permanece imutável apontando para `/pix` padrão; emissão/impressão da cartela fica restrita a `total_tickets <= 200`, enquanto o **Checkout para Parceiros** funciona para **qualquer rifa** (inclusive `> 200` cotas).
 - **Segurança de Acesso e Baixa PIX:** Convite de parceiro é de uso único e expira em `24h` (`expires_at_ts`); somente o organizador dono da rifa ou Master pode aprovar/cancelar pedidos no PIX (`orders`) ou gerenciar parceiros/acertos; parceiro vê apenas os próprios pedidos e recibos (`partner_payouts`).
 - **Escopo de Painel:** Dashboard Financeiro focado exclusivamente em `/admin` (`src/app/admin/page.tsx`) nesta entrega; `/admin/master` fica intacto para etapa futura.
@@ -328,7 +328,7 @@ git commit -m "feat(partners): checkout direto com promocoes, roleta, troca de c
 
 **Interfaces:**
 - Consumes: `getPartnerInviteByToken`, `acceptPartnerInvite`, `getRafflePartnerByToken`, `getPartnerPayoutByToken`, `confirmPartnerPayout` (`src/lib/firebase/partners.ts`), `getRaffleById` (`src/lib/firebase/raffles.ts`), `isPartnerInviteUsable`, `formatCommissionRuleLabel` (`src/lib/partner-finance.ts`), `formatCpf`, `isValidCpf`, `formatBrazilMobile`, `getBrazilMobileError` (`src/lib/validators.ts`), `PhysicalCartelaPixView` (`src/components/physical-cartela-pix-view.tsx`).
-- Produces: 3 rotas Next.js App Router (`'use client'`) completas com Design System FastRifa (`.ora-card`, `.ora-btn-primary`, `.ora-btn-secondary`).
+- Produces: 3 rotas Next.js App Router (`'use client'`) completas com Design System FastRifa (`.fast-card`, `.fast-btn-primary`, `.fast-btn-secondary`).
 
 - [ ] **Step 1: Criar `src/app/parceiro/convite/[token]/page.tsx`**
 
@@ -347,7 +347,7 @@ git commit -m "feat(partners): checkout direto com promocoes, roleta, troca de c
 
 - Carregar `getPartnerPayoutByToken(payoutToken)`.
 - Exibir identificação da campanha, nome do parceiro, valor informado (`R$ ...`), observação (se houver) e status atual.
-- Se `pending_confirmation`: exibir botão `.ora-btn-primary` **"Confirmar Recebimento deste Pagamento"** chamando `confirmPartnerPayout(payoutToken)`.
+- Se `pending_confirmation`: exibir botão `.fast-btn-primary` **"Confirmar Recebimento deste Pagamento"** chamando `confirmPartnerPayout(payoutToken)`.
 - Se `confirmed`: exibir comprovante verde auditável com data/hora de confirmação (`confirmed_at`) e atalho para voltar ao checkout (`/parceiro/${payout.partner_id}`).
 
 - [ ] **Step 4: Verificar `npx tsc --noEmit`**
@@ -385,7 +385,7 @@ git commit -m "feat(partners): rotas publicas de convite 24h, checkout do parcei
 
 - [ ] **Step 2: Criar `src/app/admin/rifas/[id]/parceiros/page.tsx`**
 
-Implementar dentro da estética FastRifa (`.ora-card`, `.ora-btn-primary`, `.ora-btn-secondary`):
+Implementar dentro da estética FastRifa (`.fast-card`, `.fast-btn-primary`, `.fast-btn-secondary`):
 - Header box integrada (Voltar para Rifa, Home, Sair + título **Checkout para Parceiros** + 2 botões principais):
   1. **Cadastrar Novo Parceiro (Link 24h)** → abre modal com seleção de comissão (`A combinar` default | `% sobre vendas pagas` aceitando `0..100` | `R$ por cota paga` aceitando `>= 0`), gera convite único 24h e exibe link copiável + botão WhatsApp.
   2. **Abrir Meu Checkout Direto** → abre `getOrganizerDirectCheckoutPath(raffle)` (`?canal=organizador`) em nova aba.
@@ -424,7 +424,7 @@ git commit -m "feat(partners): painel Checkout para Parceiros na rifa, convites 
 
 - Receber `{ raffles, orders, partners, payouts, loading }`.
 - Seletor superior: `Todas as campanhas` ou filtro individual por campanha.
-- Renderizar 4 KPIs financeiros em `.ora-card` (`tabular-nums`):
+- Renderizar 4 KPIs financeiros em `.fast-card` (`tabular-nums`):
   1. **Faturamento Confirmado (PIX Pago)** + subtexto **Aguardando PIX**;
   2. **Vendas Diretas vs. Parceiros** (R$ e cotas de cada canal);
   3. **Comissões & Acertos** (Confirmadas, Pendentes, Acertado / Confirmado pelo parceiro);

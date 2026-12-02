@@ -97,18 +97,18 @@ export default function AdminFinancialDashboard({
   return (
     <section
       aria-label="Dashboard Financeiro e Rede de Vendas"
-      className="ora-card rounded-[26px] sm:rounded-[30px] p-5 sm:p-7 space-y-5"
+      className="fast-card rounded-[26px] sm:rounded-[30px] p-5 sm:p-7 space-y-5"
     >
       {/* Top Bar */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="ora-glass-pill rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0869F5] inline-flex items-center gap-1.5">
+            <span className="fast-glass-pill rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0869F5] inline-flex items-center gap-1.5">
               <BarChart3 className="w-3.5 h-3.5" />
               <span>Financeiro & Rede de Vendas</span>
             </span>
             {summary.activePartnersCount > 0 && (
-              <span className="ora-glass-pill rounded-full px-3 py-1 text-[11px] font-bold text-[#00A868] inline-flex items-center gap-1.5">
+              <span className="fast-glass-pill rounded-full px-3 py-1 text-[11px] font-bold text-[#00A868] inline-flex items-center gap-1.5">
                 <Users className="w-3.5 h-3.5" />
                 <span>
                   {summary.activePartnersCount}{' '}
@@ -403,14 +403,14 @@ export default function AdminFinancialDashboard({
                           <div className="flex items-center justify-end gap-2">
                             <Link
                               href={getRaffleAdminPath(raffle)}
-                              className="ora-btn-secondary rounded-full px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-1"
+                              className="fast-btn-secondary rounded-full px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-1"
                             >
                               <Settings className="w-3 h-3" />
                               <span>Gerenciar</span>
                             </Link>
                             <Link
                               href={getRafflePartnersAdminPath(raffle)}
-                              className="ora-btn-secondary rounded-full px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-1 text-[#0869F5]"
+                              className="fast-btn-secondary rounded-full px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-1 text-[#0869F5]"
                             >
                               <Users className="w-3 h-3 text-[#0869F5]" />
                               <span>Parceiros</span>
@@ -473,14 +473,14 @@ export default function AdminFinancialDashboard({
                     <div className="flex items-center gap-2">
                       <Link
                         href={getRaffleAdminPath(raffle)}
-                        className="ora-btn-secondary flex-1 rounded-full px-3 py-2 text-xs font-bold inline-flex items-center justify-center gap-1.5"
+                        className="fast-btn-secondary flex-1 rounded-full px-3 py-2 text-xs font-bold inline-flex items-center justify-center gap-1.5"
                       >
                         <Settings className="w-3.5 h-3.5" />
                         <span>Gerenciar</span>
                       </Link>
                       <Link
                         href={getRafflePartnersAdminPath(raffle)}
-                        className="ora-btn-secondary flex-1 rounded-full px-3 py-2 text-xs font-bold inline-flex items-center justify-center gap-1.5 text-[#0869F5]"
+                        className="fast-btn-secondary flex-1 rounded-full px-3 py-2 text-xs font-bold inline-flex items-center justify-center gap-1.5 text-[#0869F5]"
                       >
                         <Users className="w-3.5 h-3.5 text-[#0869F5]" />
                         <span>Parceiros</span>

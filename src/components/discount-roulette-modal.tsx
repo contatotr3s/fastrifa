@@ -122,7 +122,7 @@ export default function DiscountRouletteModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-[#0D1729]/60 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto animate-in fade-in duration-150">
-      <div className="ora-card rounded-[28px] max-w-md w-full p-5 sm:p-7 space-y-5 text-center relative my-auto border border-[#D9E5F7] shadow-2xl">
+      <div className="fast-card rounded-[28px] max-w-md w-full p-5 sm:p-7 space-y-5 text-center relative my-auto border border-[#D9E5F7] shadow-2xl">
         {spinError && <p role="alert" className="text-sm text-red-700">{spinError}</p>}
         <button
           type="button"
@@ -262,7 +262,7 @@ export default function DiscountRouletteModal({
           <button
             type="button"
             onClick={onClose}
-            className="relative z-10 ora-btn-primary w-full py-3.5 rounded-[18px] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
+            className="relative z-10 fast-btn-primary w-full py-3.5 rounded-[18px] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
           >
             <CheckCircle2 className="w-4 h-4" />
             <span>Aplicar Desconto de {wonPercent}% OFF</span>
@@ -272,7 +272,7 @@ export default function DiscountRouletteModal({
             type="button"
             onClick={handleSpin}
             disabled={isSpinning}
-            className="relative z-10 ora-btn-primary w-full py-3.5 rounded-[18px] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+            className="relative z-10 fast-btn-primary w-full py-3.5 rounded-[18px] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
           >
             <Dices className="w-4 h-4" />
             <span>{isSpinning ? 'Girando a Roleta...' : 'Girar Roleta e Destravar Desconto'}</span>

@@ -211,14 +211,14 @@ export default function AdminDashboardPage() {
           <div className="flex flex-row items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
             <Link
               href="/admin/master"
-              className="ora-btn-secondary flex-1 sm:flex-initial rounded-[18px] px-3.5 sm:px-5 py-3 sm:py-3.5 text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2"
+              className="fast-btn-secondary flex-1 sm:flex-initial rounded-[18px] px-3.5 sm:px-5 py-3 sm:py-3.5 text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2"
             >
               <ShieldCheck className="w-4 h-4 text-[#D97706]" />
               <span>Painel Master</span>
             </Link>
             <Link
               href="/admin/rifas/nova"
-              className="ora-btn-primary flex-1 sm:flex-initial rounded-[18px] px-3.5 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-[15px] font-bold inline-flex items-center justify-center gap-2 whitespace-nowrap"
+              className="fast-btn-primary flex-1 sm:flex-initial rounded-[18px] px-3.5 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-[15px] font-bold inline-flex items-center justify-center gap-2 whitespace-nowrap"
             >
               <PlusCircle className="w-4 h-4" />
               <span>Rifa rápida</span>
@@ -226,7 +226,7 @@ export default function AdminDashboardPage() {
           </div>
         </div>
       ) : (
-        <div className="ora-card rounded-[26px] sm:rounded-[30px] p-5 sm:p-7 relative">
+        <div className="fast-card rounded-[26px] sm:rounded-[30px] p-5 sm:p-7 relative">
           {/* Mobile: marca no canto sup. esquerdo, textos ao lado e Home/Sair no canto sup. direito (sem divider) */}
           <div className="md:hidden relative flex items-start gap-3 mb-4">
             <div className="flex flex-col items-center gap-1 shrink-0 w-[72px]">
@@ -262,7 +262,7 @@ export default function AdminDashboardPage() {
                 href="/"
                 title="Ir para a página inicial"
                 aria-label="Ir para a página inicial"
-                className="ora-btn-secondary rounded-full w-9 h-9 inline-flex items-center justify-center text-[#14213A] hover:text-[#00A868] transition shrink-0"
+                className="fast-btn-secondary rounded-full w-9 h-9 inline-flex items-center justify-center text-[#14213A] hover:text-[#00A868] transition shrink-0"
               >
                 <Home className="w-4 h-4" />
               </Link>
@@ -323,7 +323,7 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => setIsFinanceModalOpen(true)}
-                    className="ora-btn-secondary flex-1 sm:flex-initial rounded-full px-4 sm:px-5 py-3 sm:py-3.5 text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+                    className="fast-btn-secondary flex-1 sm:flex-initial rounded-full px-4 sm:px-5 py-3 sm:py-3.5 text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                     title="Abrir Dashboard Financeiro e Rede de Vendas"
                   >
                     <BarChart3 className="w-4 h-4 text-[#0869F5]" />
@@ -332,14 +332,14 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => setIsBrandModalOpen(true)}
-                    className="ora-btn-secondary flex-1 sm:flex-initial rounded-full px-4 sm:px-5 py-3 sm:py-3.5 text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+                    className="fast-btn-secondary flex-1 sm:flex-initial rounded-full px-4 sm:px-5 py-3 sm:py-3.5 text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                   >
                     <Store className="w-4 h-4 text-[#0869F5]" />
                     <span>Minha Marca</span>
                   </button>
                   <Link
                     href="/admin/rifas/nova"
-                    className="ora-btn-primary flex-1 sm:flex-initial rounded-full px-4 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-[15px] font-bold inline-flex items-center justify-center gap-2 whitespace-nowrap"
+                    className="fast-btn-primary flex-1 sm:flex-initial rounded-full px-4 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-[15px] font-bold inline-flex items-center justify-center gap-2 whitespace-nowrap"
                   >
                     <PlusCircle className="w-4 h-4" />
                     <span>Rifa rápida</span>
@@ -352,7 +352,7 @@ export default function AdminDashboardPage() {
                     href="/"
                     title="Ir para a página inicial"
                     aria-label="Ir para a página inicial"
-                    className="ora-btn-secondary rounded-full w-10 h-10 inline-flex items-center justify-center text-[#14213A] hover:text-[#00A868] transition shrink-0"
+                    className="fast-btn-secondary rounded-full w-10 h-10 inline-flex items-center justify-center text-[#14213A] hover:text-[#00A868] transition shrink-0"
                   >
                     <Home className="w-4 h-4" />
                   </Link>
@@ -374,7 +374,7 @@ export default function AdminDashboardPage() {
 
       {/* Overview Summary Strip (3 cards ricos e coerentes em grade responsiva) */}
       <div className="grid grid-cols-3 gap-2 sm:gap-5 tabular-nums">
-        <div className="ora-card rounded-[20px] sm:rounded-[26px] overflow-hidden flex flex-col justify-between bg-white">
+        <div className="fast-card rounded-[20px] sm:rounded-[26px] overflow-hidden flex flex-col justify-between bg-white">
           <div className="h-1 w-full bg-gradient-to-r from-[#529BFF] to-[#0869F5]" />
           <div className="p-3 sm:p-6 flex-1 flex flex-col justify-between gap-2 sm:gap-3">
             <div className="flex items-center justify-between gap-1 text-[#475872] text-[10px] sm:text-xs font-bold uppercase tracking-wider">
@@ -399,7 +399,7 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="ora-card rounded-[20px] sm:rounded-[26px] overflow-hidden flex flex-col justify-between bg-white">
+        <div className="fast-card rounded-[20px] sm:rounded-[26px] overflow-hidden flex flex-col justify-between bg-white">
           <div className="h-1 w-full bg-gradient-to-r from-[#10B981] to-[#00A868]" />
           <div className="p-3 sm:p-6 flex-1 flex flex-col justify-between gap-2 sm:gap-3">
             <div className="flex items-center justify-between gap-1 text-[#475872] text-[10px] sm:text-xs font-bold uppercase tracking-wider">
@@ -427,7 +427,7 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="ora-card rounded-[20px] sm:rounded-[26px] overflow-hidden flex flex-col justify-between bg-white">
+        <div className="fast-card rounded-[20px] sm:rounded-[26px] overflow-hidden flex flex-col justify-between bg-white">
           <div className="h-1 w-full bg-gradient-to-r from-[#F59E0B] to-[#FBBF24]" />
           <div className="p-3 sm:p-6 flex-1 flex flex-col justify-between gap-2 sm:gap-3">
             <div className="flex items-center justify-between gap-1 text-[#475872] text-[10px] sm:text-xs font-bold uppercase tracking-wider">
@@ -455,7 +455,7 @@ export default function AdminDashboardPage() {
         </h2>
 
         {raffles.length === 0 ? (
-          <div className="ora-card rounded-[28px] p-12 text-center">
+          <div className="fast-card rounded-[28px] p-12 text-center">
             <div className="w-14 h-14 bg-[#F2F7FF] border border-[#CDE0FC] rounded-2xl flex items-center justify-center mx-auto mb-4 text-[#0869F5]">
               <Tag className="w-6 h-6" />
             </div>
@@ -467,7 +467,7 @@ export default function AdminDashboardPage() {
             </p>
             <Link
               href="/admin/rifas/nova"
-              className="ora-btn-primary rounded-[18px] px-6 py-3.5 text-sm font-bold inline-flex items-center gap-2"
+              className="fast-btn-primary rounded-[18px] px-6 py-3.5 text-sm font-bold inline-flex items-center gap-2"
             >
               <PlusCircle className="w-4 h-4" />
               <span>Criar Primeira Rifa</span>
@@ -480,7 +480,7 @@ export default function AdminDashboardPage() {
               return (
               <div
                 key={raffle.id}
-                className="ora-card rounded-[25px] p-5 sm:p-6 flex flex-col justify-between hover:border-[#97BAE7] transition shadow-sm"
+                className="fast-card rounded-[25px] p-5 sm:p-6 flex flex-col justify-between hover:border-[#97BAE7] transition shadow-sm"
               >
                 <div>
                   <div className="flex items-start gap-4 mb-3">
@@ -562,7 +562,7 @@ export default function AdminDashboardPage() {
                   <div className="flex items-center gap-2">
                     <Link
                       href={getRafflePartnersAdminPath(raffle)}
-                      className="ora-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2.5 text-[13px] font-bold rounded-[13px] transition"
+                      className="fast-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2.5 text-[13px] font-bold rounded-[13px] transition"
                     >
                       <Users className="w-4 h-4 text-[#0869F5]" />
                       <span>Parceiros</span>
@@ -600,7 +600,7 @@ export default function AdminDashboardPage() {
           onClick={() => setIsFinanceModalOpen(false)}
         >
           <div
-            className="ora-card rounded-[26px] sm:rounded-[32px] w-full max-w-5xl my-auto p-4 sm:p-7 space-y-4 max-h-[92vh] flex flex-col shadow-[0_25px_60px_rgba(13,23,41,0.25)] relative"
+            className="fast-card rounded-[26px] sm:rounded-[32px] w-full max-w-5xl my-auto p-4 sm:p-7 space-y-4 max-h-[92vh] flex flex-col shadow-[0_25px_60px_rgba(13,23,41,0.25)] relative"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-3 border-b border-[#E0E9F7] shrink-0">

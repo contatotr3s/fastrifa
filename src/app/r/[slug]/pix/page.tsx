@@ -27,7 +27,7 @@ export default function PhysicalCartelaPixPage({
   return (
     <Suspense
       fallback={
-        <div className="min-h-[100dvh] ora-hero-stage flex items-center justify-center">
+        <div className="min-h-[100dvh] fast-hero-stage flex items-center justify-center">
           <Loader2 className="w-8 h-8 animate-spin text-[#00A868]" />
         </div>
       }

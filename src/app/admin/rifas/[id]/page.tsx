@@ -71,13 +71,13 @@ export default function AdminRaffleDetailsPage({
 
   if (error || !raffle) {
     return (
-      <div className="ora-card rounded-[28px] p-10 text-center space-y-4 max-w-md mx-auto">
+      <div className="fast-card rounded-[28px] p-10 text-center space-y-4 max-w-md mx-auto">
         <div className="text-[#BE123C] font-display font-bold text-lg">
           {error || 'Campanha não encontrada.'}
         </div>
         <Link
           href="/admin"
-          className="ora-btn-secondary rounded-full px-5 py-2.5 inline-flex items-center gap-2 text-xs font-bold"
+          className="fast-btn-secondary rounded-full px-5 py-2.5 inline-flex items-center gap-2 text-xs font-bold"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Voltar ao Painel</span>

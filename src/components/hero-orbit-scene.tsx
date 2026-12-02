@@ -788,34 +788,34 @@ export default function HeroOrbitScene({ variant }: HeroOrbitSceneProps) {
         .fr-orbit-root .fr-orbit-glow-bg {
           background: radial-gradient(
             circle,
-            var(--ora-glow-primary, rgba(98, 165, 255, 0.38)) 0%,
-            var(--ora-glow-secondary, rgba(225, 237, 255, 0.55)) 45%,
+            var(--fast-glow-primary, rgba(98, 165, 255, 0.38)) 0%,
+            var(--fast-glow-secondary, rgba(225, 237, 255, 0.55)) 45%,
             transparent 72%
           );
         }
 
         .fr-orbit-root .fr-orbit-ring-1 {
-          border-color: var(--ora-orbit-ring-1, rgba(185, 211, 248, 0.75));
+          border-color: var(--fast-orbit-ring-1, rgba(185, 211, 248, 0.75));
         }
 
         .fr-orbit-root .fr-orbit-ring-2 {
-          border-color: var(--ora-orbit-ring-2, rgba(205, 224, 252, 0.50));
-          box-shadow: 0 0 35px var(--ora-orbit-shadow, rgba(8, 105, 245, 0.07));
+          border-color: var(--fast-orbit-ring-2, rgba(205, 224, 252, 0.50));
+          box-shadow: 0 0 35px var(--fast-orbit-shadow, rgba(8, 105, 245, 0.07));
         }
 
         .fr-orbit-root .fr-ticket-glow {
           background: radial-gradient(
             circle,
-            var(--ora-glow-ticket, rgba(98, 165, 255, 0.45)) 0%,
-            var(--ora-glow-ticket-core, rgba(8, 105, 245, 0.22)) 55%,
+            var(--fast-glow-ticket, rgba(98, 165, 255, 0.45)) 0%,
+            var(--fast-glow-ticket-core, rgba(8, 105, 245, 0.22)) 55%,
             transparent 75%
           );
         }
 
         .fr-orbit-root .fr-orbit-badge {
-          background-color: var(--ora-orbit-badge-bg, #EDF5FF);
-          border-color: var(--ora-orbit-badge-border, #D0E2FC);
-          color: var(--ora-orbit-badge-text, #0869F5);
+          background-color: var(--fast-orbit-badge-bg, #EDF5FF);
+          border-color: var(--fast-orbit-badge-border, #D0E2FC);
+          color: var(--fast-orbit-badge-text, #0869F5);
         }
 
         .fr-orbit-root .fr-object {

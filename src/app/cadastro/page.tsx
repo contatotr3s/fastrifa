@@ -164,13 +164,13 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="min-h-screen ora-hero-stage text-[#0D1729] flex flex-col justify-center items-center px-4 py-12">
+    <div className="min-h-screen fast-hero-stage text-[#0D1729] flex flex-col justify-center items-center px-4 py-12">
       <div className="w-full max-w-[460px]">
         {/* Brand Header */}
         <div className="text-center mb-8">
           <Link
             href="/"
-            className="ora-glass-pill rounded-full h-11 sm:h-12 px-3 sm:px-4 inline-flex items-center justify-center mb-5 hover:border-[#B9D3F8] transition"
+            className="fast-glass-pill rounded-full h-11 sm:h-12 px-3 sm:px-4 inline-flex items-center justify-center mb-5 hover:border-[#B9D3F8] transition"
           >
             <img
               src="/logo-fastrifa.png"
@@ -188,7 +188,7 @@ export default function SignupPage() {
         </div>
 
         {/* Card Form */}
-        <div className="ora-card rounded-[28px] p-7 sm:p-9">
+        <div className="fast-card rounded-[28px] p-7 sm:p-9">
           {error && (
             <div
               role="alert"
@@ -465,7 +465,7 @@ export default function SignupPage() {
             <button
               type="submit"
               disabled={loading}
-              className="ora-btn-primary w-full mt-2 py-4 px-5 font-bold rounded-[18px] text-[16px] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className="fast-btn-primary w-full mt-2 py-4 px-5 font-bold rounded-[18px] text-[16px] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               {loading ? (
                 <>

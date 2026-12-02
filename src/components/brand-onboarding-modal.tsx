@@ -376,7 +376,7 @@ export default function BrandOnboardingModal({
                   />
                   <label
                     htmlFor="brand-logo-file"
-                    className="ora-btn-secondary px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="fast-btn-secondary px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Upload className="w-3.5 h-3.5" />
                     <span>{logoPreview ? 'Trocar Logo' : 'Carregar Imagem'}</span>
@@ -598,7 +598,7 @@ export default function BrandOnboardingModal({
             <button
               type="submit"
               disabled={isSaving || isProcessingLogo}
-              className="ora-btn-primary w-full py-4 rounded-[18px] text-[15px] font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="fast-btn-primary w-full py-4 rounded-[18px] text-[15px] font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {isSaving ? (
                 <>

@@ -148,16 +148,16 @@ export default function ConfirmPartnerPayoutPage({
 
   if (loading) {
     return (
-      <div className="min-h-[100dvh] ora-hero-stage flex items-center justify-center p-4">
-        <Loader2 className="w-8 h-8 text-[var(--ora-blue,#00A868)] animate-spin" />
+      <div className="min-h-[100dvh] fast-hero-stage flex items-center justify-center p-4">
+        <Loader2 className="w-8 h-8 text-[var(--fast-blue,#00A868)] animate-spin" />
       </div>
     );
   }
 
   if (loadError || !payout) {
     return (
-      <div className="min-h-[100dvh] ora-hero-stage text-[#0D1729] flex items-center justify-center p-4">
-        <div className="ora-card rounded-[28px] p-7 sm:p-8 max-w-md w-full text-center space-y-4">
+      <div className="min-h-[100dvh] fast-hero-stage text-[#0D1729] flex items-center justify-center p-4">
+        <div className="fast-card rounded-[28px] p-7 sm:p-8 max-w-md w-full text-center space-y-4">
           <div className="w-12 h-12 rounded-2xl bg-[#FFF1F2] border border-[#FECDD3] text-[#BE123C] flex items-center justify-center mx-auto">
             <AlertCircle className="w-6 h-6" />
           </div>
@@ -170,7 +170,7 @@ export default function ConfirmPartnerPayoutPage({
           </p>
           <Link
             href="/"
-            className="ora-btn-secondary rounded-full px-6 py-3 text-xs font-bold inline-flex items-center gap-2"
+            className="fast-btn-secondary rounded-full px-6 py-3 text-xs font-bold inline-flex items-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Ir para o Início</span>
@@ -185,10 +185,10 @@ export default function ConfirmPartnerPayoutPage({
   const isConfirmed = payout.status === 'confirmed';
 
   return (
-    <div className="min-h-[100dvh] ora-hero-stage text-[#0D1729] flex items-center justify-center px-4 py-8 sm:py-12">
+    <div className="min-h-[100dvh] fast-hero-stage text-[#0D1729] flex items-center justify-center px-4 py-8 sm:py-12">
       <main className="w-full max-w-[480px] space-y-5">
         <div className="text-center space-y-2.5">
-          <div className="ora-glass-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold text-[var(--ora-blue,#00A868)]">
+          <div className="fast-glass-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold text-[var(--fast-blue,#00A868)]">
             <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
             <span>Comprovante Bilateral de Repasse</span>
           </div>
@@ -205,10 +205,10 @@ export default function ConfirmPartnerPayoutPage({
           </p>
         </div>
 
-        <section className="ora-card rounded-[28px] p-5 sm:p-7 space-y-5">
+        <section className="fast-card rounded-[28px] p-5 sm:p-7 space-y-5">
           {/* Cabeçalho da Campanha */}
           <div className="flex items-center gap-3 pb-4 border-b border-[#E0E9F7]">
-            <div className="w-11 h-11 rounded-xl overflow-hidden flex items-center justify-center bg-gradient-to-br from-[#A7F3D0] to-[var(--ora-blue,#00A868)] text-white text-xs font-bold shadow-xs shrink-0">
+            <div className="w-11 h-11 rounded-xl overflow-hidden flex items-center justify-center bg-gradient-to-br from-[#A7F3D0] to-[var(--fast-blue,#00A868)] text-white text-xs font-bold shadow-xs shrink-0">
               {raffle?.brand_logo_url ? (
                 <img
                   src={raffle.brand_logo_url}
@@ -332,7 +332,7 @@ export default function ConfirmPartnerPayoutPage({
               type="button"
               onClick={handleConfirm}
               disabled={confirming}
-              className="ora-btn-primary w-full rounded-full py-3.5 px-6 text-sm sm:text-[15px] font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+              className="fast-btn-primary w-full rounded-full py-3.5 px-6 text-sm sm:text-[15px] font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
             >
               {confirming ? (
                 <>
@@ -353,9 +353,9 @@ export default function ConfirmPartnerPayoutPage({
             {payout.partner_id && (
               <Link
                 href={getPartnerCheckoutPath(payout.partner_id)}
-                className="ora-btn-secondary flex-1 rounded-full px-4 py-3 text-xs font-bold inline-flex items-center justify-center gap-1.5"
+                className="fast-btn-secondary flex-1 rounded-full px-4 py-3 text-xs font-bold inline-flex items-center justify-center gap-1.5"
               >
-                <ArrowLeft className="w-3.5 h-3.5 text-[var(--ora-blue,#00A868)]" />
+                <ArrowLeft className="w-3.5 h-3.5 text-[var(--fast-blue,#00A868)]" />
                 <span>Voltar ao Meu Checkout</span>
               </Link>
             )}
@@ -365,9 +365,9 @@ export default function ConfirmPartnerPayoutPage({
                 href={getRafflePublicPath(raffle)}
                 target="_blank"
                 rel="noreferrer"
-                className="ora-btn-secondary rounded-full px-4 py-3 text-xs font-bold inline-flex items-center justify-center gap-1.5"
+                className="fast-btn-secondary rounded-full px-4 py-3 text-xs font-bold inline-flex items-center justify-center gap-1.5"
               >
-                <ExternalLink className="w-3.5 h-3.5 text-[var(--ora-blue,#00A868)]" />
+                <ExternalLink className="w-3.5 h-3.5 text-[var(--fast-blue,#00A868)]" />
                 <span>Ver Campanha</span>
               </Link>
             )}

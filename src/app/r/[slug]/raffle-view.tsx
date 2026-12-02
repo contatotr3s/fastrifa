@@ -945,7 +945,7 @@ export default function RafflePublicView({
     : profile?.brand_name?.trim() || 'Minha Marca';
 
   return (
-    <div className="min-h-screen ora-hero-stage text-[#0D1729] flex flex-col pb-8 sm:pb-12 relative overflow-hidden">
+    <div className="min-h-screen fast-hero-stage text-[#0D1729] flex flex-col pb-8 sm:pb-12 relative overflow-hidden">
       {/* Main Container */}
       <main className="max-w-5xl w-full mx-auto px-4 sm:px-6 py-2.5 sm:py-4 space-y-4 sm:space-y-6">
         {/* Banner Incisivo de Modo Criador Oficial (exibido apenas para o criador autenticado) */}
@@ -992,7 +992,7 @@ export default function RafflePublicView({
         {/* Box Hero da Campanha */}
         <section
           id="public-raffle-hero"
-          className="ora-card rounded-[24px] sm:rounded-[30px] p-3.5 sm:p-5 lg:p-6 relative overflow-hidden"
+          className="fast-card rounded-[24px] sm:rounded-[30px] p-3.5 sm:p-5 lg:p-6 relative overflow-hidden"
         >
           {/* Barra Superior Interna com Divider: Marca + Campanha Oficial | Botões Painel e Criar Rifa */}
           <div
@@ -1003,7 +1003,7 @@ export default function RafflePublicView({
               id="hero-brand-col"
               className="flex flex-row items-start text-left gap-3 sm:gap-4 min-w-0 flex-1"
             >
-              <div className="w-16 h-16 sm:w-[128px] sm:h-[128px] lg:w-[144px] lg:h-[144px] rounded-[16px] sm:rounded-[24px] overflow-hidden border-2 border-[#CDE0FC] shadow-sm bg-gradient-to-br from-[#A7F3D0] to-[var(--ora-blue,#00A868)] text-white flex items-center justify-center shrink-0 text-xl sm:text-4xl font-bold">
+              <div className="w-16 h-16 sm:w-[128px] sm:h-[128px] lg:w-[144px] lg:h-[144px] rounded-[16px] sm:rounded-[24px] overflow-hidden border-2 border-[#CDE0FC] shadow-sm bg-gradient-to-br from-[#A7F3D0] to-[var(--fast-blue,#00A868)] text-white flex items-center justify-center shrink-0 text-xl sm:text-4xl font-bold">
                 {raffle.brand_logo_url ? (
                   <img
                     src={raffle.brand_logo_url}
@@ -1031,7 +1031,7 @@ export default function RafflePublicView({
               {user && (
                 <Link
                   href={panelHref}
-                  className="ora-btn-secondary rounded-full px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs font-semibold inline-flex items-center justify-center text-[#0D1729] whitespace-nowrap"
+                  className="fast-btn-secondary rounded-full px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs font-semibold inline-flex items-center justify-center text-[#0D1729] whitespace-nowrap"
                   title={`Acessar Painel — ${userBrandName}`}
                 >
                   <span>Painel</span>
@@ -1045,7 +1045,7 @@ export default function RafflePublicView({
                       : '/admin/onboarding'
                     : '/cadastro'
                 }
-                className="ora-btn-primary rounded-full px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs font-bold inline-flex items-center justify-center gap-1.5 shadow-sm whitespace-nowrap"
+                className="fast-btn-primary rounded-full px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs font-bold inline-flex items-center justify-center gap-1.5 shadow-sm whitespace-nowrap"
               >
                 <Plus className="w-3.5 h-3.5 text-white shrink-0 stroke-[2.5]" />
                 <span>Criar Rifa</span>
@@ -1270,7 +1270,7 @@ export default function RafflePublicView({
         </section>
 
         {/* Ticket Selector Section */}
-        <section className="ora-card rounded-[32px] p-5 sm:p-8 space-y-6 relative z-10">
+        <section className="fast-card rounded-[32px] p-5 sm:p-8 space-y-6 relative z-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="min-w-0 flex-1 basis-[220px]">
               <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0869F5] tracking-[-0.04em]">
@@ -1287,7 +1287,7 @@ export default function RafflePublicView({
             {privateCheckoutPreview && (
               <div className="flex shrink-0 flex-col items-start gap-1 sm:items-end">
                 <p className="text-xs font-semibold text-[#526480]">Já comprou?</p>
-                <Link href="/meus-bilhetes" className="ora-btn-secondary inline-flex min-h-11 items-center justify-center rounded-full px-5 text-sm font-bold">
+                <Link href="/meus-bilhetes" className="fast-btn-secondary inline-flex min-h-11 items-center justify-center rounded-full px-5 text-sm font-bold">
                   Meus bilhetes
                 </Link>
               </div>
@@ -1669,7 +1669,7 @@ export default function RafflePublicView({
           <div className="fixed bottom-3 sm:bottom-4 inset-x-3 sm:inset-x-4 z-40 pointer-events-none flex justify-center animate-in slide-in-from-bottom-4 duration-200">
             <div
               id="checkout-floating-bar"
-              className="pointer-events-auto max-w-4xl w-full bg-white/95 backdrop-blur-xl border-2 border-[var(--ora-blue,#00A868)] rounded-[22px] sm:rounded-[26px] px-3.5 pt-2.5 pb-2 sm:px-6 sm:pt-3.5 sm:pb-3 shadow-[0_20px_50px_rgba(0,168,104,0.18)] tabular-nums"
+              className="pointer-events-auto max-w-4xl w-full bg-white/95 backdrop-blur-xl border-2 border-[var(--fast-blue,#00A868)] rounded-[22px] sm:rounded-[26px] px-3.5 pt-2.5 pb-2 sm:px-6 sm:pt-3.5 sm:pb-3 shadow-[0_20px_50px_rgba(0,168,104,0.18)] tabular-nums"
             >
               {/* Mobile: faixa promocional fixa acima para nunca deslocar o botão Reservar Agora */}
               {centerCheckoutSlot && (
@@ -1710,7 +1710,7 @@ export default function RafflePublicView({
                         R$ {pricing.originalAmount.toFixed(2)}
                       </span>
                     )}
-                    <div className="font-display font-bold text-[15px] sm:text-xl text-[var(--ora-blue,#00A868)] leading-tight">
+                    <div className="font-display font-bold text-[15px] sm:text-xl text-[var(--fast-blue,#00A868)] leading-tight">
                       Total: R$ {totalPrice}
                     </div>
                   </div>
@@ -1741,7 +1741,7 @@ export default function RafflePublicView({
                         setOrderError(null);
                         setIsCheckoutOpen(true);
                       }}
-                      className="ora-btn-primary px-3.5 sm:px-6 py-2.5 sm:py-3.5 font-bold rounded-full flex items-center gap-1.5 sm:gap-2 text-xs sm:text-base active:scale-95 transition cursor-pointer flex-shrink-0 whitespace-nowrap shadow-sm"
+                      className="fast-btn-primary px-3.5 sm:px-6 py-2.5 sm:py-3.5 font-bold rounded-full flex items-center gap-1.5 sm:gap-2 text-xs sm:text-base active:scale-95 transition cursor-pointer flex-shrink-0 whitespace-nowrap shadow-sm"
                     >
                       <ShoppingCart className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                       <span>Reservar Agora</span>
@@ -1759,7 +1759,7 @@ export default function RafflePublicView({
                   <button
                     type="button"
                     onClick={() => setShowParticipationTerms(true)}
-                    className="font-bold text-[var(--ora-blue,#00A868)] underline decoration-[var(--ora-blue,#00A868)]/60 underline-offset-2 hover:opacity-80 transition cursor-pointer"
+                    className="font-bold text-[var(--fast-blue,#00A868)] underline decoration-[var(--fast-blue,#00A868)]/60 underline-offset-2 hover:opacity-80 transition cursor-pointer"
                   >
                     Termos de Participação
                   </button>{' '}
@@ -1774,7 +1774,7 @@ export default function RafflePublicView({
       {/* Checkout Modal (Ajustado para caber em 1 única tela no computador sem rolagem) */}
       {isCheckoutOpen && (
         <div className="fixed inset-0 z-50 bg-[#0D1729]/45 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
-          <div className="ora-card rounded-[24px] sm:rounded-[28px] max-w-md sm:max-w-xl w-full p-4 sm:p-6 space-y-3 sm:space-y-4 relative animate-in zoom-in-95 duration-150">
+          <div className="fast-card rounded-[24px] sm:rounded-[28px] max-w-md sm:max-w-xl w-full p-4 sm:p-6 space-y-3 sm:space-y-4 relative animate-in zoom-in-95 duration-150">
             <button
               type="button"
               aria-label="Fechar modal"
@@ -2058,7 +2058,7 @@ export default function RafflePublicView({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="ora-btn-primary w-full py-3.5 font-bold rounded-full flex items-center justify-center gap-2 text-sm sm:text-[15px] disabled:opacity-50 active:scale-[0.98] transition cursor-pointer"
+                  className="fast-btn-primary w-full py-3.5 font-bold rounded-full flex items-center justify-center gap-2 text-sm sm:text-[15px] disabled:opacity-50 active:scale-[0.98] transition cursor-pointer"
                 >
                   {isSubmitting ? (
                     <>
@@ -2081,7 +2081,7 @@ export default function RafflePublicView({
       {/* Payment Screen Modal (Maior, mais legível, sem "Reserva Confirmada" e 1 tela sem rolagem) */}
       {confirmedOrder && (
         <div className="fixed inset-0 z-50 bg-[#0D1729]/55 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
-          <div className="ora-card rounded-[22px] sm:rounded-[30px] max-w-md sm:max-w-2xl w-full max-h-[calc(100dvh-16px)] sm:max-h-[calc(100dvh-32px)] overflow-y-auto p-3 sm:p-7 space-y-2 sm:space-y-5 relative text-center animate-in zoom-in-95 duration-200 my-auto">
+          <div className="fast-card rounded-[22px] sm:rounded-[30px] max-w-md sm:max-w-2xl w-full max-h-[calc(100dvh-16px)] sm:max-h-[calc(100dvh-32px)] overflow-y-auto p-3 sm:p-7 space-y-2 sm:space-y-5 relative text-center animate-in zoom-in-95 duration-200 my-auto">
             {/* Cabeçalho perfeitamente alinhado com ícone circular verde ao lado do título */}
             <div className="flex items-center justify-center gap-2 sm:gap-3 pb-2 sm:pb-3 border-b border-[#E0E9F7]">
               <div className="w-7 h-7 sm:w-11 sm:h-11 rounded-full bg-[#ECFDF5] border-2 border-[#A7F3D0] flex items-center justify-center text-[#059669] shadow-xs shrink-0">
@@ -2153,7 +2153,7 @@ export default function RafflePublicView({
                     className={`w-full py-2.5 sm:py-3.5 px-3.5 sm:px-5 rounded-full font-bold text-[12.5px] sm:text-[15px] leading-tight flex items-center justify-center gap-1.5 sm:gap-2 transition active:scale-[0.98] cursor-pointer shadow-sm ${
                       copiedBrCode
                         ? 'bg-[#059669] text-white'
-                        : 'ora-btn-primary'
+                        : 'fast-btn-primary'
                     }`}
                   >
                     {copiedBrCode ? (

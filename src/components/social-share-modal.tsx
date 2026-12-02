@@ -60,7 +60,7 @@ export default function SocialShareModal({
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
 
-        // 1. Background Atmosphere (Luminous Oratry Gradient)
+        // 1. Background Atmosphere (Luminous Fastdev Gradient)
         const bgGrad = ctx.createLinearGradient(0, 0, width, height);
         bgGrad.addColorStop(0, '#FFFFFF');
         bgGrad.addColorStop(0.35, '#F5F9FF');
@@ -502,7 +502,7 @@ Organizado por: *${brandName}*`;
               type="button"
               onClick={handleDownload}
               disabled={isGenerating || !canvasDataUrl}
-              className="ora-btn-primary w-full py-3.5 rounded-[18px] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="fast-btn-primary w-full py-3.5 rounded-[18px] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               <Download className="w-4 h-4" />
               <span>Baixar Imagem Pronta (.PNG)</span>
