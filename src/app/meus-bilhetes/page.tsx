@@ -6,6 +6,7 @@ import type { OrderStatus } from '@/types/database.types';
 
 type TicketOrder = {
   id: string;
+  raffleTitle: string | null;
   tickets: number[];
   status: OrderStatus;
   amount: number;
@@ -79,7 +80,8 @@ export default function MeusBilhetesPage() {
           : <ul className="space-y-3">
               {orders.map((order) => (
                 <li key={order.id} className="fast-card rounded-2xl p-5">
-                  <p className="font-semibold">{labels[order.status]} · {money.format(order.amount)}</p>
+                  <h2 className="font-display break-words text-lg font-bold">{order.raffleTitle ?? 'Campanha indisponível'}</h2>
+                  <p className="mt-1 font-semibold">{labels[order.status]} · {money.format(order.amount)}</p>
                   <p>Cotas: {order.tickets.join(', ')}</p>
                 </li>
               ))}
