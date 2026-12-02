@@ -1,8 +1,9 @@
 import { resolveOrganizer } from '@/lib/checkout/organizer';
-import { NextRequest, NextResponse } from 'next/server';
+import { after, NextRequest, NextResponse } from 'next/server';
 import { getServerFirestore } from '@/lib/firebase/server-firestore';
 import { getCheckoutOrigin, checkoutEnabled, createGuestToken, guestCookieName, guestSessionLifetime, hashGuestToken, resolveGuestHash, readGuestToken } from '@/lib/checkout/guest-session';
 import { parseReservation, reserveTickets } from '@/lib/checkout/reservation';
+import { recordReservationFailure } from '@/lib/checkout/reservation-incidents';
 
 export const runtime = 'nodejs';
 const noStoreHeaders = { 'Cache-Control': 'private, no-store' };
@@ -60,6 +61,14 @@ export async function POST(request: NextRequest) {
     });
     return response;
   } catch (error) {
+    const { raffleId } = input;
+    after(async () => {
+      try {
+        await recordReservationFailure(getServerFirestore(), raffleId);
+      } catch {
+        console.warn('Não foi possível registrar a ocorrência automática de reserva.');
+      }
+    });
     if (process.env.FIRESTORE_EMULATOR_HOST) console.warn('Falha no emulador de reservas:', error);
     return NextResponse.json({ success: false, error: 'Não foi possível confirmar a reserva.' }, { status: 503, headers: noStoreHeaders });
   }
