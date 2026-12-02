@@ -88,7 +88,7 @@ export default function MeusBilhetesPage() {
           {orders && orders.length > 0 && (
             <div className="space-y-3">
               <p>Guarde um código de uso único para abrir os bilhetes em outro navegador. Gerar outro código invalida o anterior.</p>
-              <button type="button" className="ora-btn-secondary px-5 py-2" disabled={busy} onClick={() => void recover('issue')}>
+              <button type="button" className="ora-btn-secondary min-h-11 rounded-full px-5 py-2 text-sm font-bold" disabled={busy} onClick={() => void recover('issue')}>
                 Gerar código de recuperação
               </button>
               {recoveryCode && (
@@ -102,12 +102,12 @@ export default function MeusBilhetesPage() {
               <input id="recovery-code" className="w-full rounded-xl border border-[#D9E5F7] px-3 py-2"
                 autoComplete="off" spellCheck={false} maxLength={64} required value={input}
                 onChange={(event) => setInput(event.target.value)} />
-              <button className="ora-btn-primary px-5 py-2" disabled={busy}>Recuperar bilhetes</button>
+              <button className="ora-btn-primary min-h-11 rounded-full px-5 py-2 text-sm font-bold" disabled={busy}>Recuperar bilhetes</button>
             </form>
           )}
           {recoveryError && <p role="alert">{recoveryError}</p>}
         </section>
-        <Link href="/" className="ora-btn-secondary inline-flex px-5 py-2">Voltar ao início</Link>
+        <Link href="/" className="ora-btn-secondary inline-flex min-h-11 items-center rounded-full px-5 py-2 text-sm font-bold">Voltar ao início</Link>
       </div>
     </main>
   );

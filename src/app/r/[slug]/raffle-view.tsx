@@ -1271,17 +1271,27 @@ export default function RafflePublicView({
 
         {/* Ticket Selector Section */}
         <section className="ora-card rounded-[32px] p-5 sm:p-8 space-y-6 relative z-10">
-          <div>
-            <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0869F5] tracking-[-0.04em]">
-              {raffle.status === 'completed'
-                ? 'Cartela Oficial & Resultado do Sorteio'
-                : 'Escolha suas cotas'}
-            </h2>
-            <p className="text-sm sm:text-[15px] text-[#475872] mt-1">
-              {raffle.status === 'completed'
-                ? 'Esta campanha já foi finalizada. Confira os números e a cota premiada na grade abaixo.'
-                : 'Toque nos números desejados na grade abaixo ou adicione pacotes aleatórios com 1 clique.'}
-            </p>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="min-w-0 flex-1 basis-[220px]">
+              <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0869F5] tracking-[-0.04em]">
+                {raffle.status === 'completed'
+                  ? 'Cartela Oficial & Resultado do Sorteio'
+                  : 'Escolha suas cotas'}
+              </h2>
+              <p className="text-sm sm:text-[15px] text-[#475872] mt-1">
+                {raffle.status === 'completed'
+                  ? 'Esta campanha já foi finalizada. Confira os números e a cota premiada na grade abaixo.'
+                  : 'Toque nos números desejados na grade abaixo ou adicione pacotes aleatórios com 1 clique.'}
+              </p>
+            </div>
+            {privateCheckoutPreview && (
+              <div className="flex shrink-0 flex-col items-start gap-1 sm:items-end">
+                <p className="text-xs font-semibold text-[#526480]">Já comprou?</p>
+                <Link href="/meus-bilhetes" className="ora-btn-secondary inline-flex min-h-11 items-center justify-center rounded-full px-5 text-sm font-bold">
+                  Meus bilhetes
+                </Link>
+              </div>
+            )}
           </div>
 
           {/* Banner CTA Promocional de Desconto (antes de selecionar cotas; ao selecionar, tudo centraliza no checkout) */}
