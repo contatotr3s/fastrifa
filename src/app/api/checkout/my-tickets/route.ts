@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerFirestore } from '@/lib/firebase/server-firestore';
-import { checkoutEnabled, resolveGuestHash, readGuestToken } from '@/lib/checkout/guest-session';
+import { checkoutEnabled, getCheckoutOrigin, guestCookieName, resolveGuestHash, readGuestToken } from '@/lib/checkout/guest-session';
 
 export const runtime = 'nodejs';
 
@@ -46,4 +46,20 @@ export async function GET(request: NextRequest) {
   } catch {
     return NextResponse.json({ error: 'Não foi possível consultar seus bilhetes.' }, { status: 503, headers });
   }
+}
+
+export async function DELETE(request: NextRequest) {
+  if (!checkoutEnabled()) return NextResponse.json({}, { status: 503, headers });
+  const origin = getCheckoutOrigin(request);
+  if (!origin) return NextResponse.json({}, { status: 403, headers });
+
+  const response = new NextResponse(null, { status: 204, headers });
+  response.cookies.set(guestCookieName, '', {
+    httpOnly: true,
+    secure: origin.startsWith('https://') || process.env.VERCEL_ENV === 'production',
+    sameSite: 'lax',
+    path: '/api/checkout',
+    maxAge: 0,
+  });
+  return response;
 }

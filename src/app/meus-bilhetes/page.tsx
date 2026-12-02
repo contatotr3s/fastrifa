@@ -24,6 +24,7 @@ export default function MeusBilhetesPage() {
   const [recoveryCode, setRecoveryCode] = useState('');
   const [recoveryError, setRecoveryError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [sessionEnded, setSessionEnded] = useState(false);
 
   async function recover(action: 'issue' | 'redeem') {
     setBusy(true);
@@ -40,6 +41,7 @@ export default function MeusBilhetesPage() {
         const result = await response.json();
         setRecoveryCode(result.code);
       } else {
+        setSessionEnded(false);
         setInput('');
         setRecoveryCode('');
         setError(false);
@@ -48,6 +50,24 @@ export default function MeusBilhetesPage() {
       }
     } catch {
       setRecoveryError(action === 'issue' ? 'Não foi possível gerar o código.' : 'Código inválido, vencido ou já utilizado.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function endSession() {
+    if (!window.confirm('Já guardou seu código de recuperação? Para voltar a ver seus bilhetes após sair, você vai precisar dele.')) return;
+    setBusy(true);
+    setRecoveryError('');
+    try {
+      const response = await fetch('/api/checkout/my-tickets', { method: 'DELETE' });
+      if (!response.ok) throw new Error();
+      setOrders([]);
+      setInput('');
+      setRecoveryCode('');
+      setSessionEnded(true);
+    } catch {
+      setRecoveryError('Não foi possível encerrar a sessão. Tente novamente.');
     } finally {
       setBusy(false);
     }
@@ -76,7 +96,7 @@ export default function MeusBilhetesPage() {
         <h1 className="font-display text-3xl font-bold">Meus bilhetes</h1>
         {error ? <p role="alert">Não foi possível carregar seus bilhetes agora.</p>
           : orders === null ? <p role="status">Carregando seus bilhetes…</p>
-          : orders.length === 0 ? <p>Nenhuma reserva está vinculada à sessão deste navegador.</p>
+          : orders.length === 0 ? <p role="status">{sessionEnded ? 'Sessão encerrada. Use seu código de recuperação para voltar a ver seus bilhetes.' : 'Nenhuma reserva está vinculada à sessão deste navegador.'}</p>
           : <ul className="space-y-3">
               {orders.map((order) => (
                 <li key={order.id} className="fast-card rounded-2xl p-5">
@@ -92,6 +112,9 @@ export default function MeusBilhetesPage() {
               <p>Guarde um código de uso único para abrir os bilhetes em outro navegador. Gerar outro código invalida o anterior.</p>
               <button type="button" className="fast-btn-secondary min-h-11 rounded-full px-5 py-2 text-sm font-bold" disabled={busy} onClick={() => void recover('issue')}>
                 Gerar código de recuperação
+              </button>
+              <button type="button" className="fast-btn-secondary min-h-11 rounded-full px-5 py-2 text-sm font-bold" disabled={busy} onClick={() => void endSession()}>
+                Encerrar sessão
               </button>
               {recoveryCode && (
                 <output className="block select-all break-all font-mono text-sm" aria-label="Código de recuperação">{recoveryCode}</output>
