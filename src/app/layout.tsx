@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { AuthProvider } from "@/lib/firebase/auth-context";
-import { ThemeProvider, GLOBAL_THEME_STORAGE_KEY } from "@/lib/theme-context";
+import { ThemeProvider } from "@/lib/theme-context";
+import { GLOBAL_THEME_STORAGE_KEY } from "@/lib/theme-settings";
 import "./globals.css";
 
 const inter = Inter({

@@ -2,10 +2,9 @@
 
 import React, { createContext, useContext, useEffect, useMemo } from 'react';
 import { useAuth, MASTER_EMAIL } from './firebase/auth-context';
+import { GLOBAL_THEME_STORAGE_KEY } from './theme-settings';
 
 export type SystemTheme = 'blue' | 'green';
-
-export const GLOBAL_THEME_STORAGE_KEY = 'fastrifa_global_system_theme';
 export const DEFAULT_SYSTEM_THEME: SystemTheme = 'green';
 
 interface ThemeContextType {
