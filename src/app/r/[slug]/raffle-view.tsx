@@ -1454,7 +1454,7 @@ export default function RafflePublicView({
           </div>
 
           {/* Numbers Grid */}
-          <div id="numeros-da-sorte" tabIndex={-1} className="max-h-[420px] scroll-mt-4 overflow-y-auto pr-1">
+          <div id="numeros-da-sorte" tabIndex={-1} className={raffle.total_tickets > 200 ? 'max-h-[420px] overflow-y-auto pr-1' : undefined}>
             <div className="grid grid-cols-5 sm:grid-cols-10 md:grid-cols-10 gap-2 tabular-nums">
               {visibleNumbers.map((num) => {
                 const isWinner =
@@ -1549,10 +1549,21 @@ export default function RafflePublicView({
 
                   event.preventDefault();
                   const grid = document.getElementById('numeros-da-sorte');
+                  const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                    ? 'instant'
+                    : 'smooth';
+                  if (window.matchMedia('(width < 640px)').matches && grid) {
+                    const firstAvailable = grid.querySelector<HTMLButtonElement>('button:not(:disabled)');
+                    const target = firstAvailable ?? grid;
+                    target.focus({ preventScroll: true });
+                    target.scrollIntoView({ block: 'center', inline: 'nearest', behavior });
+                    return;
+                  }
+
                   const cardOffset = card.getBoundingClientRect().top - 8;
                   const buttonTop = event.currentTarget.getBoundingClientRect().top;
                   const gridBounds = grid?.getBoundingClientRect();
-                  // Em telas baixas, deixe as primeiras fileiras acessíveis acima do checkout.
+                  // Em janelas baixas, deixe as primeiras fileiras acima do botão flutuante.
                   const gridOffset = gridBounds
                     ? gridBounds.top + Math.min(gridBounds.height, 96) - buttonTop + 12
                     : cardOffset;
@@ -1560,7 +1571,7 @@ export default function RafflePublicView({
                   grid?.focus({ preventScroll: true });
                   window.scrollTo({
                     top: window.scrollY + Math.max(cardOffset, gridOffset),
-                    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+                    behavior,
                   });
                 }}
                 className="fast-btn-primary pointer-events-auto inline-flex min-h-11 items-center justify-center rounded-full px-5 py-2.5 text-center text-sm font-bold"
