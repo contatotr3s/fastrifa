@@ -12,9 +12,18 @@ import {
 const sliceColors = [
   { fill: '#D63838', text: '#FFFFFF' },
   { fill: '#F9B62C', text: '#0D1729' },
-  { fill: '#00844F', text: '#FFFFFF' },
   { fill: '#0758CD', text: '#FFFFFF' },
+  { fill: '#00844F', text: '#FFFFFF' },
 ];
+
+const [red, yellow, blue, green] = sliceColors;
+const palettes = {
+  2: [red, green],
+  3: [red, yellow, green],
+  4: sliceColors,
+  5: [red, yellow, { fill: '#00788E', text: '#FFFFFF' }, blue, green],
+  6: [red, { fill: '#A84A00', text: '#FFFFFF' }, yellow, { fill: '#00788E', text: '#FFFFFF' }, blue, green],
+};
 
 // Aproxima a perda de velocidade por arrasto e atrito do protótipo a 60 Hz.
 function spinProgress(progress: number) {
@@ -105,10 +114,13 @@ export default function DiscountRouletteModal({
   }, [isOpen]);
 
   const distribution = getRouletteSpinDistribution(safeOptions, minExclusivePercent);
-  const renderedSlices =
-    distribution.eligibleEntries.length > 0
-      ? distribution.eligibleEntries
-      : distribution.entries;
+  const sortedEntries = [...distribution.entries].sort((a, b) => a.percent - b.percent);
+  const palette = palettes[sortedEntries.length as keyof typeof palettes] ?? sliceColors;
+  const coloredEntries = sortedEntries.map((entry, rank) => ({ ...entry, color: palette[rank] }));
+  const renderedSlices = distribution.hasHigherOption
+    ? coloredEntries.filter((entry) => entry.eligible)
+    : coloredEntries;
+  const wonColor = coloredEntries.find((entry) => entry.percent === wonPercent)?.color;
   const sliceAngle = 360 / renderedSlices.length;
   const maxOption = distribution.maxOption;
   const isRespin = Boolean(
@@ -117,7 +129,7 @@ export default function DiscountRouletteModal({
 
   const setHubColor = (angle: number) => {
     const index = Math.floor(((360 - angle % 360) % 360) / sliceAngle);
-    const fill = sliceColors[index % sliceColors.length].fill;
+    const fill = renderedSlices[index % renderedSlices.length].color.fill;
     if (hub.current?.style.getPropertyValue('--wheel-halo') !== fill) {
       hub.current?.style.setProperty('--wheel-halo', fill);
     }
@@ -166,7 +178,7 @@ export default function DiscountRouletteModal({
     if (isSpinning || wonPercent) return;
 
     const id = ++spinId.current;
-    const startRotation = rotation + (idle.current?.effect?.getComputedTiming().progress ?? 0) * 360;
+    let startRotation = rotation + (idle.current?.effect?.getComputedTiming().progress ?? 0) * 360;
     idle.current?.cancel();
     setRotation(startRotation);
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -197,23 +209,61 @@ export default function DiscountRouletteModal({
     }
     setSpinError(null);
     setIsSpinning(true);
+    const initialAngle = startRotation;
+    const pending = reduceMotion ? undefined : wheel.current?.animate?.(
+      [{ transform: 'rotate(' + initialAngle + 'deg)' }, { transform: 'rotate(' + (initialAngle + 360) + 'deg)' }],
+      { duration: 330, iterations: Infinity },
+    );
+    if (pending) animation.current = pending;
+
+    const pendingAngle = () => initialAngle + (pending?.effect?.getComputedTiming().progress ?? 0) * 360;
+    let readAngle = pendingAngle;
+    let lastSlice = Math.floor(initialAngle / sliceAngle);
+    let lastTick = -Infinity;
+    let frame = 0;
+    function tick(now: number) {
+      if (spinId.current !== id || animation.current?.playState !== 'running') return;
+      const angle = readAngle();
+      const slice = Math.floor(angle / sliceAngle);
+      if (slice !== lastSlice && now - lastTick >= 38) {
+        const volume = Math.min(0.30, Math.max(0.08, (now - lastTick) * 0.003));
+        if (!playClip('tick', volume)) {
+          playTone(audio.current, 430, 0.046, 0, 0.038);
+          playTone(audio.current, 810, 0.025, 0, 0.017);
+        }
+        lastTick = now;
+      }
+      if (slice !== lastSlice) setHubColor(angle);
+      lastSlice = slice;
+      frame = requestAnimationFrame(tick);
+    }
+    if (pending) frame = requestAnimationFrame(tick);
+
+    function stopWithError(message: string) {
+      const angle = pendingAngle();
+      pending?.cancel();
+      cancelAnimationFrame(frame);
+      setRotation(angle);
+      setSpinError(message);
+      setIsSpinning(false);
+    }
+
     let picked;
     try {
       picked = requestSpin ? await requestSpin() : pickWeightedRouletteSlice(safeOptions, minExclusivePercent);
     } catch (error) {
       if (spinId.current !== id) return;
-      setSpinError(error instanceof Error ? error.message : 'Não foi possível girar a roleta.');
-      setIsSpinning(false);
+      stopWithError(error instanceof Error ? error.message : 'Não foi possível girar a roleta.');
       return;
     }
     if (spinId.current !== id) return;
     const visualIndex = picked ? renderedSlices.findIndex((entry) => entry.index === picked.index) : -1;
     if (!picked || visualIndex < 0) {
-      setSpinError('Atualize a campanha para consultar os descontos disponíveis.');
-      setIsSpinning(false);
+      stopWithError('Atualize a campanha para consultar os descontos disponíveis.');
       return;
     }
 
+    startRotation = pendingAngle();
     const chosenPercent = picked.percent;
     // Ponteiro está no topo (0 deg). Fatia i ocupa [i*sliceAngle, (i+1)*sliceAngle] a partir do topo em sentido horário.
     // Para alinhar o centro da fatia i com 0 deg após girar: rot = 360 - (i + 0.5) * sliceAngle
@@ -232,25 +282,11 @@ export default function DiscountRouletteModal({
         { duration: 5600, fill: 'forwards' },
       );
       animation.current = running;
-      let lastSlice = Math.floor(startRotation / sliceAngle);
-      let lastTick = -Infinity;
-      let frame = requestAnimationFrame(function tick(now) {
-        if (running.playState !== 'running') return;
+      readAngle = () => {
         const progress = running.effect?.getComputedTiming().progress ?? 0;
-        const angle = startRotation + (finalRotation - startRotation) * spinProgress(progress);
-        const slice = Math.floor(angle / sliceAngle);
-        if (slice !== lastSlice && now - lastTick >= 38) {
-          const volume = Math.min(0.30, Math.max(0.08, (now - lastTick) * 0.003));
-          if (!playClip('tick', volume)) {
-            playTone(audio.current, 430, 0.046, 0, 0.038);
-            playTone(audio.current, 810, 0.025, 0, 0.017);
-          }
-          lastTick = now;
-        }
-        if (slice !== lastSlice) setHubColor(angle);
-        lastSlice = slice;
-        frame = requestAnimationFrame(tick);
-      });
+        return startRotation + (finalRotation - startRotation) * spinProgress(progress);
+      };
+      if (!pending) frame = requestAnimationFrame(tick);
       try {
         await running.finished;
       } catch {
@@ -332,9 +368,9 @@ export default function DiscountRouletteModal({
               <h3 aria-live="polite" className="font-display text-xl font-bold leading-snug tracking-[-0.03em] text-[#0D1729]">
                 <strong className="font-black">Parabéns!</strong>{' '}Você ganhou{' '}
                 <strong className="fast-glass-pill discount-roulette-prize inline-block rounded-lg px-1.5 py-0.5 font-black"
-                  style={winningSlice === null ? undefined : {
-                    background: sliceColors[winningSlice % sliceColors.length].fill,
-                    color: sliceColors[winningSlice % sliceColors.length].text,
+                  style={wonColor && {
+                    background: wonColor.fill,
+                    color: wonColor.text,
                   }}>{wonPercent}%</strong>{' '}de desconto!
               </h3>
             </>
@@ -365,14 +401,14 @@ export default function DiscountRouletteModal({
                   cx={cx}
                   cy={cy}
                   r={r}
-                  fill={sliceColors[1].fill}
+                  fill={renderedSlices[0].color.fill}
                   stroke="#FFFFFF"
                   strokeWidth="2.5"
                 />
                 <text
                   x={cx}
                   y={cy - r * 0.52}
-                  fill={sliceColors[1].text}
+                  fill={renderedSlices[0].color.text}
                   fontSize="20"
                   fontWeight="800"
                   textAnchor="middle"
@@ -398,7 +434,7 @@ export default function DiscountRouletteModal({
 
                 const midAngle = startAngle + sliceAngle / 2;
                 const labelPos = polarToCartesian(midAngle, r * 0.64);
-                const { fill: fillColor, text: textColor } = sliceColors[idx % sliceColors.length];
+                const { fill: fillColor, text: textColor } = entry.color;
 
                 return (
                   <g key={entry.index}
