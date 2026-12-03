@@ -3,6 +3,7 @@ import { privateCheckoutPreview, subscribeToPublicAvailability } from '@/lib/che
 
 import { useState, useMemo, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import PixIcon from '@/components/pix-icon';
 import confetti from 'canvas-confetti';
 import QRCode from 'qrcode';
 import {
@@ -96,19 +97,6 @@ import type { Raffle, OccupiedTicket, Order } from '@/types/database.types';
 interface RafflePublicViewProps {
   raffle: Raffle;
   initialOccupiedTickets: OccupiedTicket[];
-}
-
-function PixIcon({ className = 'w-4 h-4' }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className={className}
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M17.074 3.326a3.83 3.83 0 0 0-5.42 0L9.43 5.55a.77.77 0 0 0 0 1.085l2.946 2.946a.767.767 0 0 0 1.085 0l2.73-2.73a1.536 1.536 0 0 1 2.172 0 1.536 1.536 0 0 1 0 2.172l-2.73 2.73a.767.767 0 0 0 0 1.085l2.946 2.946a.767.767 0 0 0 1.085 0l2.224-2.224a3.83 3.83 0 0 0 0-5.42L17.074 3.326zM6.926 3.326a3.83 3.83 0 0 0-5.42 0 3.83 3.83 0 0 0 0 5.42l2.224 2.224a.767.767 0 0 0 1.085 0l2.946-2.946a.767.767 0 0 0 0-1.085l-2.73-2.73a1.536 1.536 0 0 1 0-2.172 1.536 1.536 0 0 1 2.172 0l2.73 2.73a.767.767 0 0 0 1.085 0l2.946-2.946a.767.767 0 0 0 0-1.085L6.926 3.326zm-3.6 10.748a3.83 3.83 0 0 0-3.326 3.852 3.83 3.83 0 0 0 1.102 2.748l4.814 4.814a3.83 3.83 0 0 0 5.42 0l2.224-2.224a.767.767 0 0 0 0-1.085l-2.946-2.946a.767.767 0 0 0-1.085 0l-2.73 2.73a1.536 1.536 0 0 1-2.172 0 1.536 1.536 0 0 1 0-2.172l2.73-2.73a.767.767 0 0 0 0-1.085l-2.946-2.946a.767.767 0 0 0-1.085 0L3.326 14.074zm13.748 0a.767.767 0 0 0-1.085 0l-2.946 2.946a.767.767 0 0 0 0 1.085l2.73 2.73a1.536 1.536 0 0 1 0 2.172 1.536 1.536 0 0 1-2.172 0l-2.73-2.73a.767.767 0 0 0-1.085 0l-2.946 2.946a.767.767 0 0 0 0 1.085l2.224 2.224a3.83 3.83 0 0 0 5.42 0l4.814-4.814a3.83 3.83 0 0 0 0-5.42l-2.224-2.224z" />
-    </svg>
-  );
 }
 
 export default function RafflePublicView({
@@ -1546,8 +1534,9 @@ export default function RafflePublicView({
         </footer>
       </main>
 
-      {/* Floating Bottom Capsule (Active when tickets are selected) */}
-      {raffle.status === 'active' && selectedTickets.length > 0 && (() => {
+      {/* Checkout flutuante da campanha ativa */}
+      {raffle.status === 'active' && (() => {
+        const hasSelectedTickets = selectedTickets.length > 0;
         const rouletteMaxPct = Math.max(...(normalizedDiscount.roulette_options || [20]));
         const feedbackPill = quickPickFeedback ? (
           <div
@@ -1663,7 +1652,7 @@ export default function RafflePublicView({
           ) : null
         ) : null;
 
-        const centerCheckoutSlot = feedbackPill || discountPill;
+        const centerCheckoutSlot = feedbackPill || (hasSelectedTickets ? discountPill : null);
 
         return (
           <div className="fixed bottom-3 sm:bottom-4 inset-x-3 sm:inset-x-4 z-40 pointer-events-none flex justify-center animate-in slide-in-from-bottom-4 duration-200">
@@ -1695,14 +1684,16 @@ export default function RafflePublicView({
                         -{pricing.discountPercent}% OFF
                       </span>
                     )}
-                    <button
-                      type="button"
-                      id="checkout-clear-btn"
-                      onClick={clearSelection}
-                      className="text-[11px] sm:text-xs font-bold text-[#BE123C] hover:underline cursor-pointer flex-shrink-0"
-                    >
-                      Limpar
-                    </button>
+                    {hasSelectedTickets && (
+                      <button
+                        type="button"
+                        id="checkout-clear-btn"
+                        onClick={clearSelection}
+                        className="text-[11px] sm:text-xs font-bold text-[#BE123C] hover:underline cursor-pointer flex-shrink-0"
+                      >
+                        Limpar
+                      </button>
+                    )}
                   </div>
                   <div className="flex items-baseline gap-1.5 flex-nowrap whitespace-nowrap">
                     {pricing.discountPercent > 0 && (
@@ -1723,7 +1714,7 @@ export default function RafflePublicView({
                 )}
 
                 <div className="flex items-center shrink-0">
-                  {pricing.canSpinRoulette ? (
+                  {hasSelectedTickets && pricing.canSpinRoulette ? (
                     <button
                       type="button"
                       onClick={() => setShowDiscountRoulette(true)}
@@ -1736,15 +1727,16 @@ export default function RafflePublicView({
                     <button
                       type="button"
                       id="checkout-reserve-btn"
+                      disabled={!hasSelectedTickets}
                       onClick={() => {
                         setBuyerFieldErrors({});
                         setOrderError(null);
                         setIsCheckoutOpen(true);
                       }}
-                      className="fast-btn-primary px-3.5 sm:px-6 py-2.5 sm:py-3.5 font-bold rounded-full flex items-center gap-1.5 sm:gap-2 text-xs sm:text-base active:scale-95 transition cursor-pointer flex-shrink-0 whitespace-nowrap shadow-sm"
+                      className="fast-btn-primary px-3.5 sm:px-6 py-2.5 sm:py-3.5 font-bold rounded-full flex items-center gap-1.5 sm:gap-2 text-xs sm:text-base active:scale-95 transition cursor-pointer flex-shrink-0 whitespace-nowrap shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <ShoppingCart className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                      <span>Reservar Agora</span>
+                      <span>{hasSelectedTickets ? 'Reservar Agora' : 'Escolha suas cotas'}</span>
                     </button>
                   )}
                 </div>
@@ -2067,7 +2059,7 @@ export default function RafflePublicView({
                     </>
                   ) : (
                     <>
-                      <PixIcon className="w-4 h-4" />
+                      <PixIcon className="size-4 shrink-0" />
                       <span>Confirmar e Gerar PIX</span>
                     </>
                   )}
@@ -2250,7 +2242,7 @@ export default function RafflePublicView({
         totalTickets={raffle.total_tickets}
         progressPercent={progressPercent}
         brandColor={raffle.brand_color}
-        hasCheckoutBar={selectedTickets.length > 0}
+        hasCheckoutBar={raffle.status === 'active'}
         isSuppressed={
           raffle.status !== 'active' ||
           isCheckoutOpen ||
