@@ -1454,7 +1454,7 @@ export default function RafflePublicView({
           </div>
 
           {/* Numbers Grid */}
-          <div className="max-h-[420px] overflow-y-auto pr-1">
+          <div id="numeros-da-sorte" tabIndex={-1} className="max-h-[420px] scroll-mt-4 overflow-y-auto pr-1">
             <div className="grid grid-cols-5 sm:grid-cols-10 md:grid-cols-10 gap-2 tabular-nums">
               {visibleNumbers.map((num) => {
                 const isWinner =
@@ -1652,7 +1652,14 @@ export default function RafflePublicView({
           ) : null
         ) : null;
 
-        const centerCheckoutSlot = feedbackPill || (hasSelectedTickets ? discountPill : null);
+        const centerCheckoutSlot = hasSelectedTickets ? feedbackPill || discountPill : (
+          <a
+            href="#numeros-da-sorte"
+            className="fast-btn-secondary inline-flex items-center justify-center px-4 py-2 text-center text-xs font-bold sm:text-sm"
+          >
+            Clique para escolher seus números da sorte
+          </a>
+        );
 
         return (
           <div className="fixed bottom-3 sm:bottom-4 inset-x-3 sm:inset-x-4 z-40 pointer-events-none flex justify-center animate-in slide-in-from-bottom-4 duration-200">
