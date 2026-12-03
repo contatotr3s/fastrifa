@@ -1258,7 +1258,7 @@ export default function RafflePublicView({
         </section>
 
         {/* Ticket Selector Section */}
-        <section className="fast-card rounded-[32px] p-5 sm:p-8 space-y-6 relative z-10">
+        <section id="card-numeros-da-sorte" className="fast-card rounded-[32px] p-5 sm:p-8 space-y-6 relative z-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="min-w-0 flex-1 basis-[220px]">
               <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0869F5] tracking-[-0.04em]">
@@ -1654,7 +1654,23 @@ export default function RafflePublicView({
 
         const centerCheckoutSlot = hasSelectedTickets ? feedbackPill || discountPill : (
           <a
-            href="#numeros-da-sorte"
+            href="#card-numeros-da-sorte"
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+              const card = document.getElementById('card-numeros-da-sorte');
+              const checkout = document.getElementById('checkout-floating-bar');
+              if (!card || !checkout) return;
+
+              event.preventDefault();
+              const cardBottom = card.getBoundingClientRect().bottom;
+              const checkoutTop = checkout.getBoundingClientRect().top;
+              document.getElementById('numeros-da-sorte')?.focus({ preventScroll: true });
+              window.scrollTo({
+                top: window.scrollY + cardBottom - checkoutTop + 12,
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+              });
+            }}
             className="fast-btn-secondary inline-flex items-center justify-center rounded-full px-4 py-2 text-center text-xs font-bold sm:text-sm"
           >
             Clique para escolher seus números da sorte
