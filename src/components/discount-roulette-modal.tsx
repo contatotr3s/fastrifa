@@ -1,12 +1,44 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
+import './discount-roulette-halo.css';
 import { Dices, X, CheckCircle2 } from 'lucide-react';
 import {
   getRouletteSpinDistribution,
   pickWeightedRouletteSlice,
 } from '@/lib/discounts';
+
+const sliceColors = [
+  { fill: '#D63838', text: '#FFFFFF' },
+  { fill: '#F9B62C', text: '#0D1729' },
+  { fill: '#00844F', text: '#FFFFFF' },
+  { fill: '#0758CD', text: '#FFFFFF' },
+];
+
+// Aproxima a perda de velocidade por arrasto e atrito do protótipo a 60 Hz.
+function spinProgress(progress: number) {
+  const drag = -Math.log(0.996) * 60 * 5.6;
+  const travel = (t: number) => -Math.expm1(-drag * t) / drag - t * Math.exp(-drag);
+  return travel(progress) / travel(1);
+}
+
+function playTone(audio: AudioContext | null, frequency: number, length: number, delay = 0, volume = 0.08) {
+  if (audio?.state !== 'running') return;
+  const start = audio.currentTime + delay;
+  const oscillator = audio.createOscillator();
+  const gain = audio.createGain();
+  oscillator.type = 'triangle';
+  oscillator.frequency.value = frequency;
+  gain.gain.setValueAtTime(0.001, start);
+  gain.gain.exponentialRampToValueAtTime(volume, start + 0.006);
+  gain.gain.exponentialRampToValueAtTime(0.001, start + length);
+  oscillator.connect(gain);
+  gain.connect(audio.destination);
+  oscillator.start(start);
+  oscillator.stop(start + length);
+  oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
+}
 
 interface DiscountRouletteModalProps {
   isOpen: boolean;
@@ -39,14 +71,35 @@ export default function DiscountRouletteModal({
   const [rotation, setRotation] = useState(0);
   const [wonPercent, setWonPercent] = useState<number | null>(alreadyWonPercent || null);
 
+  const wheel = useRef<SVGSVGElement>(null);
+  const hub = useRef<HTMLDivElement>(null);
+  const ripple = useRef<HTMLSpanElement>(null);
+  const idle = useRef<Animation | null>(null);
+  const landingTimer = useRef<number | null>(null);
+  const [winningSlice, setWinningSlice] = useState<number | null>(null);
+  const animation = useRef<Animation | null>(null);
+  const audio = useRef<AudioContext | null>(null);
+  const audioClips = useRef<Partial<Record<'tick' | 'win', AudioBuffer>>>({});
+  const spinId = useRef(0);
+
+  useEffect(() => () => {
+    spinId.current++;
+    animation.current?.cancel();
+    animation.current = null;
+    if (landingTimer.current !== null) window.clearTimeout(landingTimer.current);
+    void audio.current?.close().catch(() => {});
+    audio.current = null;
+    audioClips.current = {};
+  }, [isOpen]);
+
   useEffect(() => {
     if (isOpen) {
-      setWonPercent(alreadyWonPercent || null);
+      setWonPercent(alreadyWonPercent ?? null);
       setIsSpinning(false);
+      setSpinError(null);
+      setWinningSlice(null);
     }
   }, [isOpen, alreadyWonPercent]);
-
-  if (!isOpen) return null;
 
   const distribution = getRouletteSpinDistribution(safeOptions, minExclusivePercent);
   const renderedSlices =
@@ -59,19 +112,98 @@ export default function DiscountRouletteModal({
     minExclusivePercent && minExclusivePercent > 0 && distribution.minEligiblePercent
   );
 
+  const setHubColor = (angle: number) => {
+    const index = Math.floor(((360 - angle % 360) % 360) / sliceAngle);
+    const fill = sliceColors[index % sliceColors.length].fill;
+    if (hub.current?.style.getPropertyValue('--wheel-halo') !== fill) {
+      hub.current?.style.setProperty('--wheel-halo', fill);
+    }
+  };
+
+  useEffect(() => {
+    if (!isOpen || isSpinning || wonPercent !== null || alreadyWonPercent ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const motion = wheel.current?.animate?.(
+      [{ transform: 'rotate(' + rotation + 'deg)' }, { transform: 'rotate(' + (rotation + 360) + 'deg)' }],
+      { duration: 30000, iterations: Infinity },
+    );
+    idle.current = motion ?? null;
+    if (!motion) return;
+    let colorIndex = 0;
+    hub.current?.style.setProperty('--wheel-halo', sliceColors[colorIndex].fill);
+    const colorTimer = window.setInterval(() => {
+      colorIndex = (colorIndex + 1) % sliceColors.length;
+      hub.current?.style.setProperty('--wheel-halo', sliceColors[colorIndex].fill);
+    }, 2000);
+    return () => {
+      window.clearInterval(colorTimer);
+      motion?.cancel();
+      idle.current = null;
+    };
+  }, [isOpen, isSpinning, wonPercent, alreadyWonPercent, rotation, sliceAngle]);
+
+  if (!isOpen) return null;
+
+  function playClip(name: 'tick' | 'win', volume: number) {
+    const context = audio.current;
+    const buffer = audioClips.current[name];
+    if (context?.state !== 'running' || !buffer) return false;
+    const source = context.createBufferSource();
+    const gain = context.createGain();
+    source.buffer = buffer;
+    gain.gain.value = volume;
+    source.connect(gain);
+    gain.connect(context.destination);
+    source.onended = () => { source.disconnect(); gain.disconnect(); };
+    source.start();
+    return true;
+  }
+
   async function handleSpin() {
     if (isSpinning || wonPercent) return;
 
+    const id = ++spinId.current;
+    const startRotation = rotation + (idle.current?.effect?.getComputedTiming().progress ?? 0) * 360;
+    idle.current?.cancel();
+    setRotation(startRotation);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion) {
+      ripple.current?.animate?.(
+        [{ transform: 'scale(0.35)', opacity: 0.45 }, { transform: 'scale(1.65)', opacity: 0 }],
+        { duration: 480, easing: 'ease-out' },
+      );
+    }
+    try {
+      if (!audio.current) {
+        const context = new AudioContext();
+        audio.current = context;
+        for (const [name, file] of [['tick', 'wooden-clack'], ['win', 'winning2']] as const) {
+          void fetch('/sounds/discount-roulette/' + file + '.mp3')
+            .then((response) => {
+              if (!response.ok) throw new Error('Som indisponível');
+              return response.arrayBuffer();
+            })
+            .then((bytes) => context.decodeAudioData(bytes))
+            .then((buffer) => { if (audio.current === context) audioClips.current[name] = buffer; })
+            .catch(() => {});
+        }
+      }
+      void audio.current.resume().catch(() => {});
+    } catch {
+      // O giro continua em navegadores que desativam áudio.
+    }
     setSpinError(null);
     setIsSpinning(true);
     let picked;
     try {
       picked = requestSpin ? await requestSpin() : pickWeightedRouletteSlice(safeOptions, minExclusivePercent);
     } catch (error) {
+      if (spinId.current !== id) return;
       setSpinError(error instanceof Error ? error.message : 'Não foi possível girar a roleta.');
       setIsSpinning(false);
       return;
     }
+    if (spinId.current !== id) return;
     const visualIndex = picked ? renderedSlices.findIndex((entry) => entry.index === picked.index) : -1;
     if (!picked || visualIndex < 0) {
       setSpinError('Atualize a campanha para consultar os descontos disponíveis.');
@@ -85,26 +217,75 @@ export default function DiscountRouletteModal({
     const centerAngle =
       renderedSlices.length === 1 ? 0 : (visualIndex + 0.5) * sliceAngle;
     const targetMod = (360 - centerAngle + 360) % 360;
-    const baseTurns = 360 * 5;
-    const finalRotation = rotation - (rotation % 360) + baseTurns + targetMod;
+    const forwardDelta = (targetMod - (startRotation % 360) + 360) % 360;
+    const finalRotation = startRotation + 360 * 8 + forwardDelta;
+    animation.current?.cancel();
 
+    if (!reduceMotion && wheel.current?.animate) {
+      const running = wheel.current.animate(
+        Array.from({ length: 33 }, (_, index) => ({
+          transform: 'rotate(' + (startRotation + (finalRotation - startRotation) * spinProgress(index / 32)) + 'deg)',
+        })),
+        { duration: 5600, fill: 'forwards' },
+      );
+      animation.current = running;
+      let lastSlice = Math.floor(startRotation / sliceAngle);
+      let lastTick = -Infinity;
+      let frame = requestAnimationFrame(function tick(now) {
+        if (running.playState !== 'running') return;
+        const progress = running.effect?.getComputedTiming().progress ?? 0;
+        const angle = startRotation + (finalRotation - startRotation) * spinProgress(progress);
+        const slice = Math.floor(angle / sliceAngle);
+        if (slice !== lastSlice && now - lastTick >= 38) {
+          const volume = Math.min(0.30, Math.max(0.08, (now - lastTick) * 0.003));
+          if (!playClip('tick', volume)) {
+            playTone(audio.current, 430, 0.046, 0, 0.038);
+            playTone(audio.current, 810, 0.025, 0, 0.017);
+          }
+          lastTick = now;
+        }
+        if (slice !== lastSlice) setHubColor(angle);
+        lastSlice = slice;
+        frame = requestAnimationFrame(tick);
+      });
+      try {
+        await running.finished;
+      } catch {
+        return;
+      } finally {
+        cancelAnimationFrame(frame);
+      }
+    }
+    if (spinId.current !== id) return;
     setRotation(finalRotation);
-
-    window.setTimeout(() => {
-      setIsSpinning(false);
-      setWonPercent(chosenPercent);
-      onWin(chosenPercent);
+    setHubColor(finalRotation);
+    setWinningSlice(visualIndex);
+    if (!reduceMotion) {
+      await new Promise<void>((resolve) => {
+        landingTimer.current = window.setTimeout(resolve, 650);
+      });
+    }
+    if (spinId.current !== id) return;
+    landingTimer.current = null;
+    if (!playClip('win', 0.34)) {
+      playTone(audio.current, 523.25, 0.22);
+      playTone(audio.current, 659.25, 0.23, 0.09);
+      playTone(audio.current, 783.99, 0.35, 0.18);
+      playTone(audio.current, 1046.5, 0.38, 0.28, 0.065);
+    }
+    setIsSpinning(false);
+    setWonPercent(chosenPercent);
+    onWin(chosenPercent);
+    if (!reduceMotion) {
       try {
         confetti({
           particleCount: 70,
           spread: 65,
           origin: { y: 0.6 },
-          colors: isGreen
-            ? ['#00A868', '#10B981', '#F59E0B', '#FFFFFF']
-            : ['#0869F5', '#529BFF', '#F59E0B', '#FFFFFF'],
+          colors: sliceColors.map(({ fill }) => fill),
         });
       } catch {}
-    }, 3400);
+    }
   }
 
   // Gera os caminhos SVG das fatias
@@ -122,7 +303,7 @@ export default function DiscountRouletteModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-[#0D1729]/60 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto animate-in fade-in duration-150">
-      <div className="fast-card rounded-[28px] max-w-md w-full p-5 sm:p-7 space-y-5 text-center relative my-auto border border-[#D9E5F7] shadow-2xl">
+      <div className="fast-card rounded-[28px] max-w-md w-full p-5 sm:p-7 space-y-4 text-center relative my-auto border border-[#D9E5F7] shadow-2xl">
         {spinError && <p role="alert" className="text-sm text-red-700">{spinError}</p>}
         <button
           type="button"
@@ -134,67 +315,61 @@ export default function DiscountRouletteModal({
           <X className="w-5 h-5" />
         </button>
 
-        <div className="space-y-1.5 pt-2 px-8 sm:px-6">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF8EB] border border-[#F5D08A] text-[#9A6700] text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
-            <Dices className="w-3.5 h-3.5 shrink-0" />
-            <span>
+        <div className="space-y-2 pt-1">
+          <div className="mx-7 inline-flex max-w-[calc(100%-3.5rem)] items-center justify-center gap-2 rounded-[14px] border border-[#F5D08A] bg-gradient-to-r from-[#FFF8EB] via-[#FEF3C7] to-[#FFFBEB] px-3 py-1.5 text-[13px] font-bold text-[#92400E]">
+            <Dices aria-hidden="true" className="size-4 shrink-0 text-[#D97706]" />
+            <span className="leading-snug motion-safe:animate-pulse">
               {isRespin
-                ? `Novo Giro Liberado • De ${distribution.minEligiblePercent}% a ${maxOption}% OFF`
-                : `Roleta da Sorte • Desconto Promocional${spinRound > 1 ? ` (${spinRound}º Giro)` : ''}`}
+                ? 'Novo Giro Liberado • De ' + distribution.minEligiblePercent + '% a ' + maxOption + '% OFF'
+                : 'Roleta da Sorte • Desconto Promocional' + (spinRound > 1 ? ' (' + spinRound + 'º Giro)' : '')}
             </span>
-          </span>
-          <h3 className="font-display font-bold text-2xl text-[#0D1729] tracking-[-0.03em]">
-            {wonPercent ? `Você ganhou ${wonPercent}% OFF!` : 'Gire e ganhe seu desconto!'}
-          </h3>
-          <p className="text-xs text-[#475872] leading-relaxed">
-            {wonPercent
-              ? `Desconto aplicado! Você pode adicionar mais números mantendo os ${wonPercent}% OFF.`
-              : isRespin
-                ? `Compra anterior confirmada! Agora você concorre apenas entre ${distribution.minEligiblePercent}% e ${maxOption}% OFF.`
-                : 'O desconto vale para todas as cotas selecionadas — você pode adicionar mais números mantendo o desconto.'}
-          </p>
-          {wonPercent ? (
-            <p className="text-[11px] font-semibold text-[#065F46] bg-[#E8F7F0] border border-[#B9E7D2] rounded-full px-3 py-1 inline-block">
-              {wonPercent < maxOption
-                ? `Ao concluir e pagar esta compra, você libera um novo giro para tentar até ${maxOption}% OFF!`
-                : `Você conquistou o desconto máximo desta campanha (${maxOption}% OFF)!`}
-            </p>
-          ) : null}
+          </div>
+          {wonPercent !== null ? (
+            <>
+              <h3 aria-live="polite" className="font-display text-xl font-bold leading-snug tracking-[-0.03em] text-[#0D1729]">
+                <strong className="font-black">Parabéns!</strong>{' '}Você ganhou{' '}
+                <strong className="fast-glass-pill discount-roulette-prize inline-block rounded-lg px-1.5 py-0.5 font-black"
+                  style={winningSlice === null ? undefined : {
+                    background: sliceColors[winningSlice % sliceColors.length].fill,
+                    color: sliceColors[winningSlice % sliceColors.length].text,
+                  }}>{wonPercent}%</strong>{' '}de desconto!
+              </h3>
+            </>
+          ) : (
+            <>
+              <h3 className="font-display text-2xl font-bold tracking-[-0.03em] text-[#0D1729]">Gire e ganhe seu desconto!</h3>
+              <p className="px-3 text-xs leading-relaxed text-[#475872]">
+                {isRespin
+                  ? 'Compra anterior confirmada! Agora você concorre apenas entre ' + distribution.minEligiblePercent + '% e ' + maxOption + '% OFF.'
+                  : 'O desconto vale para todas as cotas selecionadas — você pode adicionar mais números mantendo o desconto.'}
+              </p>
+            </>
+          )}
         </div>
 
         {/* Roda SVG + Ponteiro */}
-        <div className="relative mx-auto w-[250px] h-[250px] sm:w-[280px] sm:h-[280px] flex items-center justify-center pointer-events-none select-none">
-          {/* Ponteiro fixo no topo */}
-          <div
-            aria-hidden="true"
-            className="absolute -top-2 left-1/2 -translate-x-1/2 z-20 w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[20px] border-t-[#0D1729] drop-shadow-md"
-          />
-
+        <div className="relative mx-auto flex aspect-square w-full max-w-[320px] select-none items-center justify-center">
           <svg
+            ref={wheel}
             viewBox="0 0 280 280"
-            className="w-full h-full drop-shadow-[0_14px_30px_rgba(13,23,41,0.16)]"
-            style={{
-              transform: `rotate(${rotation}deg)`,
-              transition: isSpinning
-                ? 'transform 3.4s cubic-bezier(0.16, 1, 0.3, 1)'
-                : 'none',
-            }}
+            className="h-full w-full"
+            style={{ transform: 'rotate(' + rotation + 'deg)' }}
           >
-            <circle cx={cx} cy={cy} r={r + 4} fill="#FFFFFF" stroke="#D9E5F7" strokeWidth="4" />
+            <circle cx={cx} cy={cy} r={r + 2} fill="#F5FAF8" stroke="#D9E5F7" strokeWidth="1.5" />
             {renderedSlices.length === 1 ? (
               <g key={`single-${renderedSlices[0].percent}`}>
                 <circle
                   cx={cx}
                   cy={cy}
                   r={r}
-                  fill="#F59E0B"
+                  fill={sliceColors[1].fill}
                   stroke="#FFFFFF"
                   strokeWidth="2.5"
                 />
                 <text
                   x={cx}
                   y={cy - r * 0.52}
-                  fill="#FFFFFF"
+                  fill={sliceColors[1].text}
                   fontSize="20"
                   fontWeight="800"
                   textAnchor="middle"
@@ -219,28 +394,19 @@ export default function DiscountRouletteModal({
                 ].join(' ');
 
                 const midAngle = startAngle + sliceAngle / 2;
-                const labelPos = polarToCartesian(midAngle, r * 0.63);
-                const isTopPrize = pct === maxOption;
-                const fillColor = isTopPrize
-                  ? '#F59E0B'
-                  : idx % 2 === 0
-                    ? isGreen
-                      ? '#00A868'
-                      : '#0869F5'
-                    : isGreen
-                      ? '#E8F7F0'
-                      : '#EDF5FF';
-                const textColor =
-                  isTopPrize || idx % 2 === 0 ? '#FFFFFF' : '#0D1729';
+                const labelPos = polarToCartesian(midAngle, r * 0.64);
+                const { fill: fillColor, text: textColor } = sliceColors[idx % sliceColors.length];
 
                 return (
-                  <g key={`${entry.index}-${pct}`}>
-                    <path d={d} fill={fillColor} stroke="#FFFFFF" strokeWidth="2.5" />
+                  <g key={entry.index}
+                    className="transition-opacity duration-300 motion-reduce:transition-none"
+                    opacity={winningSlice === null || winningSlice === idx ? 1 : 0.28}>
+                    <path d={d} fill={fillColor} />
                     <text
                       x={labelPos.x}
                       y={labelPos.y}
                       fill={textColor}
-                      fontSize="16"
+                      fontSize={renderedSlices.length > 4 ? 20 : 26}
                       fontWeight="800"
                       textAnchor="middle"
                       dominantBaseline="middle"
@@ -252,9 +418,19 @@ export default function DiscountRouletteModal({
                 );
               })
             )}
-            <circle cx={cx} cy={cy} r="22" fill="#FFFFFF" stroke="#D9E5F7" strokeWidth="3" />
-            <circle cx={cx} cy={cy} r="10" fill={isGreen ? '#00A868' : '#0869F5'} />
           </svg>
+          <div ref={hub} className="absolute grid size-12 place-items-center sm:size-14">
+            <span aria-hidden="true"
+              className="discount-roulette-halo" />
+            <span ref={ripple} aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-full bg-[#14213A] opacity-0" />
+            <button type="button" onClick={handleSpin} disabled={isSpinning || wonPercent !== null}
+              aria-label={isSpinning ? 'Girando a roleta' : 'Girar roleta de desconto'}
+              className="fast-btn-primary discount-roulette-spin-button group relative z-10 grid size-full touch-manipulation place-items-center rounded-full text-[11px] font-black tracking-wide">
+              <span aria-hidden="true" className="absolute inset-[3px] -rotate-45 rounded-[50%_0_50%_50%] bg-[#14213A] transition-transform group-active:scale-95 motion-reduce:transition-none" />
+              <span className="relative">GIRAR</span>
+            </button>
+          </div>
         </div>
 
         {/* Botão de Ação */}
@@ -262,22 +438,12 @@ export default function DiscountRouletteModal({
           <button
             type="button"
             onClick={onClose}
-            className="relative z-10 fast-btn-primary w-full py-3.5 rounded-[18px] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
+            className="relative z-10 fast-btn-primary w-full py-3.5 rounded-full text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
           >
             <CheckCircle2 className="w-4 h-4" />
             <span>Aplicar Desconto de {wonPercent}% OFF</span>
           </button>
-        ) : (
-          <button
-            type="button"
-            onClick={handleSpin}
-            disabled={isSpinning}
-            className="relative z-10 fast-btn-primary w-full py-3.5 rounded-[18px] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
-          >
-            <Dices className="w-4 h-4" />
-            <span>{isSpinning ? 'Girando a Roleta...' : 'Girar Roleta e Destravar Desconto'}</span>
-          </button>
-        )}
+        ) : null}
       </div>
     </div>
   );
