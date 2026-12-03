@@ -341,7 +341,7 @@ export default function DiscountRouletteModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#0D1729]/60 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 bg-[#0D1729]/60 backdrop-blur-md flex items-center justify-center p-4 overflow-x-hidden overflow-y-auto overscroll-contain animate-in fade-in duration-150">
       <div className="fast-card rounded-[28px] max-w-md w-full p-5 sm:p-7 space-y-4 text-center relative my-auto border border-[#D9E5F7] shadow-2xl">
         {spinError && <p role="alert" className="text-sm text-red-700">{spinError}</p>}
         <button
@@ -387,7 +387,7 @@ export default function DiscountRouletteModal({
         </div>
 
         {/* Roda SVG + Ponteiro */}
-        <div className="relative mx-auto flex aspect-square w-full max-w-[320px] select-none items-center justify-center">
+        <div className="relative mx-auto flex aspect-square w-full max-w-[320px] select-none items-center justify-center overflow-clip">
           <svg
             ref={wheel}
             viewBox="0 0 280 280"
