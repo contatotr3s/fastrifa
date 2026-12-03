@@ -1536,7 +1536,41 @@ export default function RafflePublicView({
 
       {/* Checkout flutuante da campanha ativa */}
       {raffle.status === 'active' && (() => {
-        const hasSelectedTickets = selectedTickets.length > 0;
+        if (selectedTickets.length === 0) {
+          return (
+            <div className="pointer-events-none fixed inset-x-3 bottom-3 z-40 flex justify-center sm:inset-x-4 sm:bottom-4">
+              <a
+                href="#card-numeros-da-sorte"
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+                  const card = document.getElementById('card-numeros-da-sorte');
+                  if (!card) return;
+
+                  event.preventDefault();
+                  const grid = document.getElementById('numeros-da-sorte');
+                  const cardOffset = card.getBoundingClientRect().top - 8;
+                  const buttonTop = event.currentTarget.getBoundingClientRect().top;
+                  const gridBounds = grid?.getBoundingClientRect();
+                  // Em telas baixas, deixe as primeiras fileiras acessíveis acima do checkout.
+                  const gridOffset = gridBounds
+                    ? gridBounds.top + Math.min(gridBounds.height, 96) - buttonTop + 12
+                    : cardOffset;
+
+                  grid?.focus({ preventScroll: true });
+                  window.scrollTo({
+                    top: window.scrollY + Math.max(cardOffset, gridOffset),
+                    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+                  });
+                }}
+                className="fast-btn-primary pointer-events-auto inline-flex min-h-11 items-center justify-center rounded-full px-5 py-2.5 text-center text-sm font-bold"
+              >
+                Clique para escolher seus números da sorte
+              </a>
+            </div>
+          );
+        }
+
         const rouletteMaxPct = Math.max(...(normalizedDiscount.roulette_options || [20]));
         const feedbackPill = quickPickFeedback ? (
           <div
@@ -1652,37 +1686,7 @@ export default function RafflePublicView({
           ) : null
         ) : null;
 
-        const centerCheckoutSlot = hasSelectedTickets ? feedbackPill || discountPill : (
-          <a
-            href="#card-numeros-da-sorte"
-            onClick={(event) => {
-              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-              const card = document.getElementById('card-numeros-da-sorte');
-              const checkout = document.getElementById('checkout-floating-bar');
-              if (!card || !checkout) return;
-
-              event.preventDefault();
-              const grid = document.getElementById('numeros-da-sorte');
-              const cardOffset = card.getBoundingClientRect().top - 8;
-              const checkoutTop = checkout.getBoundingClientRect().top;
-              const gridBounds = grid?.getBoundingClientRect();
-              // Em telas baixas, deixe as primeiras fileiras acessíveis acima do checkout.
-              const gridOffset = gridBounds
-                ? gridBounds.top + Math.min(gridBounds.height, 96) - checkoutTop + 12
-                : cardOffset;
-
-              grid?.focus({ preventScroll: true });
-              window.scrollTo({
-                top: window.scrollY + Math.max(cardOffset, gridOffset),
-                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-              });
-            }}
-            className="fast-btn-secondary inline-flex items-center justify-center rounded-full px-4 py-2 text-center text-xs font-bold sm:text-sm"
-          >
-            Clique para escolher seus números da sorte
-          </a>
-        );
+        const centerCheckoutSlot = feedbackPill || discountPill;
 
         return (
           <div className="fixed bottom-3 sm:bottom-4 inset-x-3 sm:inset-x-4 z-40 pointer-events-none flex justify-center animate-in slide-in-from-bottom-4 duration-200">
@@ -1691,7 +1695,7 @@ export default function RafflePublicView({
               className="pointer-events-auto max-w-4xl w-full bg-white/95 backdrop-blur-xl border-2 border-[var(--fast-blue,#00A868)] rounded-[22px] sm:rounded-[26px] px-3.5 pt-2.5 pb-2 sm:px-6 sm:pt-3.5 sm:pb-3 shadow-[0_20px_50px_rgba(0,168,104,0.18)] tabular-nums"
             >
               {/* Mobile: faixa promocional fixa acima para nunca deslocar o botão Reservar Agora */}
-              {hasSelectedTickets && centerCheckoutSlot && (
+              {centerCheckoutSlot && (
                 <div className="sm:hidden w-full mb-2 flex items-center justify-center min-w-0">
                   {centerCheckoutSlot}
                 </div>
@@ -1714,16 +1718,14 @@ export default function RafflePublicView({
                         -{pricing.discountPercent}% OFF
                       </span>
                     )}
-                    {hasSelectedTickets && (
-                      <button
-                        type="button"
-                        id="checkout-clear-btn"
-                        onClick={clearSelection}
-                        className="text-[11px] sm:text-xs font-bold text-[#BE123C] hover:underline cursor-pointer flex-shrink-0"
-                      >
-                        Limpar
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      id="checkout-clear-btn"
+                      onClick={clearSelection}
+                      className="text-[11px] sm:text-xs font-bold text-[#BE123C] hover:underline cursor-pointer flex-shrink-0"
+                    >
+                      Limpar
+                    </button>
                   </div>
                   <div className="flex items-baseline gap-1.5 flex-nowrap whitespace-nowrap">
                     {pricing.discountPercent > 0 && (
@@ -1738,41 +1740,37 @@ export default function RafflePublicView({
                 </div>
 
                 {centerCheckoutSlot && (
-                  <div className={hasSelectedTickets
-                    ? 'hidden sm:flex sm:flex-1 items-center justify-center min-w-0'
-                    : 'flex min-w-0 flex-1 items-center justify-end sm:justify-center'}>
+                  <div className="hidden sm:flex sm:flex-1 items-center justify-center min-w-0">
                     {centerCheckoutSlot}
                   </div>
                 )}
 
-                {hasSelectedTickets && (
-                  <div className="flex items-center shrink-0">
-                    {pricing.canSpinRoulette ? (
-                      <button
-                        type="button"
-                        onClick={() => setShowDiscountRoulette(true)}
-                        className="px-3.5 sm:px-6 py-2.5 sm:py-3.5 font-bold rounded-full bg-gradient-to-r from-[#F59E0B] via-[#EA580C] to-[#D97706] hover:brightness-105 text-white border border-[#FBBF24]/70 shadow-[0_10px_24px_rgba(234,88,12,0.32)] flex items-center gap-1.5 sm:gap-2 text-xs sm:text-base active:scale-95 transition cursor-pointer flex-shrink-0 whitespace-nowrap"
-                      >
-                        <Dices className="w-4 h-4 sm:w-5 sm:h-5" />
-                        <span>Girar Roleta</span>
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        id="checkout-reserve-btn"
-                        onClick={() => {
-                          setBuyerFieldErrors({});
-                          setOrderError(null);
-                          setIsCheckoutOpen(true);
-                        }}
-                        className="fast-btn-primary px-3.5 sm:px-6 py-2.5 sm:py-3.5 font-bold rounded-full flex items-center gap-1.5 sm:gap-2 text-xs sm:text-base active:scale-95 transition cursor-pointer flex-shrink-0 whitespace-nowrap shadow-sm"
-                      >
-                        <ShoppingCart className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                        <span>Reservar Agora</span>
-                      </button>
-                    )}
-                  </div>
-                )}
+                <div className="flex items-center shrink-0">
+                  {pricing.canSpinRoulette ? (
+                    <button
+                      type="button"
+                      onClick={() => setShowDiscountRoulette(true)}
+                      className="px-3.5 sm:px-6 py-2.5 sm:py-3.5 font-bold rounded-full bg-gradient-to-r from-[#F59E0B] via-[#EA580C] to-[#D97706] hover:brightness-105 text-white border border-[#FBBF24]/70 shadow-[0_10px_24px_rgba(234,88,12,0.32)] flex items-center gap-1.5 sm:gap-2 text-xs sm:text-base active:scale-95 transition cursor-pointer flex-shrink-0 whitespace-nowrap"
+                    >
+                      <Dices className="w-4 h-4 sm:w-5 sm:h-5" />
+                      <span>Girar Roleta</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      id="checkout-reserve-btn"
+                      onClick={() => {
+                        setBuyerFieldErrors({});
+                        setOrderError(null);
+                        setIsCheckoutOpen(true);
+                      }}
+                      className="fast-btn-primary px-3.5 sm:px-6 py-2.5 sm:py-3.5 font-bold rounded-full flex items-center gap-1.5 sm:gap-2 text-xs sm:text-base active:scale-95 transition cursor-pointer flex-shrink-0 whitespace-nowrap shadow-sm"
+                    >
+                      <ShoppingCart className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                      <span>Reservar Agora</span>
+                    </button>
+                  )}
+                </div>
               </div>
 
               <div className="mt-1.5 pt-1.5 border-t border-[#E0E9F7]/85 text-center">
