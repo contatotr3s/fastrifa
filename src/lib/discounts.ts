@@ -351,10 +351,10 @@ export function calculateDiscountedPricing({
   }
 
   if (normalized.mode !== 'buy_x_pay_y' && safeCount > 0 && discountPercent > 0) {
-    finalAmount = Math.max(
-      0.01,
-      roundCurrency(originalAmount * (1 - discountPercent / 100))
-    );
+    // Arredonde o desconto sobre centavos inteiros para preservar os meios centavos.
+    const originalCents = Math.round(originalAmount * 100);
+    const finalCents = Math.round((originalCents * (100 - discountPercent)) / 100);
+    finalAmount = Math.max(1, finalCents) / 100;
     discountAmount = Math.max(0, roundCurrency(originalAmount - finalAmount));
   }
 
