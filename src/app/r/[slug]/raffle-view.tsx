@@ -1663,11 +1663,18 @@ export default function RafflePublicView({
               if (!card || !checkout) return;
 
               event.preventDefault();
-              const cardBottom = card.getBoundingClientRect().bottom;
+              const grid = document.getElementById('numeros-da-sorte');
+              const cardOffset = card.getBoundingClientRect().top - 8;
               const checkoutTop = checkout.getBoundingClientRect().top;
-              document.getElementById('numeros-da-sorte')?.focus({ preventScroll: true });
+              const gridBounds = grid?.getBoundingClientRect();
+              // Em telas baixas, deixe as primeiras fileiras acessíveis acima do checkout.
+              const gridOffset = gridBounds
+                ? gridBounds.top + Math.min(gridBounds.height, 96) - checkoutTop + 12
+                : cardOffset;
+
+              grid?.focus({ preventScroll: true });
               window.scrollTo({
-                top: window.scrollY + cardBottom - checkoutTop + 12,
+                top: window.scrollY + Math.max(cardOffset, gridOffset),
                 behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
               });
             }}
@@ -1684,7 +1691,7 @@ export default function RafflePublicView({
               className="pointer-events-auto max-w-4xl w-full bg-white/95 backdrop-blur-xl border-2 border-[var(--fast-blue,#00A868)] rounded-[22px] sm:rounded-[26px] px-3.5 pt-2.5 pb-2 sm:px-6 sm:pt-3.5 sm:pb-3 shadow-[0_20px_50px_rgba(0,168,104,0.18)] tabular-nums"
             >
               {/* Mobile: faixa promocional fixa acima para nunca deslocar o botão Reservar Agora */}
-              {centerCheckoutSlot && (
+              {hasSelectedTickets && centerCheckoutSlot && (
                 <div className="sm:hidden w-full mb-2 flex items-center justify-center min-w-0">
                   {centerCheckoutSlot}
                 </div>
@@ -1731,38 +1738,41 @@ export default function RafflePublicView({
                 </div>
 
                 {centerCheckoutSlot && (
-                  <div className="hidden sm:flex sm:flex-1 items-center justify-center min-w-0">
+                  <div className={hasSelectedTickets
+                    ? 'hidden sm:flex sm:flex-1 items-center justify-center min-w-0'
+                    : 'flex min-w-0 flex-1 items-center justify-end sm:justify-center'}>
                     {centerCheckoutSlot}
                   </div>
                 )}
 
-                <div className="flex items-center shrink-0">
-                  {hasSelectedTickets && pricing.canSpinRoulette ? (
-                    <button
-                      type="button"
-                      onClick={() => setShowDiscountRoulette(true)}
-                      className="px-3.5 sm:px-6 py-2.5 sm:py-3.5 font-bold rounded-full bg-gradient-to-r from-[#F59E0B] via-[#EA580C] to-[#D97706] hover:brightness-105 text-white border border-[#FBBF24]/70 shadow-[0_10px_24px_rgba(234,88,12,0.32)] flex items-center gap-1.5 sm:gap-2 text-xs sm:text-base active:scale-95 transition cursor-pointer flex-shrink-0 whitespace-nowrap"
-                    >
-                      <Dices className="w-4 h-4 sm:w-5 sm:h-5" />
-                      <span>Girar Roleta</span>
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      id="checkout-reserve-btn"
-                      disabled={!hasSelectedTickets}
-                      onClick={() => {
-                        setBuyerFieldErrors({});
-                        setOrderError(null);
-                        setIsCheckoutOpen(true);
-                      }}
-                      className="fast-btn-primary px-3.5 sm:px-6 py-2.5 sm:py-3.5 font-bold rounded-full flex items-center gap-1.5 sm:gap-2 text-xs sm:text-base active:scale-95 transition cursor-pointer flex-shrink-0 whitespace-nowrap shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                      <ShoppingCart className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                      <span>{hasSelectedTickets ? 'Reservar Agora' : 'Escolha suas cotas'}</span>
-                    </button>
-                  )}
-                </div>
+                {hasSelectedTickets && (
+                  <div className="flex items-center shrink-0">
+                    {pricing.canSpinRoulette ? (
+                      <button
+                        type="button"
+                        onClick={() => setShowDiscountRoulette(true)}
+                        className="px-3.5 sm:px-6 py-2.5 sm:py-3.5 font-bold rounded-full bg-gradient-to-r from-[#F59E0B] via-[#EA580C] to-[#D97706] hover:brightness-105 text-white border border-[#FBBF24]/70 shadow-[0_10px_24px_rgba(234,88,12,0.32)] flex items-center gap-1.5 sm:gap-2 text-xs sm:text-base active:scale-95 transition cursor-pointer flex-shrink-0 whitespace-nowrap"
+                      >
+                        <Dices className="w-4 h-4 sm:w-5 sm:h-5" />
+                        <span>Girar Roleta</span>
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        id="checkout-reserve-btn"
+                        onClick={() => {
+                          setBuyerFieldErrors({});
+                          setOrderError(null);
+                          setIsCheckoutOpen(true);
+                        }}
+                        className="fast-btn-primary px-3.5 sm:px-6 py-2.5 sm:py-3.5 font-bold rounded-full flex items-center gap-1.5 sm:gap-2 text-xs sm:text-base active:scale-95 transition cursor-pointer flex-shrink-0 whitespace-nowrap shadow-sm"
+                      >
+                        <ShoppingCart className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                        <span>Reservar Agora</span>
+                      </button>
+                    )}
+                  </div>
+                )}
               </div>
 
               <div className="mt-1.5 pt-1.5 border-t border-[#E0E9F7]/85 text-center">
