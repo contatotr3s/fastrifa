@@ -106,6 +106,7 @@ export default function RafflePublicView({
   const { user, profile } = useAuth();
   const [raffle, setCurrentRaffle] = useState<Raffle>(initialRaffle);
   const [selectedTickets, setSelectedTickets] = useState<number[]>([]);
+  const clickedTicket = useRef<HTMLButtonElement | null>(null);
   const [occupiedTickets, setOccupiedTickets] = useState<OccupiedTicket[]>(
     initialOccupiedTickets
   );
@@ -703,6 +704,29 @@ export default function RafflePublicView({
     const themeToApply = raffle.brand_color ? raffle.brand_color : globalTheme;
     document.documentElement.setAttribute('data-theme', themeToApply);
   }, [raffle.brand_color]);
+
+  useEffect(() => {
+    const ticket = clickedTicket.current;
+    clickedTicket.current = null;
+    if (!ticket || selectedTickets.length === 0) return;
+
+    const checkout = document.getElementById('checkout-floating-bar');
+    const wrapper = checkout?.parentElement;
+    if (!checkout || !wrapper) return;
+
+    const ticketBounds = ticket.getBoundingClientRect();
+    const checkoutBounds = checkout.getBoundingClientRect();
+    // Meça a posição final da barra, sem o deslocamento da animação de entrada.
+    const checkoutBottom = window.innerHeight - parseFloat(getComputedStyle(wrapper).bottom);
+    const checkoutTop = checkoutBottom - checkout.offsetHeight;
+    if (ticketBounds.bottom <= checkoutTop || ticketBounds.top >= checkoutBottom ||
+        ticketBounds.right <= checkoutBounds.left || ticketBounds.left >= checkoutBounds.right) return;
+
+    window.scrollBy({
+      top: Math.ceil(ticketBounds.bottom - checkoutTop + 12),
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+  }, [selectedTickets]);
 
   // Handle clicking a number in the grid
   function toggleTicket(num: number) {
@@ -1489,7 +1513,10 @@ export default function RafflePublicView({
                     key={num}
                     type="button"
                     disabled={isPaid || isPending || raffle.status === 'completed'}
-                    onClick={() => toggleTicket(num)}
+                    onClick={(event) => {
+                      if (!isSelected && raffle.status === 'active') clickedTicket.current = event.currentTarget;
+                      toggleTicket(num);
+                    }}
                     className={`h-11 sm:h-12 rounded-[13px] text-xs font-display font-bold transition-all duration-150 active:scale-90 flex items-center justify-center border ${btnStyle}`}
                   >
                     {isWinner ? (
