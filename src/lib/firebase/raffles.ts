@@ -758,6 +758,22 @@ export async function updateOrderStatus(
   orderId: string,
   status: 'paid' | 'cancelled' | 'pending'
 ): Promise<void> {
+  if (privateCheckoutPreview) {
+    const token = await auth.currentUser?.getIdToken();
+    if (!token) throw new Error('Entre novamente para atualizar o pedido.');
+
+    const response = await fetch('/api/checkout/order-status', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ orderId, status }),
+    });
+    if (!response.ok) {
+      const result = await response.json().catch(() => null);
+      throw new Error(result?.error || 'Não foi possível gravar a atualização. Tente novamente.');
+    }
+    return;
+  }
+
   const now = status === 'paid' ? new Date().toISOString() : null;
 
   try {

@@ -75,6 +75,7 @@ export default function RaffleManager({ raffle: initialRaffle, initialOrders }: 
   const [searchQuery, setSearchQuery] = useState('');
   const [copied, setCopied] = useState(false);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
+  const [orderStatusError, setOrderStatusError] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
   const [isBatchProcessing, setIsBatchProcessing] = useState(false);
   const [batchActionType, setBatchActionType] = useState<'approve' | 'cancel' | null>(null);
@@ -201,6 +202,7 @@ Após pagar, envie o comprovante por aqui para confirmarmos suas cotas!
     orderId: string,
     newStatus: 'paid' | 'cancelled' | 'pending'
   ) {
+    setOrderStatusError(null);
     setActionLoading(orderId);
     try {
       await updateOrderStatus(orderId, newStatus);
@@ -215,6 +217,7 @@ Após pagar, envie o comprovante por aqui para confirmarmos suas cotas!
       }
     } catch (err) {
       console.error('Erro ao atualizar status do pedido:', err);
+      setOrderStatusError(err instanceof Error ? err.message : 'Não foi possível gravar a atualização.');
     } finally {
       setActionLoading(null);
     }
@@ -659,6 +662,10 @@ Entre em contato para combinarmos a entrega do seu prêmio.
               Confirme os comprovantes recebidos no WhatsApp e notifique os compradores instantaneamente.
             </p>
           </div>
+
+          {orderStatusError && (
+            <p role="alert" className="text-sm font-semibold text-red-700">{orderStatusError}</p>
+          )}
 
           {/* Filter Pills */}
           <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-2">
