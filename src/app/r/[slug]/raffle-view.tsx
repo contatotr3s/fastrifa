@@ -1655,7 +1655,7 @@ export default function RafflePublicView({
         const centerCheckoutSlot = hasSelectedTickets ? feedbackPill || discountPill : (
           <a
             href="#numeros-da-sorte"
-            className="fast-btn-secondary inline-flex items-center justify-center px-4 py-2 text-center text-xs font-bold sm:text-sm"
+            className="fast-btn-secondary inline-flex items-center justify-center rounded-full px-4 py-2 text-center text-xs font-bold sm:text-sm"
           >
             Clique para escolher seus números da sorte
           </a>
