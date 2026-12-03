@@ -97,9 +97,12 @@ export default function DiscountRouletteModal({
       setWonPercent(alreadyWonPercent ?? null);
       setIsSpinning(false);
       setSpinError(null);
-      setWinningSlice(null);
     }
   }, [isOpen, alreadyWonPercent]);
+
+  useEffect(() => {
+    if (isOpen) setWinningSlice(null);
+  }, [isOpen]);
 
   const distribution = getRouletteSpinDistribution(safeOptions, minExclusivePercent);
   const renderedSlices =
