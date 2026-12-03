@@ -758,7 +758,7 @@ export async function updateOrderStatus(
   orderId: string,
   status: 'paid' | 'cancelled' | 'pending'
 ): Promise<void> {
-  if (privateCheckoutPreview) {
+  if (process.env.NODE_ENV === 'production' || privateCheckoutPreview) {
     const token = await auth.currentUser?.getIdToken();
     if (!token) throw new Error('Entre novamente para atualizar o pedido.');
 
