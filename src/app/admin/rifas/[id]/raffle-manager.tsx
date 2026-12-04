@@ -227,7 +227,7 @@ Após pagar, envie o comprovante por aqui para confirmarmos suas cotas!
     if (pendingOrders.length === 0) return;
     if (
       !confirm(
-        `Deseja confirmar o pagamento de todos os ${pendingOrders.length} pedido(s) pendente(s) de uma vez?`
+        `Esta ação vai marcar como pagas todas as compras pendentes desta campanha, de todos os compradores, mesmo que haja filtros ativos. Total de pedidos: ${pendingOrders.length}.\n\nVocê conferiu no banco o Pix de todos esses pedidos e quer aprová-los agora?`
       )
     ) {
       return;
