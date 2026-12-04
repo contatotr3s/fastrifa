@@ -257,7 +257,7 @@ Após pagar, envie o comprovante por aqui para confirmarmos suas cotas!
     if (pendingOrders.length === 0) return;
     if (
       !confirm(
-        `Tem certeza que deseja cancelar todas as ${pendingOrders.length} reserva(s) pendente(s)?\n\nIsso liberará as cotas na grade imediatamente para que outros compradores possam escolher.`
+        `Esta ação vai cancelar todos os pedidos pendentes desta campanha e liberar as cotas de todos os compradores na grade, mesmo com filtros ativos. Total de pedidos: ${pendingOrders.length}.\n\nDeseja cancelar esses pedidos e liberar as cotas agora?`
       )
     ) {
       return;
